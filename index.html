@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Anton&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="src/styles.css?v=43">
+<link rel="stylesheet" href="src/styles.css?v=44">
 </head>
 <body>
 
@@ -204,9 +204,7 @@
       <div class="sec-head">
         <h2>Qualifications &amp; <span class="hl purple">Certifications</span></h2>
       </div>
-      <figure class="qual-timeline" aria-hidden="true">
-        <video src="assets/videos/radial-timeline.mp4" poster="assets/videos/radial-timeline-poster.png" autoplay muted loop playsinline preload="auto"></video>
-      </figure>
+      <div class="qual-timeline" id="qual-timeline" aria-hidden="true"></div>
       <div class="qual-cols">
         <div class="qual-card qual-panel active" id="qual-panel-0">
           <h5>Education</h5>
@@ -937,7 +935,7 @@
   </div>
 </footer>
 
-<script src="src/main.js?v=12"></script>
+<script src="src/main.js?v=13"></script>
 
 <div class="qual-modal-backdrop" id="qual-modal-backdrop" onclick="if(event.target===this) closeQualModal()">
   <div class="qual-modal">

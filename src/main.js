@@ -182,17 +182,96 @@ function qualTab(i){
   window.addEventListener('hashchange', route);
   window.addEventListener('DOMContentLoaded', route);
 
-  // Qualifications timeline clip: keep it looping, and never leave it stuck on a paused frame
-  function playQualTimeline(){
-    const v = document.querySelector('.qual-timeline video');
-    if(!v) return;
-    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.pause(); return; }
-    const attempt = v.play();
-    if(attempt && attempt.catch) attempt.catch(() => {});
+  // ---- Qualifications radial timeline: built in SVG, animated in CSS ----
+  function buildQualTimeline(){
+    const host = document.getElementById('qual-timeline');
+    if(!host || host.dataset.built) return;
+    host.dataset.built = 'true';
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const CX = 500, CY = 375, R = 225, TICKS = 120;
+    const events = [
+      {year:'2019', name:'Matric (NSC)', angle:0},
+      {year:'2022', name:'Business Management N4 & N5', angle:62},
+      {year:'2023', name:'Excel & Project Management', angle:118, minor:true},
+      {year:'2025', name:'Business Management N6', angle:180},
+      {year:'2026', name:'Google Business Intelligence', angle:244, highlight:true},
+      {year:'2026', name:'Internships & Job Simulations', angle:300, minor:true}
+    ];
+
+    const el = (tag, attrs) => {
+      const node = document.createElementNS(NS, tag);
+      for(const k in attrs) node.setAttribute(k, attrs[k]);
+      return node;
+    };
+
+    const svg = el('svg', {viewBox:'0 0 1000 760', focusable:'false'});
+    const ring = el('g', {class:'tl-ring'});
+    const labels = el('g', {class:'tl-labels'});
+
+    const tickAngles = [];
+    for(let i = 0; i < TICKS; i++){
+      const a = i * 360 / TICKS;
+      const nearEvent = events.some(e => Math.abs(((e.angle - a + 540) % 360) - 180) < 1.5);
+      if(!nearEvent) tickAngles.push({angle: a, mid: i % 5 === 0});
+    }
+    events.forEach(e => tickAngles.push({angle: e.angle, event: e}));
+
+    tickAngles.forEach(t => {
+      const rad = t.angle * Math.PI / 180;
+      let len = 9, cls = 'tl-tick';
+      if(t.event){ len = t.event.highlight ? 34 : 27; cls += t.event.highlight ? ' tl-tick-hl' : ' tl-tick-major'; }
+      else if(t.mid){ len = 16; cls += ' tl-tick-mid'; }
+      ring.appendChild(el('line', {
+        x1: CX + Math.sin(rad) * R,
+        y1: CY - Math.cos(rad) * R,
+        x2: CX + Math.sin(rad) * (R + len),
+        y2: CY - Math.cos(rad) * (R + len),
+        class: cls,
+        'vector-effect': 'non-scaling-stroke'
+      }));
+    });
+
+    events.forEach((e, i) => {
+      const rad = e.angle * Math.PI / 180;
+      const lr = R + (i % 2 ? 62 : 84);
+      const x = CX + Math.sin(rad) * lr;
+      const y = CY - Math.cos(rad) * lr;
+      const sin = Math.sin(rad), cos = Math.cos(rad);
+      const anchor = sin > 0.25 ? 'start' : (sin < -0.25 ? 'end' : 'middle');
+      const dy = anchor === 'middle' ? (cos > 0 ? -8 : 8) : -3;
+      const minor = e.minor ? ' tl-minor' : '';
+
+      const name = el('text', {
+        x: x, y: y + dy, 'text-anchor': anchor,
+        class: 'tl-name' + minor + (e.highlight ? ' tl-name-hl' : '')
+      });
+      name.textContent = e.name;
+      labels.appendChild(name);
+
+      const year = el('text', {
+        x: x, y: y + dy + 16, 'text-anchor': anchor,
+        class: 'tl-year' + minor + (e.highlight ? ' tl-year-hl' : '')
+      });
+      year.textContent = e.year;
+      labels.appendChild(year);
+    });
+
+    ring.appendChild(labels);
+    svg.appendChild(ring);
+
+    const card = document.createElement('div');
+    card.className = 'tl-card';
+    card.innerHTML = '<img src="assets/images/google-business-intelligence-professional-certificate.png" alt="">' +
+      '<p class="tl-card-year">2026 &middot; Google &middot; Coursera</p>' +
+      '<h4>Google Business Intelligence</h4>' +
+      '<p class="tl-card-sub">Professional Certificate &mdash; four courses, completed 3 October 2026.</p>';
+
+    host.appendChild(svg);
+    host.appendChild(card);
   }
-  playQualTimeline();
-  document.addEventListener('visibilitychange', playQualTimeline);
-  window.addEventListener('load', playQualTimeline);
+  buildQualTimeline();
+  document.addEventListener('DOMContentLoaded', buildQualTimeline);
 
   function openContactModal(){
     document.getElementById('contact-modal-backdrop').classList.add('open');
