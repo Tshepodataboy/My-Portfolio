@@ -954,10 +954,10 @@
   .case-grid .card__year { font-size: 1.4rem; }
 }
 
-/* About Me — bordered panel: text, portrait, image + quote column */
+/* About Me — bordered panel: text + portrait */
 .about-panel{
   display:grid;
-  grid-template-columns:1fr 1.05fr 0.62fr;
+  grid-template-columns:1fr 1.05fr;
   gap:16px;
   min-height:452px;
   padding:30px;
@@ -983,29 +983,16 @@
   transition:background .2s ease, transform .2s ease;
 }
 .about-cta:hover{background:var(--olive);transform:translateY(-1px);}
-.about-panel__main{overflow:hidden;background:var(--cream);min-height:0;}
-.about-panel__main img{width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block;}
-.about-panel__side{display:grid;grid-template-rows:1fr auto;gap:16px;min-height:0;}
-.about-panel__thumb{overflow:hidden;background:var(--cream);min-height:0;}
-.about-panel__thumb img{width:100%;height:100%;object-fit:cover;display:block;}
-.about-note{
-  margin:0;padding:20px 20px 22px;
-  background:var(--olive);color:#fff;
-  display:flex;flex-direction:column;gap:8px;
-}
-.about-note::before{content:'\2731';font-family:var(--display);font-size:18px;line-height:1;opacity:0.9;}
-.about-note__label{margin:0;font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.82);}
-.about-note__text{margin:0;font-size:11.5px;line-height:1.6;font-weight:500;}
+.about-panel__main{position:relative;overflow:hidden;background:var(--cream);min-height:0;}
+.about-panel__main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 14%;display:block;}
 @media(max-width:980px){
   .about-panel{grid-template-columns:1fr 1fr;min-height:0;padding:22px;}
   .about-panel__intro{grid-column:1 / -1;}
   .about-panel__main{min-height:300px;}
-  .about-panel__side{grid-template-rows:170px auto;}
 }
 @media(max-width:640px){
   .about-panel{grid-template-columns:1fr;gap:14px;padding:18px;margin-bottom:56px;}
   .about-panel__main{height:330px;}
-  .about-panel__side{grid-template-rows:180px auto;}
   .about-headline{font-size:clamp(22px,6vw,28px);}
 }
 
