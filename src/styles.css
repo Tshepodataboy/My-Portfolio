@@ -402,6 +402,13 @@
   }
 
 
+  .qual-timeline{
+    margin:0 auto 48px;max-width:760px;background:#F7F7F7;
+    border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  }
+  .qual-timeline video{display:block;width:100%;height:auto;}
+  @media(max-width:640px){.qual-timeline{margin-bottom:34px;border-radius:16px;}}
+
   .qual-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
   @media(max-width:860px){.qual-cols{grid-template-columns:1fr;}}
   .qual-panel{display:block;}

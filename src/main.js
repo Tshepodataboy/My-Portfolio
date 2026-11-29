@@ -182,6 +182,18 @@ function qualTab(i){
   window.addEventListener('hashchange', route);
   window.addEventListener('DOMContentLoaded', route);
 
+  // Qualifications timeline clip: keep it looping, and never leave it stuck on a paused frame
+  function playQualTimeline(){
+    const v = document.querySelector('.qual-timeline video');
+    if(!v) return;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.pause(); return; }
+    const attempt = v.play();
+    if(attempt && attempt.catch) attempt.catch(() => {});
+  }
+  playQualTimeline();
+  document.addEventListener('visibilitychange', playQualTimeline);
+  window.addEventListener('load', playQualTimeline);
+
   function openContactModal(){
     document.getElementById('contact-modal-backdrop').classList.add('open');
     document.body.style.overflow = 'hidden';
