@@ -957,7 +957,7 @@
 /* About Me — bordered panel: text + portrait */
 .about-panel{
   display:grid;
-  grid-template-columns:1fr 1.05fr;
+  grid-template-columns:1fr 0.63fr;
   gap:16px;
   min-height:452px;
   padding:30px;
