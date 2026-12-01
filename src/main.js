@@ -198,7 +198,7 @@ function qualTab(i){
     const REST = -4;        // resting swing, degrees
     const STIFF = 24;       // spring pull back to the target angle
     const DAMP = 5.4;       // damping — lower swings longer
-    const LIMIT = 19;       // hard stop so it never flies into the copy
+    const LIMIT = 16;       // hard stop so it never flies past the panel edge
     let swing = REST, swingV = 0, swingTarget = REST;
     let depth = 0, depthV = 0, depthTarget = 0;
     let hovering = false, raf = null, lastT = 0, lastX = null;
