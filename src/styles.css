@@ -957,9 +957,9 @@
 /* About Me — bordered panel: text + portrait */
 .about-panel{
   display:grid;
-  grid-template-columns:1fr 0.78fr;
+  grid-template-columns:1fr 1.05fr;
   gap:16px;
-  min-height:500px;
+  min-height:560px;
   padding:30px;
   margin-bottom:80px;
   background:#fff;
@@ -990,7 +990,7 @@
 /* Lanyard ID badge built from the DevFest portrait */
 .about-id{
   display:flex;flex-direction:column;align-items:center;
-  width:300px;max-width:100%;transform-origin:50% 0; /* hangs from the top of the strap */
+  width:312px;max-width:100%;transform-origin:50% 0; /* hangs from the top of the strap */
   transform:perspective(900px) rotate(var(--swing,-4deg)) rotateY(var(--depth,0deg));
   will-change:transform;
 }
@@ -1021,11 +1021,11 @@
 }
 .about-id__tags .alt{background:var(--panel-dark);}
 .about-id__role{
-  font-family:var(--display);font-weight:800;font-size:27px;line-height:.94;letter-spacing:-.02em;
-  text-transform:uppercase;margin:0 0 10px;color:var(--ink);
+  font-family:var(--display);font-weight:800;font-size:20px;line-height:1;letter-spacing:-.01em;
+  text-transform:uppercase;margin:0 0 9px;color:var(--ink);
 }
-.about-id__role em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;text-transform:none;font-size:27px;}
-.about-id__photo{height:200px;overflow:hidden;background:var(--cream);border:1px solid var(--line);}
+.about-id__role em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;text-transform:none;font-size:21px;}
+.about-id__photo{height:300px;overflow:hidden;background:var(--cream);border:1px solid var(--line);}
 .about-id__photo img{width:100%;height:100%;object-fit:cover;object-position:center 12%;}
 .about-id__name{
   position:relative;z-index:2;width:84%;margin:-14px auto 0;padding:6px 4px;
@@ -1047,11 +1047,11 @@
 @media(max-width:640px){
   .about-panel{grid-template-columns:1fr;gap:14px;padding:18px;margin-bottom:56px;}
   .about-panel__main{height:auto;padding:20px 0 12px;}
-  .about-id{width:258px;transform:perspective(900px) rotate(var(--swing,-5deg)) rotateY(var(--depth,0deg));}
+  .about-id{width:262px;transform:perspective(900px) rotate(var(--swing,-5deg)) rotateY(var(--depth,0deg));}
   .about-id__strap{height:76px;width:34px;}
-  .about-id__photo{height:170px;}
-  .about-id__role{font-size:23px;}
-  .about-id__role em{font-size:23px;}
+  .about-id__photo{height:248px;}
+  .about-id__role{font-size:18px;}
+  .about-id__role em{font-size:19px;}
   .about-headline{font-size:clamp(22px,6vw,28px);}
 }
 
