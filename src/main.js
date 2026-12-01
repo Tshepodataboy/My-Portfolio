@@ -182,7 +182,9 @@ function qualTab(i){
   window.addEventListener('hashchange', route);
   window.addEventListener('DOMContentLoaded', route);
 
-  // ---- About ID badge: tilts toward the pointer while hovered ----
+  // ---- About ID badge: hangs from the lanyard and swings with the pointer ----
+  // One rigid body pivoting at the top of the strap, driven by a spring-damper
+  // so it overshoots and settles like a real card on a lace.
   function initAboutBadgeTilt(){
     const host = document.querySelector('.about-panel__main');
     const card = host && host.querySelector('.about-id');
@@ -191,28 +193,58 @@ function qualTab(i){
 
     const fine = window.matchMedia('(hover:hover) and (pointer:fine)');
     const reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
-    const MAX = 13;
-    const clamp = v => Math.max(-1, Math.min(1, v));
+    if(reduce.matches) return;
 
-    function tilt(e){
-      if(!fine.matches || reduce.matches) return;
+    const REST = -4;        // resting swing, degrees
+    const STIFF = 24;       // spring pull back to the target angle
+    const DAMP = 5.4;       // damping — lower swings longer
+    const LIMIT = 19;       // hard stop so it never flies into the copy
+    let swing = REST, swingV = 0, swingTarget = REST;
+    let depth = 0, depthV = 0, depthTarget = 0;
+    let hovering = false, raf = null, lastT = 0, lastX = null;
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    function frame(now){
+      const dt = lastT ? Math.min(0.034, (now - lastT) / 1000) : 1 / 60;
+      lastT = now;
+      if(!hovering){ swingTarget = REST; depthTarget = 0; }
+
+      swingV += (STIFF * (swingTarget - swing) - DAMP * swingV) * dt;
+      swing = clamp(swing + swingV * dt, -LIMIT, LIMIT);
+      depthV += (STIFF * (depthTarget - depth) - DAMP * depthV) * dt;
+      depth = clamp(depth + depthV * dt, -LIMIT, LIMIT);
+
+      card.style.setProperty('--swing', swing.toFixed(2) + 'deg');
+      card.style.setProperty('--depth', depth.toFixed(2) + 'deg');
+
+      const calm = Math.abs(swingV) < 0.06 && Math.abs(swing - swingTarget) < 0.06 &&
+                   Math.abs(depthV) < 0.06 && Math.abs(depth - depthTarget) < 0.06;
+      if(calm){ raf = null; lastT = 0; return; }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function run(){ if(raf === null){ lastT = 0; raf = requestAnimationFrame(frame); } }
+
+    function move(e){
+      if(!fine.matches) return;
+      hovering = true;
       const r = card.getBoundingClientRect();
-      const x = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2));
-      const y = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2));
-      card.style.setProperty('--ry', (-x * MAX).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (y * MAX).toFixed(2) + 'deg');
-      card.classList.add('is-tilting');
+      const nx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1);
+      swingTarget = REST + nx * 9;
+      depthTarget = -nx * 9;
+      if(lastX !== null){
+        // pointer travel gives the card a push, so sweeping sets it swinging
+        swingV += clamp((e.clientX - lastX) * 0.5, -9, 9);
+      }
+      lastX = e.clientX;
+      run();
     }
 
-    function reset(){
-      card.classList.remove('is-tilting');
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    }
+    function leave(){ hovering = false; lastX = null; run(); }
 
-    host.addEventListener('mousemove', tilt);
-    host.addEventListener('mouseleave', reset);
-    window.addEventListener('blur', reset);
+    host.addEventListener('mousemove', move);
+    host.addEventListener('mouseleave', leave);
+    window.addEventListener('blur', leave);
   }
   initAboutBadgeTilt();
   document.addEventListener('DOMContentLoaded', initAboutBadgeTilt);
