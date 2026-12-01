@@ -216,16 +216,24 @@ function qualTab(i){
       laceLen = isFinite(v) && v > 0 ? v : 110;
     }
 
-    // The ribbon runs from the fixed anchor at (60,0) to the card's clip, with
-    // its curve shaped by the lagging lace angle.
+    // The ribbon runs from the fixed anchor at (60,0) into the clip. It leaves
+    // the anchor straight down and arrives square to the card's top edge, then
+    // continues a little further so the end is hidden behind the card — no seam
+    // where the lace meets the badge. The lag only bulges the middle of the
+    // curve, which is what gives it the soft, trailing feel.
     function drawLace(angle, lag){
       if(!lace) return;
       const L = laceLen;
+      const tuck = 16;                        // hidden under the card
+      const total = L + tuck;
       const ra = angle * Math.PI / 180, rl = lag * Math.PI / 180;
-      const ex = 60 + L * Math.sin(ra), ey = L * Math.cos(ra);
-      // the top of the lace leans a touch with the swing, the bottom trails the lag
-      const c1x = 60 + L * 0.1 * Math.sin(ra * 0.5), c1y = L * 0.38;
-      const c2x = ex - L * 0.45 * Math.sin(rl), c2y = ey - L * 0.45 * Math.cos(rl);
+      // CSS rotate(θ) sends a point below the pivot to x = -sin(θ), so the
+      // ribbon must travel the same way the card does.
+      const ex = 60 - total * Math.sin(ra), ey = total * Math.cos(ra);
+      const t2 = total * 0.42;                // tangent length at the clip
+      const bow = clamp((rl - ra) * 0.12, -0.2, 0.2) * L;
+      const c1x = 60 - bow * 0.6, c1y = L * 0.42;
+      const c2x = ex + t2 * Math.sin(ra) - bow * 0.4, c2y = ey - t2 * Math.cos(ra);
       lace.setAttribute('d', 'M60 0 C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' +
         c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + ex.toFixed(1) + ' ' + ey.toFixed(1));
     }
@@ -274,6 +282,7 @@ function qualTab(i){
 
     readLaceLen();
     drawLace(REST, REST);
+    requestAnimationFrame(() => drawLace(REST, REST));
     window.addEventListener('resize', readLaceLen);
     host.addEventListener('mousemove', move);
     host.addEventListener('mouseleave', leave);
