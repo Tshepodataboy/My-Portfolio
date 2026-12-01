@@ -182,27 +182,53 @@ function qualTab(i){
   window.addEventListener('hashchange', route);
   window.addEventListener('DOMContentLoaded', route);
 
-  // ---- About ID badge: hangs from the lanyard and swings with the pointer ----
-  // One rigid body pivoting at the top of the strap, driven by a spring-damper
-  // so it overshoots and settles like a real card on a lace.
+  // ---- About ID badge: the card swings and the lace bends behind it ----
+  // The card is a spring-damper pinned to the top of the lace; the lace is a
+  // ribbon whose own angle lags the card, so it bows and whips instead of
+  // moving like a stiff stick.
   function initAboutBadgeTilt(){
     const host = document.querySelector('.about-panel__main');
-    const card = host && host.querySelector('.about-id');
-    if(!host || !card || card.dataset.tilt) return;
-    card.dataset.tilt = 'true';
+    const wrap = host && host.querySelector('.about-id');
+    const card = wrap && wrap.querySelector('.about-id__card');
+    const lace = wrap && wrap.querySelector('.about-id__lace-band');
+    if(!host || !wrap || !card || wrap.dataset.tilt) return;
+    wrap.dataset.tilt = 'true';
 
     const fine = window.matchMedia('(hover:hover) and (pointer:fine)');
     const reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
     if(reduce.matches) return;
 
     const REST = -4;        // resting swing, degrees
-    const STIFF = 24;       // spring pull back to the target angle
-    const DAMP = 5.4;       // damping — lower swings longer
+    const STIFF = 24;       // spring pull on the card
+    const DAMP = 5.4;       // card damping
+    const LACE_STIFF = 9;   // soft spring: the lace trails well behind the card
+    const LACE_DAMP = 2.4;  // light damping: it keeps bowing after the card stops
     const LIMIT = 12;       // hard stop so it never flies past the panel edge
     let swing = REST, swingV = 0, swingTarget = REST;
+    let laceAngle = REST, laceV = 0;
     let depth = 0, depthV = 0, depthTarget = 0;
     let hovering = false, raf = null, lastT = 0, lastX = null;
+    let laceLen = 110;
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    function readLaceLen(){
+      const v = parseFloat(getComputedStyle(wrap).getPropertyValue('--lace'));
+      laceLen = isFinite(v) && v > 0 ? v : 110;
+    }
+
+    // The ribbon runs from the fixed anchor at (60,0) to the card's clip, with
+    // its curve shaped by the lagging lace angle.
+    function drawLace(angle, lag){
+      if(!lace) return;
+      const L = laceLen;
+      const ra = angle * Math.PI / 180, rl = lag * Math.PI / 180;
+      const ex = 60 + L * Math.sin(ra), ey = L * Math.cos(ra);
+      // the top of the lace leans a touch with the swing, the bottom trails the lag
+      const c1x = 60 + L * 0.1 * Math.sin(ra * 0.5), c1y = L * 0.38;
+      const c2x = ex - L * 0.45 * Math.sin(rl), c2y = ey - L * 0.45 * Math.cos(rl);
+      lace.setAttribute('d', 'M60 0 C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' +
+        c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + ex.toFixed(1) + ' ' + ey.toFixed(1));
+    }
 
     function frame(now){
       const dt = lastT ? Math.min(0.034, (now - lastT) / 1000) : 1 / 60;
@@ -211,13 +237,17 @@ function qualTab(i){
 
       swingV += (STIFF * (swingTarget - swing) - DAMP * swingV) * dt;
       swing = clamp(swing + swingV * dt, -LIMIT, LIMIT);
+      laceV += (LACE_STIFF * (swing - laceAngle) - LACE_DAMP * laceV) * dt;
+      laceAngle += laceV * dt;
       depthV += (STIFF * (depthTarget - depth) - DAMP * depthV) * dt;
       depth = clamp(depth + depthV * dt, -LIMIT, LIMIT);
 
       card.style.setProperty('--swing', swing.toFixed(2) + 'deg');
-      card.style.setProperty('--depth', depth.toFixed(2) + 'deg');
+      wrap.style.setProperty('--depth', depth.toFixed(2) + 'deg');
+      drawLace(swing, laceAngle);
 
       const calm = Math.abs(swingV) < 0.06 && Math.abs(swing - swingTarget) < 0.06 &&
+                   Math.abs(laceV) < 0.06 && Math.abs(laceAngle - swing) < 0.06 &&
                    Math.abs(depthV) < 0.06 && Math.abs(depth - depthTarget) < 0.06;
       if(calm){ raf = null; lastT = 0; return; }
       raf = requestAnimationFrame(frame);
@@ -242,6 +272,9 @@ function qualTab(i){
 
     function leave(){ hovering = false; lastX = null; run(); }
 
+    readLaceLen();
+    drawLace(REST, REST);
+    window.addEventListener('resize', readLaceLen);
     host.addEventListener('mousemove', move);
     host.addEventListener('mouseleave', leave);
     window.addEventListener('blur', leave);
