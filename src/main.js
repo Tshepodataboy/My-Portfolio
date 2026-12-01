@@ -182,6 +182,41 @@ function qualTab(i){
   window.addEventListener('hashchange', route);
   window.addEventListener('DOMContentLoaded', route);
 
+  // ---- About ID badge: tilts toward the pointer while hovered ----
+  function initAboutBadgeTilt(){
+    const host = document.querySelector('.about-panel__main');
+    const card = host && host.querySelector('.about-id');
+    if(!host || !card || card.dataset.tilt) return;
+    card.dataset.tilt = 'true';
+
+    const fine = window.matchMedia('(hover:hover) and (pointer:fine)');
+    const reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
+    const MAX = 13;
+    const clamp = v => Math.max(-1, Math.min(1, v));
+
+    function tilt(e){
+      if(!fine.matches || reduce.matches) return;
+      const r = card.getBoundingClientRect();
+      const x = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2));
+      const y = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2));
+      card.style.setProperty('--ry', (-x * MAX).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (y * MAX).toFixed(2) + 'deg');
+      card.classList.add('is-tilting');
+    }
+
+    function reset(){
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    }
+
+    host.addEventListener('mousemove', tilt);
+    host.addEventListener('mouseleave', reset);
+    window.addEventListener('blur', reset);
+  }
+  initAboutBadgeTilt();
+  document.addEventListener('DOMContentLoaded', initAboutBadgeTilt);
+
   function openContactModal(){
     document.getElementById('contact-modal-backdrop').classList.add('open');
     document.body.style.overflow = 'hidden';
