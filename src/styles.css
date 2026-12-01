@@ -957,9 +957,9 @@
 /* About Me — bordered panel: text + portrait */
 .about-panel{
   display:grid;
-  grid-template-columns:1fr 0.63fr;
+  grid-template-columns:1fr 0.78fr;
   gap:16px;
-  min-height:452px;
+  min-height:500px;
   padding:30px;
   margin-bottom:80px;
   background:#fff;
@@ -990,14 +990,14 @@
 /* Lanyard ID badge built from the DevFest portrait */
 .about-id{
   display:flex;flex-direction:column;align-items:center;
-  width:250px;max-width:100%;transform-origin:50% 0; /* hangs from the top of the strap */
+  width:300px;max-width:100%;transform-origin:50% 0; /* hangs from the top of the strap */
   transform:perspective(900px) rotate(var(--swing,-4deg)) rotateY(var(--depth,0deg));
   will-change:transform;
 }
 .about-id__card{transition:box-shadow .4s ease;}
 .about-panel__main:hover .about-id__card{box-shadow:0 28px 50px rgba(17,17,17,.22);}
 .about-id__strap{
-  width:36px;height:76px;z-index:1;background:var(--panel-dark);border-radius:4px 4px 0 0;
+  width:38px;height:82px;z-index:1;background:var(--panel-dark);border-radius:4px 4px 0 0;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
   box-shadow:0 4px 10px rgba(17,17,17,.22);
 }
@@ -1011,34 +1011,34 @@
   box-shadow:0 20px 38px rgba(17,17,17,.16);
 }
 .about-id__clip{
-  position:absolute;left:50%;top:-10px;width:30px;height:18px;margin-left:-15px;
+  position:absolute;left:50%;top:-11px;width:34px;height:20px;margin-left:-17px;
   background:linear-gradient(#f4f4f2,#d3d3ce);border:1px solid #b7b7b1;border-radius:4px;
 }
 .about-id__tags{display:flex;align-items:center;justify-content:space-between;margin:2px 0 9px;}
 .about-id__tags span{
   background:var(--olive);color:#fff;font-family:var(--display);
-  font-size:7px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:3px 7px;border-radius:2px;
+  font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border-radius:2px;
 }
 .about-id__tags .alt{background:var(--panel-dark);}
 .about-id__role{
-  font-family:var(--display);font-weight:800;font-size:23px;line-height:.94;letter-spacing:-.02em;
+  font-family:var(--display);font-weight:800;font-size:27px;line-height:.94;letter-spacing:-.02em;
   text-transform:uppercase;margin:0 0 10px;color:var(--ink);
 }
-.about-id__role em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;text-transform:none;font-size:23px;}
-.about-id__photo{height:142px;overflow:hidden;background:var(--cream);border:1px solid var(--line);}
+.about-id__role em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;text-transform:none;font-size:27px;}
+.about-id__photo{height:200px;overflow:hidden;background:var(--cream);border:1px solid var(--line);}
 .about-id__photo img{width:100%;height:100%;object-fit:cover;object-position:center 12%;}
 .about-id__name{
   position:relative;z-index:2;width:84%;margin:-14px auto 0;padding:6px 4px;
   background:#fff;border:1px solid var(--ink);text-align:center;
-  font-family:var(--display);font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
 }
 .about-id__foot{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   margin:12px -10px 0;padding:9px 12px;background:var(--panel-dark);color:#fff;
   border-radius:0 0 9px 9px;
 }
-.about-id__foot span:first-child{font-family:var(--display);font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;}
-.about-id__foot-sub{font-size:6.5px;line-height:1.5;text-align:right;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);}
+.about-id__foot span:first-child{font-family:var(--display);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;}
+.about-id__foot-sub{font-size:7.5px;line-height:1.5;text-align:right;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);}
 @media(max-width:980px){
   .about-panel{grid-template-columns:1fr 1fr;min-height:0;padding:22px;}
   .about-panel__intro{grid-column:1 / -1;}
@@ -1047,11 +1047,11 @@
 @media(max-width:640px){
   .about-panel{grid-template-columns:1fr;gap:14px;padding:18px;margin-bottom:56px;}
   .about-panel__main{height:auto;padding:20px 0 12px;}
-  .about-id{width:214px;transform:perspective(900px) rotate(var(--swing,-5deg)) rotateY(var(--depth,0deg));}
-  .about-id__strap{height:70px;width:32px;}
-  .about-id__photo{height:128px;}
-  .about-id__role{font-size:20px;}
-  .about-id__role em{font-size:20px;}
+  .about-id{width:258px;transform:perspective(900px) rotate(var(--swing,-5deg)) rotateY(var(--depth,0deg));}
+  .about-id__strap{height:76px;width:34px;}
+  .about-id__photo{height:170px;}
+  .about-id__role{font-size:23px;}
+  .about-id__role em{font-size:23px;}
   .about-headline{font-size:clamp(22px,6vw,28px);}
 }
 
