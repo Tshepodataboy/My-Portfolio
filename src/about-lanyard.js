@@ -149,15 +149,17 @@ async function mount() {
     const portrait = await loadPortrait();
     const frontImage = buildFace(portrait) || undefined;
     const strapImage = buildStrap() || undefined;
-    createLanyard(host, {
+    const narrow = window.matchMedia('(max-width: 640px)');
+    const wide = window.matchMedia('(min-width: 981px)');
+    const lanyard = createLanyard(host, {
       frontImage,
       strapImage,
       orientation: 'portrait',
       finish: 'glossy',
       cardColor: '#ffffff',
       cornerRadius: 0.22,
-      size: 0.72,
-      anchor: 'center',
+      size: narrow.matches ? 0.62 : 0.72,
+      anchor: wide.matches ? 'right' : 'center',
       strapLength: 0.42,
       strapColor: INK,
       strapWidth: 0.9,
@@ -165,10 +167,17 @@ async function mount() {
       gravity: 1,
       damping: 0.45,
       elasticity: 0.6,
-      breeze: 0.22,
-      interactive: true,
+      breeze: wide.matches ? 0.22 : 0.14,
+      interactive: false,
       intro: true
     });
+    const syncFraming = () => lanyard.update({
+      size: narrow.matches ? 0.62 : 0.72,
+      anchor: wide.matches ? 'right' : 'center',
+      breeze: wide.matches ? 0.22 : 0.14
+    });
+    narrow.addEventListener?.('change', syncFraming);
+    wide.addEventListener?.('change', syncFraming);
   } catch (error) {
     console.warn('Lanyard unavailable', error);
   }

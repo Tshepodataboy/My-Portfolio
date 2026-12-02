@@ -956,6 +956,7 @@
 
 /* About Me — bordered panel: text + portrait */
 .about-panel{
+  position:relative;
   display:grid;
   grid-template-columns:1fr 1.05fr;
   gap:16px;
@@ -990,6 +991,15 @@
 .about-lanyard{
   position:relative;width:100%;height:660px;margin-top:-130px;
 }
+/* desktop: let the badge overlay the whole About panel instead of being clipped by its column */
+@media(min-width:981px){
+  .about-panel__main{position:static;}
+  .about-lanyard{
+    position:absolute;left:0;right:0;top:-130px;width:auto;height:660px;margin:0;z-index:2;
+    pointer-events:none;
+  }
+  .about-lanyard__fallback{left:73%;}
+}
 /* the strap leaves the panel: fade it into the page instead of ending on a hard edge */
 .about-lanyard::after{
   content:'';position:absolute;left:0;right:0;top:0;height:56px;pointer-events:none;z-index:3;
@@ -1005,7 +1015,9 @@
 @media(max-width:980px){
   .about-panel{grid-template-columns:1fr 1fr;min-height:0;padding:22px;}
   .about-panel__intro{grid-column:1 / -1;}
-  .about-panel__main{min-height:0;padding:0;}
+  .about-panel__main{grid-column:1 / -1;min-height:0;padding:0;}
+  .about-lanyard{margin-top:0;}
+  .about-lanyard::after{background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,0) 100%);}
 }
 @media(max-width:640px){
   .about-panel{grid-template-columns:1fr;gap:14px;padding:18px;margin-bottom:56px;}
