@@ -996,7 +996,7 @@
 @media(min-width:981px){
   .about-panel__main{position:static;}
   .about-lanyard{
-    position:absolute;left:0;right:-40px;top:-99px;width:auto;height:1100px;margin:0;z-index:2;
+    position:absolute;left:0;right:-170px;top:-99px;width:auto;height:1100px;margin:0;z-index:2;
     pointer-events:none;
   }
   .about-lanyard__fallback{left:73%;top:168px;}

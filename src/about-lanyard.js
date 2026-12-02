@@ -167,9 +167,9 @@ async function mount() {
       strapWidth: 0.9,
       metal: 'silver',
       gravity: 1,
-      damping: 0.45,
+      damping: 0.62,
       elasticity: 0.6,
-      breeze: wide.matches ? 0.1 : 0.12,
+      breeze: wide.matches ? 0.07 : 0.1,
       interactive: true,
       pointerSurface: surface,
       intro: true
@@ -177,7 +177,7 @@ async function mount() {
     const syncFraming = () => lanyard.update({
       size: narrow.matches ? 0.62 : (wide.matches ? 0.432 : 0.72),
       anchor: wide.matches ? 'right' : 'center',
-      breeze: wide.matches ? 0.1 : 0.12,
+      breeze: wide.matches ? 0.07 : 0.1,
       strapLength: wide.matches ? 0.1 : 0.42
     });
     narrow.addEventListener?.('change', syncFraming);
