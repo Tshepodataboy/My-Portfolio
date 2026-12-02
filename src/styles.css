@@ -640,7 +640,7 @@
   .hero-h1{display:block;}
   .hero-line{
     position:relative;display:block;width:100%;
-    aspect-ratio:13 / 1;color:var(--ink);
+    aspect-ratio:11 / 1;color:var(--ink);
   }
   .hero-line .tech-text{position:absolute;inset:0;}
   @media(max-width:640px){.hero-line{aspect-ratio:11 / 1;}}
