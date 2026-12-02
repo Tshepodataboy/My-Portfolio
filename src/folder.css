@@ -305,8 +305,9 @@
 .folder-doc-text {
   margin-top: calc(-6px * var(--folder-scale));
   margin-bottom: calc(4px * var(--folder-scale));
-  color: var(--folder-paper-ink-strong);
-  font-size: calc(9px * var(--folder-scale));
+  color: #000;
+  font-size: calc(10px * var(--folder-scale));
+  font-weight: 500;
   line-height: 1.3;
 }
 
