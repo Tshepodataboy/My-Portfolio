@@ -1898,28 +1898,55 @@ const Folder = ({
   );
 };
 
-// ---- mount into the case studies section ----
-(function mountCaseFolder() {
-  const mount = document.getElementById('case-folder-mount');
-  if (!mount) return;
-  const items = [
-    { title: 'Future Learning Summit', description: 'Star Performer · Project Management Trainee · 2027' },
-    { title: 'Predicting Learner Participation', description: 'Star Performer · AI Powered Data Analysis · 2026' },
-    { title: 'Daikibo Industrials', description: 'Job Simulation · Deloitte · 2026' },
-    { title: 'Google Business Intelligence', description: 'Certificate · Google · 2026' }
+// ---- mount docs folders inside case studies ----
+(function mountDocsFolders() {
+  const configs = [
+    {
+      id: 'docs-folder-mount-1',
+      label: 'Documentation',
+      items: [
+        { title: 'Business Requirements Document', description: 'Objectives, scope, stakeholders, and ten traceable functional requirements.' },
+        { title: 'NotebookLM Video Overview', description: 'A generated video walkthrough of this project.' },
+        { title: '360° Evaluation Report', description: 'Self, peer, and manager evaluation — 93% overall performance.' }
+      ],
+      urls: [
+        'https://drive.google.com/file/d/1uufJyARtk9VEeoujkcx4H2SZB3Uso--G/view?usp=drivesdk',
+        'https://notebook.google.com/notebook/bdcfa9d4-f987-48ee-b7af-bbaae71c4e68/artifact/b383eded-e0cf-4776-bd24-6f58d78f3a60',
+        'https://drive.google.com/file/d/1-koHRQ5qQcvIa-BGv8-9EwKsZynkqY_7/view?usp=drivesdk'
+      ]
+    },
+    {
+      id: 'docs-folder-mount-2',
+      label: 'Documentation',
+      items: [
+        { title: 'NotebookLM Video Overview', description: 'A generated video walkthrough of this project.' },
+        { title: '360° Evaluation Report', description: 'Self, peer, and manager evaluation — 96% overall performance.' },
+        { title: 'Business Requirements Document', description: 'Objectives, scope, stakeholders, and modelling requirements for the RIT dataset.' },
+        { title: 'Data Dictionary', description: 'All 31 columns documented — types, nulls, value ranges, and modelling notes.' }
+      ],
+      urls: [
+        'https://notebook.google.com/notebook/6bb1572b-e12f-4d30-8d65-d524ed8f8477/artifact/280100b2-393f-4275-ba83-71e61d416894',
+        'https://drive.google.com/file/d/1SLqwxQpHe9x0qi1xnsYXBuuH2aVkO6zl/view?usp=drivesdk',
+        'https://drive.google.com/file/d/15qYags_osslmgPJ7rFhNlkmUzsM2aINl/view?usp=drivesdk',
+        'https://drive.google.com/file/d/1YWZkMZgVY6efG09RWiyzAFOawd0FZHE7/view?usp=drivesdk'
+      ]
+    }
   ];
-  const caseIds = ['case-01', 'case-02', 'case-05', 'case-07'];
-  const root = ReactDOM.createRoot(mount);
-  root.render(React.createElement(Folder, {
-    label: 'Case Studies',
-    items: items,
-    mode: 'flap',
-    variant: 'glass',
-    color: '#E8432F',
-    paperColor: '#ffffff',
-    theme: 'light',
-    size: 0.95,
-    openOn: 'click',
-    onItemClick: (item, index) => { if (typeof go === 'function') go(caseIds[index]); }
-  }));
+  configs.forEach(cfg => {
+    const mount = document.getElementById(cfg.id);
+    if (!mount) return;
+    const root = ReactDOM.createRoot(mount);
+    root.render(React.createElement(Folder, {
+      label: cfg.label,
+      items: cfg.items,
+      mode: 'flap',
+      variant: 'glass',
+      color: '#E8432F',
+      paperColor: '#ffffff',
+      theme: 'light',
+      size: 0.9,
+      openOn: 'click',
+      onItemClick: (item, index) => { const url = cfg.urls[index]; if (url) window.open(url, '_blank', 'noopener'); }
+    }));
+  });
 })();
