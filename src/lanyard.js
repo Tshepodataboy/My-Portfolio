@@ -723,6 +723,7 @@ export default function createLanyard(container, initialProps = {}) {
     elasticity: 0.5,
     breeze: 0.5,
     interactive: true,
+    pointerSurface: null,
     intro: true,
     ...initialProps
   };
@@ -743,6 +744,7 @@ export default function createLanyard(container, initialProps = {}) {
   canvas.className = 'lanyard-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   container.appendChild(canvas);
+  const surface = settings.pointerSurface || canvas;
 
   const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const scene = new THREE.Scene();
@@ -1140,6 +1142,7 @@ export default function createLanyard(container, initialProps = {}) {
   };
 
   const setCursor = value => {
+    if (surface.style.cursor !== value) surface.style.cursor = value;
     if (canvas.style.cursor !== value) canvas.style.cursor = value;
   };
 
@@ -1168,7 +1171,7 @@ export default function createLanyard(container, initialProps = {}) {
       target: hit.point.clone()
     };
     press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
-    canvas.setPointerCapture?.(event.pointerId);
+    surface.setPointerCapture?.(event.pointerId);
     setCursor('grabbing');
     event.preventDefault();
     start();
@@ -1193,7 +1196,7 @@ export default function createLanyard(container, initialProps = {}) {
     sim.grab = null;
     if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
     press = null;
-    canvas.releasePointerCapture?.(event.pointerId);
+    surface.releasePointerCapture?.(event.pointerId);
     setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
     start();
   };
@@ -1204,12 +1207,12 @@ export default function createLanyard(container, initialProps = {}) {
     if (pickCard()) event.preventDefault();
   };
 
-  canvas.addEventListener('pointerdown', onPointerDown);
-  canvas.addEventListener('pointermove', onPointerMove);
-  canvas.addEventListener('pointerup', onPointerUp);
-  canvas.addEventListener('pointercancel', onPointerUp);
-  canvas.addEventListener('lostpointercapture', onPointerUp);
-  canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+  surface.addEventListener('pointerdown', onPointerDown);
+  surface.addEventListener('pointermove', onPointerMove);
+  surface.addEventListener('pointerup', onPointerUp);
+  surface.addEventListener('pointercancel', onPointerUp);
+  surface.addEventListener('lostpointercapture', onPointerUp);
+  surface.addEventListener('touchstart', onTouchStart, { passive: false });
 
   const resize = () => {
     view.width = Math.max(1, container.clientWidth);
@@ -1247,12 +1250,12 @@ export default function createLanyard(container, initialProps = {}) {
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('pointercancel', onPointerUp);
-      canvas.removeEventListener('lostpointercapture', onPointerUp);
-      canvas.removeEventListener('touchstart', onTouchStart);
+      surface.removeEventListener('pointerdown', onPointerDown);
+      surface.removeEventListener('pointermove', onPointerMove);
+      surface.removeEventListener('pointerup', onPointerUp);
+      surface.removeEventListener('pointercancel', onPointerUp);
+      surface.removeEventListener('lostpointercapture', onPointerUp);
+      surface.removeEventListener('touchstart', onTouchStart);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());

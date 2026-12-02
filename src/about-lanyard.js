@@ -1,4 +1,4 @@
-import createLanyard from './lanyard.js';
+import createLanyard from './lanyard.js?v=2';
 
 const PORTRAIT_URL = new URL('../assets/images/tshepo-moroke-about.jpg', import.meta.url).href;
 const INK = '#111111';
@@ -151,6 +151,7 @@ async function mount() {
     const strapImage = buildStrap() || undefined;
     const narrow = window.matchMedia('(max-width: 640px)');
     const wide = window.matchMedia('(min-width: 981px)');
+    const surface = document.getElementById('view-home') || host.closest('section') || host;
     const lanyard = createLanyard(host, {
       frontImage,
       strapImage,
@@ -158,23 +159,26 @@ async function mount() {
       finish: 'glossy',
       cardColor: '#ffffff',
       cornerRadius: 0.22,
-      size: narrow.matches ? 0.62 : 0.72,
+      // desktop layer is 1100px tall, so a smaller size keeps the card at its 475px height
+      size: narrow.matches ? 0.62 : (wide.matches ? 0.432 : 0.72),
       anchor: wide.matches ? 'right' : 'center',
-      strapLength: 0.42,
+      strapLength: wide.matches ? 0.1 : 0.42,
       strapColor: INK,
       strapWidth: 0.9,
       metal: 'silver',
       gravity: 1,
       damping: 0.45,
       elasticity: 0.6,
-      breeze: wide.matches ? 0.22 : 0.14,
-      interactive: false,
+      breeze: wide.matches ? 0.1 : 0.12,
+      interactive: true,
+      pointerSurface: surface,
       intro: true
     });
     const syncFraming = () => lanyard.update({
-      size: narrow.matches ? 0.62 : 0.72,
+      size: narrow.matches ? 0.62 : (wide.matches ? 0.432 : 0.72),
       anchor: wide.matches ? 'right' : 'center',
-      breeze: wide.matches ? 0.22 : 0.14
+      breeze: wide.matches ? 0.1 : 0.12,
+      strapLength: wide.matches ? 0.1 : 0.42
     });
     narrow.addEventListener?.('change', syncFraming);
     wide.addEventListener?.('change', syncFraming);

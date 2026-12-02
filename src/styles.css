@@ -956,7 +956,7 @@
 
 /* About Me — bordered panel: text + portrait */
 .about-panel{
-  position:relative;
+  position:relative;z-index:3;
   display:grid;
   grid-template-columns:1fr 1.05fr;
   gap:16px;
@@ -991,14 +991,15 @@
 .about-lanyard{
   position:relative;width:100%;height:660px;margin-top:-130px;
 }
-/* desktop: let the badge overlay the whole About panel instead of being clipped by its column */
+/* desktop: the badge is a large transparent layer over the About panel and the space around it,
+   so the card can be dragged over the page and is never clipped by its column */
 @media(min-width:981px){
   .about-panel__main{position:static;}
   .about-lanyard{
-    position:absolute;left:0;right:0;top:-130px;width:auto;height:660px;margin:0;z-index:2;
+    position:absolute;left:0;right:-40px;top:-99px;width:auto;height:1100px;margin:0;z-index:2;
     pointer-events:none;
   }
-  .about-lanyard__fallback{left:73%;}
+  .about-lanyard__fallback{left:73%;top:168px;}
 }
 /* the strap leaves the panel: fade it into the page instead of ending on a hard edge */
 .about-lanyard::after{
