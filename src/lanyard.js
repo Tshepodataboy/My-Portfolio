@@ -257,6 +257,35 @@ const buildCardGeometry = layout => {
   return { body, face };
 };
 
+const SHADOW_SIZE = 256;
+const SHADOW_PAD = 30;
+
+// Soft drop shadow painted once into a texture and laid behind the card, so the
+// shadow follows the card silhouette without a per-frame CSS blur filter.
+const buildShadowTexture = layout => {
+  const canvas = document.createElement('canvas');
+  canvas.width = SHADOW_SIZE;
+  canvas.height = Math.round((SHADOW_SIZE * layout.height) / layout.width);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const radius = (layout.radius / layout.width) * SHADOW_SIZE;
+  ctx.filter = `blur(${Math.round(SHADOW_SIZE * 0.062)}px)`;
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
+  ctx.beginPath();
+  traceRoundedRect(
+    ctx,
+    SHADOW_PAD,
+    SHADOW_PAD,
+    SHADOW_SIZE - SHADOW_PAD * 2,
+    canvas.height - SHADOW_PAD * 2,
+    Math.max(radius - SHADOW_PAD * 0.3, 2)
+  );
+  ctx.fill();
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+};
+
 const buildClampGeometry = width => {
   const shape = new THREE.Shape();
   const w = width * 1.16;
@@ -811,13 +840,22 @@ export default function createLanyard(container, initialProps = {}) {
     side: THREE.DoubleSide
   });
 
+  const shadowMaterial = new THREE.MeshBasicMaterial({
+    color: 0x000000,
+    transparent: true,
+    opacity: 0.46,
+    depthWrite: false
+  });
+  const shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMaterial);
+  shadowMesh.position.set(0.026, -0.036, -(THICKNESS / 2 + BEVEL + 0.012));
+
   const cardGroup = new THREE.Group();
   const bodyMesh = new THREE.Mesh(undefined, edgeMaterial);
   const frontMesh = new THREE.Mesh(undefined, frontMaterial);
   const backMesh = new THREE.Mesh(undefined, backMaterial);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_RADIUS, RING_TUBE, 18, 72), metalMaterial);
   ring.rotation.y = Math.PI / 2 - 0.7;
-  cardGroup.add(bodyMesh, frontMesh, backMesh, ring);
+  cardGroup.add(shadowMesh, bodyMesh, frontMesh, backMesh, ring);
   scene.add(cardGroup);
 
   const bandGeometry = buildBandGeometry(SAMPLES);
@@ -922,6 +960,13 @@ export default function createLanyard(container, initialProps = {}) {
       backMesh.rotation.y = Math.PI;
       backMesh.position.z = -(THICKNESS / 2 + BEVEL + 0.0006);
       ring.position.set(0, layout.ringY, 0);
+      const shadowTexture = buildShadowTexture(layout);
+      if (shadowMaterial.map) shadowMaterial.map.dispose();
+      shadowMaterial.map = shadowTexture;
+      shadowMaterial.needsUpdate = true;
+      const shadowScale = SHADOW_SIZE / (SHADOW_SIZE - SHADOW_PAD * 2);
+      shadowMesh.geometry.dispose();
+      shadowMesh.geometry = new THREE.PlaneGeometry(layout.width * shadowScale, layout.height * shadowScale);
       applied.framingKey = '';
     }
     const framingKey = `${layoutKey}|${settings.size}|${settings.anchor}|${settings.strapLength}|${view.width}|${view.height}`;
@@ -1256,9 +1301,9 @@ export default function createLanyard(container, initialProps = {}) {
       surface.removeEventListener('pointercancel', onPointerUp);
       surface.removeEventListener('lostpointercapture', onPointerUp);
       surface.removeEventListener('touchstart', onTouchStart);
-      [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
-      [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
-      [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
+      [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band, shadowMesh].forEach(mesh => mesh.geometry?.dispose());
+      [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial, shadowMaterial].forEach(material => material.dispose());
+      [frontTexture, backTexture, strapTexture, grain, weave, shadowMaterial.map].forEach(texture => texture?.dispose());
       environment.dispose();
       renderer.dispose();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
