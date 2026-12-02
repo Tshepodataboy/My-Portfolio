@@ -29,8 +29,8 @@ const PROPS = {
   draggable: true,
   bounce: 0.35,
   clickKick: true,
-  sweep: true,
-  speed: 0.9,
+  sweep: false,
+  speed: 1,
   intro: 'none',
   introDuration: 2,
   guides: false,
@@ -39,9 +39,59 @@ const PROPS = {
 
 const nodes = Array.from(document.querySelectorAll('[data-tech-line]'));
 
-nodes.forEach((node, i) => {
-  if (!node.textContent.trim()) return;
+// Keep a reference to every mounted instance so a single sweep can travel
+// across the lines in reading order instead of sweeping each line at once.
+const instances = nodes.map((node, i) => {
+  if (!node.textContent.trim()) return null;
   node.textContent = '';
   const entry = LINES[i] ?? { text: `LINE ${i + 1}`, highlight: '' };
-  createTechText(node, { ...PROPS, text: entry.text, highlight: entry.highlight });
-});
+  const api = createTechText(node, { ...PROPS, text: entry.text, highlight: entry.highlight });
+  return { node, api };
+}).filter(Boolean);
+
+// One continuous sweep: line 1 left->right, then line 2, then line 3, then
+// back to line 1. Each instance only animates while it is the active line.
+const SWEEP_LINES_PER_SECOND = 0.32;
+let clock = 0;
+let last = performance.now();
+let activeIndex = -1;
+
+function step(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+  last = now;
+  clock += dt * SWEEP_LINES_PER_SECOND;
+
+  const total = instances.length;
+  const pos = ((clock % total) + total) % total;
+  const lineIndex = Math.floor(pos);
+  const frac = pos - lineIndex;
+
+  instances.forEach((inst, i) => {
+    if (i !== lineIndex) {
+      // deactivate the others so their frames fade out
+      if (i === activeIndex) {
+        const leave = new PointerEvent('pointerleave', { bubbles: true, pointerType: 'mouse' });
+        inst.node.dispatchEvent(leave);
+      }
+      return;
+    }
+    const rect = inst.node.getBoundingClientRect();
+    if (rect.width < 4 || rect.height < 4) return;
+    const x = rect.left + rect.width * (0.06 + 0.88 * frac);
+    const y = rect.top + rect.height * 0.55;
+    const move = new PointerEvent('pointermove', {
+      clientX: x,
+      clientY: y,
+      bubbles: true,
+      pointerType: 'mouse'
+    });
+    inst.node.dispatchEvent(move);
+  });
+
+  activeIndex = lineIndex;
+  requestAnimationFrame(step);
+}
+
+if (instances.length) {
+  setTimeout(() => { last = performance.now(); requestAnimationFrame(step); }, 400);
+}
