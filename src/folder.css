@@ -293,7 +293,7 @@
 .folder-doc-title {
   overflow: hidden;
   margin-bottom: calc(4px * var(--folder-scale));
-  color: var(--folder-paper-text);
+  color: #000;
   font-size: calc(11px * var(--folder-scale));
   font-weight: 600;
   letter-spacing: -0.01em;
