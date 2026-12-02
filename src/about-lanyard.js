@@ -48,10 +48,10 @@ function drawTags(ctx) {
 function drawRole(ctx) {
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = INK;
-  ctx.font = '800 62px Archivo, Arial, sans-serif';
-  ctx.fillText('BUSINESS', 44, 208);
-  ctx.font = 'italic 700 74px "Playfair Display", Georgia, serif';
-  ctx.fillText('Analyst', 404, 210);
+  ctx.font = '800 52px Archivo, Arial, sans-serif';
+  ctx.fillText('BUSINESS INTELLIGENCE', 44, 172);
+  ctx.font = 'italic 700 58px "Playfair Display", Georgia, serif';
+  ctx.fillText('Professional', 44, 230);
 }
 
 function drawNameplate(ctx) {
@@ -81,7 +81,7 @@ function drawFooter(ctx) {
   ctx.fillStyle = 'rgba(255,255,255,0.72)';
   ctx.font = '600 22px Archivo, Arial, sans-serif';
   ctx.fillText('PRETORIA, SOUTH AFRICA', CARD_W - 44, y + 74);
-  ctx.fillText('BUSINESS ANALYSIS', CARD_W - 44, y + 108);
+  ctx.fillText('BUSINESS INTELLIGENCE', CARD_W - 44, y + 108);
 }
 
 function buildFace(portrait) {

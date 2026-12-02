@@ -1,4 +1,4 @@
-# Tshepo Moroke — Business Analysis Portfolio
+# Tshepo Moroke — Business Intelligence Portfolio
 
 Static site (no build step). Open `index.html` in a browser, or host it as-is.
 
