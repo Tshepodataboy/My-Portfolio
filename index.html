@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Anton&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="src/styles.css?v=58">
+<link rel="stylesheet" href="src/styles.css?v=62">
+<link rel="stylesheet" href="src/lanyard.css?v=1">
 </head>
 <body>
 
@@ -311,27 +312,8 @@
       </div>
     </div>
     <div class="about-panel__main">
-      <div class="about-id">
-        <svg class="about-id__lace" viewBox="0 0 120 160" aria-hidden="true">
-          <path class="about-id__lace-band" id="about-lace-path" d="M60 0 C60 46.2, 65.1 72.9, 68.8 125.7"/>
-          <text class="about-id__lace-text"><textPath href="#about-lace-path" startOffset="50%" text-anchor="middle">TSHEPO MOROKE</textPath></text>
-        </svg>
-        <div class="about-id__card">
-          <span class="about-id__clip" aria-hidden="true"></span>
-          <div class="about-id__tags">
-            <span>Portfolio</span>
-            <span class="alt">2026</span>
-          </div>
-          <p class="about-id__role">Business <em>Analyst</em></p>
-          <div class="about-id__photo">
-            <img src="assets/images/tshepo-moroke-about.jpg" alt="Tshepo Moroke at DevFest South Africa">
-          </div>
-          <p class="about-id__name">Tshepo Moroke</p>
-          <div class="about-id__foot">
-            <span>Portfolio</span>
-            <span class="about-id__foot-sub">Pretoria, South Africa<br>Business Analysis</span>
-          </div>
-        </div>
+      <div class="about-lanyard" id="about-lanyard">
+        <img class="about-lanyard__fallback" src="assets/images/tshepo-moroke-about.jpg" alt="Tshepo Moroke at DevFest South Africa" width="338" height="475">
       </div>
     </div>
   </section>
@@ -946,7 +928,8 @@
   </div>
 </footer>
 
-<script src="src/main.js?v=23"></script>
+<script src="src/main.js?v=24"></script>
+<script type="module" src="src/about-lanyard.js?v=2"></script>
 
 <div class="qual-modal-backdrop" id="qual-modal-backdrop" onclick="if(event.target===this) closeQualModal()">
   <div class="qual-modal">
