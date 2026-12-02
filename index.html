@@ -7,8 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Anton&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="src/styles.css?v=69">
+<link rel="stylesheet" href="src/styles.css?v=70">
 <link rel="stylesheet" href="src/lanyard.css?v=1">
+<link rel="stylesheet" href="src/tech-text.css?v=1">
 </head>
 <body>
 
@@ -40,7 +41,11 @@
   <div class="wrap">
     <div class="th-hero">
       <div>
-        <h1>Turning Business Data<br>Into <span style="color:var(--olive);">&#10037;</span> <span class="hero-accent-word">Actionable</span><br>Solutions</h1>
+        <h1 class="hero-h1" aria-label="Turning Business Data Into Actionable Solutions">
+          <span class="hero-line" data-tech-line>Turning Business Data</span>
+          <span class="hero-line" data-tech-line>Into &#10037; Actionable</span>
+          <span class="hero-line" data-tech-line>Solutions</span>
+        </h1>
         <div class="th-tagrow"><span>Requirements</span><span class="ast">&#10037;</span><span>Process Mapping</span><span class="ast">&#10037;</span><span>Data Analysis</span><span class="ast">&#10037;</span><span>Data Visualization</span></div>
         <div class="th-hero-buttons">
           <button class="pill ghost" onclick="openContactModal()">Get In Touch</button>
@@ -930,6 +935,7 @@
 
 <script src="src/main.js?v=24"></script>
 <script type="module" src="src/about-lanyard.js?v=16"></script>
+<script type="module" src="src/hero-tech.js?v=1"></script>
 
 <div class="qual-modal-backdrop" id="qual-modal-backdrop" onclick="if(event.target===this) closeQualModal()">
   <div class="qual-modal">

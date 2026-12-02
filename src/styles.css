@@ -637,6 +637,13 @@
     font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,50px);
     line-height:1.08;letter-spacing:-0.02em;margin:0 0 18px;text-transform:uppercase;
   }
+  .hero-h1{display:block;}
+  .hero-line{
+    position:relative;display:block;width:100%;
+    aspect-ratio:13 / 1;color:var(--ink);
+  }
+  .hero-line .tech-text{position:absolute;inset:0;}
+  @media(max-width:640px){.hero-line{aspect-ratio:11 / 1;}}
   .hero-accent-word{
     position:relative;display:inline-block;color:var(--olive);
     transition:color .25s ease;
