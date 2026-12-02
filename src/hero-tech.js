@@ -1,11 +1,11 @@
-import createTechText from './tech-text.js?v=1';
+import createTechText from './tech-text.js?v=2';
 
 // Each line renders through its own TechText canvas so the three-line
 // headline keeps its shape while every letter stays interactive.
 const LINES = [
-  'TURNING BUSINESS DATA',
-  'INTO \u2731 ACTIONABLE',
-  'SOLUTIONS'
+  { text: 'TURNING BUSINESS DATA', highlight: '' },
+  { text: 'INTO \u2735 ACTIONABLE', highlight: '\u2735 Actionable' },
+  { text: 'SOLUTIONS', highlight: '' }
 ];
 
 const PROPS = {
@@ -29,8 +29,8 @@ const PROPS = {
   draggable: true,
   bounce: 0.35,
   clickKick: true,
-  sweep: false,
-  speed: 1,
+  sweep: true,
+  speed: 0.9,
   intro: 'none',
   introDuration: 2,
   guides: false,
@@ -42,5 +42,6 @@ const nodes = Array.from(document.querySelectorAll('[data-tech-line]'));
 nodes.forEach((node, i) => {
   if (!node.textContent.trim()) return;
   node.textContent = '';
-  createTechText(node, { ...PROPS, text: LINES[i] ?? `LINE ${i + 1}` });
+  const entry = LINES[i] ?? { text: `LINE ${i + 1}`, highlight: '' };
+  createTechText(node, { ...PROPS, text: entry.text, highlight: entry.highlight });
 });

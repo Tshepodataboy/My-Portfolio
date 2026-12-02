@@ -32,6 +32,7 @@ const DEFAULTS = {
   intro: 'none',
   introDuration: 2,
   guides: false,
+  highlight: '',
   ariaHidden: false
 };
 
@@ -141,7 +142,7 @@ export function createTechText(container, options = {}) {
     target.textBaseline = 'alphabetic';
   };
 
-  const sprite = (s, view, glyph, stroke, ink) => {
+  const sprite = (s, view, glyph, stroke, color) => {
     const pad = Math.ceil(s.strokeWidth * 2 + 4);
     const left = glyph.box.x1 - pad;
     const top = glyph.box.y1 - pad;
@@ -159,7 +160,7 @@ export function createTechText(container, options = {}) {
       c.lineJoin = 'round';
       c.lineWidth = s.strokeWidth * 2;
       c.lineCap = 'butt';
-      c.strokeStyle = ink;
+      c.strokeStyle = color;
       if (s.lineStyle !== 'solid') c.setLineDash([Math.max(1, s.dashLength), Math.max(1, s.dashGap)]);
       c.strokeText(glyph.char, glyph.x, view.baseline);
       c.setLineDash([]);
@@ -167,23 +168,24 @@ export function createTechText(container, options = {}) {
       c.fillStyle = '#000000';
       c.fillText(glyph.char, glyph.x, view.baseline);
       c.globalCompositeOperation = 'source-over';
-    } else {
-      c.fillStyle = ink;
+          } else {
+      c.fillStyle = color;
       c.fillText(glyph.char, glyph.x, view.baseline);
     }
     return { image, left, top };
   };
 
-  const ensureLayout = (s, ink) => {
+  const ensureLayout = (s, ink, accent) => {
     const key = [
       s.text,
       family(s),
       s.fontWeight,
       s.fontSize,
       s.letterSpacing,
-      s.align,
-      ink,
-      s.dashLength,
+              s.align,
+        ink,
+        accent,
+        s.dashLength,
       s.dashGap,
       s.strokeWidth,
       s.lineStyle,
@@ -249,6 +251,17 @@ export function createTechText(container, options = {}) {
     word = next;
 
     const chars = Array.from(s.text);
+    const hlChars = Array.from(s.highlight || '');
+    const highlighted = new Set();
+    if (hlChars.length) {
+      for (let i = 0; i <= chars.length - hlChars.length; i++) {
+        let match = true;
+        for (let j = 0; j < hlChars.length; j++) {
+          if (String(chars[i + j]).toLowerCase() !== String(hlChars[j]).toLowerCase()) { match = false; break; }
+        }
+        if (match) for (let j = 0; j < hlChars.length; j++) highlighted.add(i + j);
+      }
+    }
     const previous = glyphs;
     glyphs = [];
     let prefix = '';
@@ -278,8 +291,8 @@ export function createTechText(container, options = {}) {
         cells: null,
         assembled: 0,
         index: i,
-        fill: sprite(s, next, base, false, ink),
-        dashes: sprite(s, next, base, true, ink)
+                  fill: sprite(s, next, base, false, highlighted.has(i) ? accent : ink),
+          dashes: sprite(s, next, base, true, highlighted.has(i) ? accent : ink)
       });
     });
     if (dragging >= 0 && glyphs[dragging]?.index !== previous[dragging]?.index) dragging = -1;
@@ -673,7 +686,7 @@ export function createTechText(container, options = {}) {
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
     last = now;
     const { ink, accent } = palette(s);
-    const view = ensureLayout(s, ink);
+    const view = ensureLayout(s, ink, accent);
     const damping = 2 * Math.sqrt(SPRING) * (1 - clamp01(s.bounce) * 0.96);
 
     if (s.intro !== introKind) {
