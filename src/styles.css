@@ -978,7 +978,12 @@
 .about-panel__intro{display:flex;flex-direction:column;padding:6px 8px 2px 2px;min-width:0;}
 .about-kicker{font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey);margin:0 0 24px;}
 .about-headline{font-family:var(--display);font-weight:800;font-size:clamp(23px,2.6vw,31px);line-height:1.16;letter-spacing:-0.02em;margin:0 0 26px;color:var(--ink);}
-.about-panel__foot{margin-top:auto;display:flex;flex-direction:column;gap:16px;}
+.about-method{list-style:none;display:flex;flex-direction:column;margin:0;padding:0;border-top:1px solid var(--line);}
+.about-method li{display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);}
+.about-method__no{font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:0.1em;color:var(--olive);}
+.about-method__label{font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:-0.01em;color:var(--ink);white-space:nowrap;}
+.about-method__note{margin-left:auto;text-align:right;font-size:11px;line-height:1.35;color:var(--grey);}
+.about-panel__foot{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:16px;}
 .about-copy{margin:0;font-size:12.5px;line-height:1.65;color:var(--grey);}
 .about-meta{gap:16px 22px;}
 .about-meta .th-meta-label{font-size:9px;margin-bottom:3px;}
@@ -1035,6 +1040,8 @@
   .about-lanyard{height:600px;margin-top:0;}
   .about-lanyard__fallback{top:152px;width:248px;height:444px;}
   .about-headline{font-size:clamp(22px,6vw,28px);}
+  .about-method li{flex-wrap:wrap;gap:0 12px;}
+  .about-method__note{margin-left:0;flex-basis:100%;text-align:left;padding-left:23px;}
 }
 
 /* Case study pages — each themed to match its case study card */
