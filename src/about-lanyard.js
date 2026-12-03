@@ -5,6 +5,8 @@ const INK = '#111111';
 const ACCENT = '#E8432F';
 const CARD_W = 1024;
 const CARD_H = 1440;
+const PANEL_TOP = 1006;
+const PANEL_SLANT = 108;
 
 function loadPortrait() {
   return new Promise(resolve => {
@@ -16,72 +18,114 @@ function loadPortrait() {
   });
 }
 
-function spacedText(ctx, text, centerX, baselineY, spacing) {
+function spacedLine(ctx, text, x, baselineY, spacing, align = 'left') {
   const chars = Array.from(text);
   const widths = chars.map(char => ctx.measureText(char).width);
   const total = widths.reduce((sum, width) => sum + width, 0) + spacing * (chars.length - 1);
-  let x = centerX - total / 2;
+  let cursor = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
   ctx.textAlign = 'left';
   chars.forEach((char, i) => {
-    ctx.fillText(char, x, baselineY);
-    x += widths[i] + spacing;
+    ctx.fillText(char, cursor, baselineY);
+    cursor += widths[i] + spacing;
   });
+  return total;
 }
 
-function drawTags(ctx) {
-  const y = 40;
-  const height = 54;
-  ctx.font = '800 25px Archivo, Arial, sans-serif';
-  const drawTag = (label, x, background) => {
-    const width = ctx.measureText(label).width + 40;
-    ctx.fillStyle = background;
-    ctx.fillRect(x, y, width, height);
-    ctx.fillStyle = '#ffffff';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(label, x + 20, y + height / 2 + 1);
-    return width;
-  };
-  const first = drawTag('PORTFOLIO', 44, ACCENT);
-  drawTag('2026', 44 + first + 10, INK);
+function roundedRect(ctx, x, y, width, height, radius) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
 }
 
-function drawRole(ctx) {
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = INK;
-  ctx.font = '800 52px Archivo, Arial, sans-serif';
-  ctx.fillText('BUSINESS INTELLIGENCE', 44, 172);
-  ctx.font = 'italic 700 58px "Playfair Display", Georgia, serif';
-  ctx.fillText('Professional', 44, 230);
+function panelPath(ctx) {
+  ctx.beginPath();
+  ctx.moveTo(0, PANEL_TOP);
+  ctx.lineTo(CARD_W * 0.56, PANEL_TOP);
+  ctx.lineTo(CARD_W, PANEL_TOP - PANEL_SLANT);
+  ctx.lineTo(CARD_W, CARD_H);
+  ctx.lineTo(0, CARD_H);
+  ctx.closePath();
 }
 
-function drawNameplate(ctx) {
-  const x = 94;
-  const y = 1136;
-  const width = CARD_W - x * 2;
-  const height = 106;
+function drawPhoto(ctx, portrait) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, CARD_W, CARD_H);
+  ctx.clip();
+  ctx.fillStyle = '#EDEDEA';
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  if (portrait) {
+    const scale = Math.max(CARD_W / portrait.width, PANEL_TOP / portrait.height) * 1.16;
+    const width = portrait.width * scale;
+    const height = portrait.height * scale;
+    const left = (CARD_W - width) / 2;
+    const top = -(height - PANEL_TOP) * 0.1;
+    ctx.drawImage(portrait, left, top, width, height);
+  }
+  ctx.restore();
+}
+
+function drawScrim(ctx) {
+  const top = ctx.createLinearGradient(0, 0, 0, 360);
+  top.addColorStop(0, 'rgba(17,17,17,0.66)');
+  top.addColorStop(0.55, 'rgba(17,17,17,0.28)');
+  top.addColorStop(1, 'rgba(17,17,17,0)');
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, CARD_W, 360);
+}
+
+function drawHeader(ctx) {
+  ctx.fillStyle = ACCENT;
+  roundedRect(ctx, 64, 54, 80, 80, 18);
+  ctx.fill();
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(x, y, width, height);
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 3;
-  ctx.strokeRect(x + 1.5, y + 1.5, width - 3, height - 3);
-  ctx.fillStyle = INK;
-  ctx.font = '800 38px Archivo, Arial, sans-serif';
-  spacedText(ctx, 'TSHEPO MOROKE', CARD_W / 2, y + height / 2 + 14, 6);
-}
-
-function drawFooter(ctx) {
-  const y = 1256;
-  ctx.fillStyle = INK;
-  ctx.fillRect(0, y, CARD_W, CARD_H - y);
+  ctx.font = '800 34px Archivo, Arial, sans-serif';
+  ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '800 32px Archivo, Arial, sans-serif';
-  spacedText(ctx, 'PORTFOLIO', 218, y + 92, 5);
+  ctx.fillText('TM', 104, 96);
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = ACCENT;
+  ctx.font = '800 52px Archivo, Arial, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillStyle = 'rgba(255,255,255,0.72)';
-  ctx.font = '600 22px Archivo, Arial, sans-serif';
-  ctx.fillText('PRETORIA, SOUTH AFRICA', CARD_W - 44, y + 74);
-  ctx.fillText('BUSINESS INTELLIGENCE', CARD_W - 44, y + 108);
+  ctx.fillText('PORTFOLIO', 960, 90);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 19px Archivo, Arial, sans-serif';
+  spacedLine(ctx, 'BUSINESS INTELLIGENCE', 960, 126, 3.4, 'right');
+}
+
+function drawPanel(ctx) {
+  panelPath(ctx);
+  ctx.fillStyle = INK;
+  ctx.fill();
+  ctx.save();
+  panelPath(ctx);
+  ctx.clip();
+  const glow = ctx.createRadialGradient(CARD_W * 0.9, CARD_H - 40, 10, CARD_W * 0.9, CARD_H - 40, 640);
+  glow.addColorStop(0, 'rgba(232,67,47,0.26)');
+  glow.addColorStop(1, 'rgba(232,67,47,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, PANEL_TOP - PANEL_SLANT, CARD_W, CARD_H);
+  ctx.restore();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 74px Archivo, Arial, sans-serif';
+  ctx.textBaseline = 'alphabetic';
+  spacedLine(ctx, 'TSHEPO MOROKE', 64, PANEL_TOP + 136, 0.5);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.24)';
+  ctx.fillRect(64, PANEL_TOP + 188, CARD_W - 128, 2);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.76)';
+  ctx.font = '600 21px Archivo, Arial, sans-serif';
+  spacedLine(ctx, 'BUSINESS INTELLIGENCE', 64, PANEL_TOP + 322, 2.6);
+  ctx.fillStyle = 'rgba(255,255,255,0.52)';
+  spacedLine(ctx, 'PRETORIA, SOUTH AFRICA', 960, PANEL_TOP + 322, 2.6, 'right');
 }
 
 function buildFace(portrait) {
@@ -93,32 +137,11 @@ function buildFace(portrait) {
 
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, CARD_W, CARD_H);
-  drawTags(ctx);
-  drawRole(ctx);
-
-  const photo = { x: 44, y: 240, width: CARD_W - 88, height: 880 };
-  ctx.fillStyle = '#F0F0EE';
-  ctx.fillRect(photo.x, photo.y, photo.width, photo.height);
-  if (portrait) {
-    const scale = Math.max(photo.width / portrait.width, photo.height / portrait.height);
-    const width = portrait.width * scale;
-    const height = portrait.height * scale;
-    const left = photo.x + (photo.width - width) / 2;
-    const top = photo.y + (photo.height - height) * 0.12;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(photo.x, photo.y, photo.width, photo.height);
-    ctx.clip();
-    ctx.drawImage(portrait, left, top, width, height);
-    ctx.restore();
-  }
-  ctx.strokeStyle = '#D8D8D4';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(photo.x + 1, photo.y + 1, photo.width - 2, photo.height - 2);
-
-  drawNameplate(ctx);
-  drawFooter(ctx);
-  return canvas.toDataURL('image/jpeg', 0.92);
+  drawPhoto(ctx, portrait);
+  drawScrim(ctx);
+  drawHeader(ctx);
+  drawPanel(ctx);
+  return canvas.toDataURL('image/jpeg', 0.94);
 }
 
 function buildStrap() {
@@ -132,7 +155,7 @@ function buildStrap() {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 64px Archivo, Arial, sans-serif';
-  spacedText(ctx, 'TSHEPO MOROKE', 512, 100, 10);
+  spacedLine(ctx, 'TSHEPO MOROKE', CARD_W / 2, 100, 10, 'center');
   ctx.fillStyle = ACCENT;
   ctx.font = '700 54px Archivo, Arial, sans-serif';
   ctx.textAlign = 'center';
