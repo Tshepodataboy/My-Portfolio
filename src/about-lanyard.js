@@ -3,10 +3,11 @@ import createLanyard from './lanyard.js?v=4';
 const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
 const INK = '#111111';
 const ACCENT = '#E8432F';
-const CARD_W = 1024;
-const CARD_H = 1440;
-const PANEL_TOP = 1006;
-const PANEL_SLANT = 108;
+const PAD = 64;
+const CARD_W = 920;
+const PANEL_TOP = 1225;
+const CARD_H = 1645;
+const PANEL_SLANT = 96;
 
 function loadPortrait() {
   return new Promise(resolve => {
@@ -57,44 +58,14 @@ function drawPhoto(ctx, portrait) {
   ctx.beginPath();
   ctx.rect(0, 0, CARD_W, CARD_H);
   ctx.clip();
-  ctx.fillStyle = INK;
+  ctx.fillStyle = '#EDEDEA';
   ctx.fillRect(0, 0, CARD_W, CARD_H);
   if (portrait) {
-    // the portrait is taller than the photo area, so it is fitted whole over a blurred copy of itself
-    const cover = Math.max(CARD_W / portrait.width, CARD_H / portrait.height);
-    const bleed = 90;
-    const wide = portrait.width * cover + bleed * 2;
-    const tall = portrait.height * cover + bleed * 2;
-    ctx.save();
-    ctx.filter = 'blur(26px)';
-    ctx.drawImage(portrait, (CARD_W - wide) / 2, (CARD_H - tall) / 2, wide, tall);
-    ctx.restore();
-
-    // sink the blurred backdrop into ink so only the sharp portrait holds the eye
-    const shade = ctx.createLinearGradient(0, 0, 0, CARD_H);
-    shade.addColorStop(0, 'rgba(17,17,17,0.74)');
-    shade.addColorStop(0.6, 'rgba(17,17,17,0.7)');
-    shade.addColorStop(1, 'rgba(17,17,17,0.88)');
-    ctx.fillStyle = shade;
-    ctx.fillRect(0, 0, CARD_W, CARD_H);
-
-    const scale = Math.min(CARD_W / portrait.width, PANEL_TOP / portrait.height);
+    // the card is cut to the portrait's aspect, so the photo runs edge to edge above the panel
+    const scale = Math.max(CARD_W / portrait.width, PANEL_TOP / portrait.height);
     const width = portrait.width * scale;
     const height = portrait.height * scale;
-    const left = (CARD_W - width) / 2;
-    ctx.drawImage(portrait, left, 0, width, height);
-
-    const fade = 90;
-    const leftFade = ctx.createLinearGradient(left, 0, left + fade, 0);
-    leftFade.addColorStop(0, 'rgba(17,17,17,0.55)');
-    leftFade.addColorStop(1, 'rgba(17,17,17,0)');
-    ctx.fillStyle = leftFade;
-    ctx.fillRect(left, 0, fade, height);
-    const rightFade = ctx.createLinearGradient(left + width, 0, left + width - fade, 0);
-    rightFade.addColorStop(0, 'rgba(17,17,17,0.55)');
-    rightFade.addColorStop(1, 'rgba(17,17,17,0)');
-    ctx.fillStyle = rightFade;
-    ctx.fillRect(left + width - fade, 0, fade, height);
+    ctx.drawImage(portrait, (CARD_W - width) / 2, 0, width, height);
   }
   ctx.restore();
 }
@@ -110,22 +81,22 @@ function drawScrim(ctx) {
 
 function drawHeader(ctx) {
   ctx.fillStyle = ACCENT;
-  roundedRect(ctx, 64, 54, 80, 80, 18);
+  roundedRect(ctx, PAD, 54, 80, 80, 18);
   ctx.fill();
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 34px Archivo, Arial, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('TM', 104, 96);
+  ctx.fillText('TM', PAD + 40, 96);
 
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = ACCENT;
   ctx.font = '800 52px Archivo, Arial, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('PORTFOLIO', 960, 90);
+  ctx.fillText('PORTFOLIO', CARD_W - PAD, 90);
   ctx.fillStyle = '#ffffff';
   ctx.font = '700 19px Archivo, Arial, sans-serif';
-  spacedLine(ctx, 'BUSINESS INTELLIGENCE', 960, 126, 3.4, 'right');
+  spacedLine(ctx, 'BUSINESS INTELLIGENCE', CARD_W - PAD, 126, 3.4, 'right');
 }
 
 function drawPanel(ctx) {
@@ -145,16 +116,16 @@ function drawPanel(ctx) {
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 74px Archivo, Arial, sans-serif';
   ctx.textBaseline = 'alphabetic';
-  spacedLine(ctx, 'TSHEPO MOROKE', 64, PANEL_TOP + 136, 0.5);
+  spacedLine(ctx, 'TSHEPO MOROKE', PAD, PANEL_TOP + 136, 0.5);
 
   ctx.fillStyle = 'rgba(255,255,255,0.24)';
-  ctx.fillRect(64, PANEL_TOP + 188, CARD_W - 128, 2);
+  ctx.fillRect(PAD, PANEL_TOP + 188, CARD_W - PAD * 2, 2);
 
   ctx.fillStyle = 'rgba(255,255,255,0.76)';
   ctx.font = '600 21px Archivo, Arial, sans-serif';
-  spacedLine(ctx, 'BUSINESS INTELLIGENCE', 64, PANEL_TOP + 322, 2.6);
+  spacedLine(ctx, 'BUSINESS INTELLIGENCE', PAD, PANEL_TOP + 322, 2.6);
   ctx.fillStyle = 'rgba(255,255,255,0.52)';
-  spacedLine(ctx, 'PRETORIA, SOUTH AFRICA', 960, PANEL_TOP + 322, 2.6, 'right');
+  spacedLine(ctx, 'PRETORIA, SOUTH AFRICA', CARD_W - PAD, PANEL_TOP + 322, 2.6, 'right');
 }
 
 function buildFace(portrait) {
@@ -184,7 +155,7 @@ function buildStrap() {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 64px Archivo, Arial, sans-serif';
-  spacedLine(ctx, 'TSHEPO MOROKE', CARD_W / 2, 100, 10, 'center');
+  spacedLine(ctx, 'TSHEPO MOROKE', 512, 100, 10, 'center');
   ctx.fillStyle = ACCENT;
   ctx.font = '700 54px Archivo, Arial, sans-serif';
   ctx.textAlign = 'center';
@@ -212,24 +183,24 @@ async function mount() {
       cardColor: '#ffffff',
       cornerRadius: 0.22,
       // desktop layer is 1100px tall, so a smaller size keeps the card at its 475px height
-      size: narrow.matches ? 0.62 : (wide.matches ? 0.432 : 0.72),
+      size: narrow.matches ? 0.58 : (wide.matches ? 0.432 : 0.72),
       anchor: wide.matches ? 'right' : 'center',
       strapLength: wide.matches ? 0.1 : 0.42,
       strapColor: INK,
       strapWidth: 0.9,
       metal: 'silver',
       gravity: 1,
-      damping: 0.62,
+      damping: 0.86,
       elasticity: 0.6,
-      breeze: wide.matches ? 0.07 : 0.1,
+      breeze: wide.matches ? 0.04 : 0.06,
       interactive: true,
       pointerSurface: surface,
       intro: true
     });
     const syncFraming = () => lanyard.update({
-      size: narrow.matches ? 0.62 : (wide.matches ? 0.432 : 0.72),
+      size: narrow.matches ? 0.58 : (wide.matches ? 0.432 : 0.72),
       anchor: wide.matches ? 'right' : 'center',
-      breeze: wide.matches ? 0.07 : 0.1,
+      breeze: wide.matches ? 0.04 : 0.06,
       strapLength: wide.matches ? 0.1 : 0.42
     });
     narrow.addEventListener?.('change', syncFraming);
