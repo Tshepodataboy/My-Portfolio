@@ -1,6 +1,6 @@
 import createLanyard from './lanyard.js?v=4';
 
-const PORTRAIT_URL = new URL('../assets/images/tshepo-moroke-about.jpg', import.meta.url).href;
+const PORTRAIT_URL = new URL('../assets/images/tshepo-moroke-badge-portrait.png', import.meta.url).href;
 const INK = '#111111';
 const ACCENT = '#E8432F';
 const CARD_W = 1024;
