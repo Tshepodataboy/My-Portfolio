@@ -862,7 +862,7 @@ export function createTechText(container, options = {}) {
     drawFrame(s, accent);
     if (!revealed && fontsReady && glyphs.length && word) {
       revealed = true;
-      (container.parentElement || container).classList.add('tech-text-ready');
+      container.classList.add('tech-text-ready');
     }
 
     const settling =
@@ -989,7 +989,7 @@ export function createTechText(container, options = {}) {
     container.removeAttribute('role');
     container.removeAttribute('aria-label');
     container.removeAttribute('aria-hidden');
-    (container.parentElement || container).classList.remove('tech-text-ready');
+    container.classList.remove('tech-text-ready');
   };
 
   const update = next => {

@@ -1,4 +1,4 @@
-import createTechText from './tech-text.js?v=3';
+import createTechText from './tech-text.js?v=4';
 
 // Each line renders through its own TechText canvas so the three-line
 // headline keeps its shape while every letter stays interactive.
