@@ -1,6 +1,6 @@
 import createLanyard from './lanyard.js?v=4';
 
-const PORTRAIT_URL = new URL('../assets/images/tshepo-moroke-badge-portrait.png', import.meta.url).href;
+const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
 const INK = '#111111';
 const ACCENT = '#E8432F';
 const CARD_W = 1024;
@@ -57,15 +57,44 @@ function drawPhoto(ctx, portrait) {
   ctx.beginPath();
   ctx.rect(0, 0, CARD_W, CARD_H);
   ctx.clip();
-  ctx.fillStyle = '#EDEDEA';
+  ctx.fillStyle = INK;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
   if (portrait) {
-    const scale = Math.max(CARD_W / portrait.width, PANEL_TOP / portrait.height) * 1.16;
+    // the portrait is taller than the photo area, so it is fitted whole over a blurred copy of itself
+    const cover = Math.max(CARD_W / portrait.width, CARD_H / portrait.height);
+    const bleed = 90;
+    const wide = portrait.width * cover + bleed * 2;
+    const tall = portrait.height * cover + bleed * 2;
+    ctx.save();
+    ctx.filter = 'blur(26px)';
+    ctx.drawImage(portrait, (CARD_W - wide) / 2, (CARD_H - tall) / 2, wide, tall);
+    ctx.restore();
+
+    // sink the blurred backdrop into ink so only the sharp portrait holds the eye
+    const shade = ctx.createLinearGradient(0, 0, 0, CARD_H);
+    shade.addColorStop(0, 'rgba(17,17,17,0.74)');
+    shade.addColorStop(0.6, 'rgba(17,17,17,0.7)');
+    shade.addColorStop(1, 'rgba(17,17,17,0.88)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+    const scale = Math.min(CARD_W / portrait.width, PANEL_TOP / portrait.height);
     const width = portrait.width * scale;
     const height = portrait.height * scale;
     const left = (CARD_W - width) / 2;
-    const top = -(height - PANEL_TOP) * 0.1;
-    ctx.drawImage(portrait, left, top, width, height);
+    ctx.drawImage(portrait, left, 0, width, height);
+
+    const fade = 90;
+    const leftFade = ctx.createLinearGradient(left, 0, left + fade, 0);
+    leftFade.addColorStop(0, 'rgba(17,17,17,0.55)');
+    leftFade.addColorStop(1, 'rgba(17,17,17,0)');
+    ctx.fillStyle = leftFade;
+    ctx.fillRect(left, 0, fade, height);
+    const rightFade = ctx.createLinearGradient(left + width, 0, left + width - fade, 0);
+    rightFade.addColorStop(0, 'rgba(17,17,17,0.55)');
+    rightFade.addColorStop(1, 'rgba(17,17,17,0)');
+    ctx.fillStyle = rightFade;
+    ctx.fillRect(left + width - fade, 0, fade, height);
   }
   ctx.restore();
 }
