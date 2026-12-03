@@ -70,7 +70,7 @@ function step(now) {
     if (i !== lineIndex) {
       // deactivate the others so their frames fade out
       if (i === activeIndex) {
-        const leave = new PointerEvent('pointerleave', { bubbles: true, pointerType: 'mouse' });
+        const leave = new PointerEvent('pointerleave', { bubbles: false, pointerType: 'mouse' });
         inst.node.dispatchEvent(leave);
       }
       return;
@@ -82,7 +82,7 @@ function step(now) {
     const move = new PointerEvent('pointermove', {
       clientX: x,
       clientY: y,
-      bubbles: true,
+      bubbles: false,
       pointerType: 'mouse'
     });
     inst.node.dispatchEvent(move);
