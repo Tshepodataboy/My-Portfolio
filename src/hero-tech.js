@@ -1,4 +1,4 @@
-import createTechText from './tech-text.js?v=4';
+import createTechText from './tech-text.js?v=6';
 
 // Each line renders through its own TechText canvas so the three-line
 // headline keeps its shape while every letter stays interactive.
@@ -43,7 +43,6 @@ const nodes = Array.from(document.querySelectorAll('[data-tech-line]'));
 // across the lines in reading order instead of sweeping each line at once.
 const instances = nodes.map((node, i) => {
   if (!node.textContent.trim()) return null;
-  node.textContent = '';
   const entry = LINES[i] ?? { text: `LINE ${i + 1}`, highlight: '' };
   const api = createTechText(node, { ...PROPS, text: entry.text, highlight: entry.highlight });
   return { node, api };

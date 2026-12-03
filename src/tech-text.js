@@ -92,6 +92,7 @@ export function createTechText(container, options = {}) {
   let visible = true;
   let alive = true;
   let layoutKey = '';
+  let lockedSize = 0;
   let sizeDirty = true;
   let requestedFont = '';
   let word = null;
@@ -210,7 +211,8 @@ export function createTechText(container, options = {}) {
       (width * 0.9) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1),
       (height * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
     );
-    const size = s.fontSize * fit;
+    const size = lockedSize || s.fontSize * fit;
+    if (!lockedSize) lockedSize = size;
     setFont(probe, s, size);
     m = probe.measureText(s.text);
     const inkWidth = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
@@ -860,7 +862,7 @@ export function createTechText(container, options = {}) {
     });
     if (presence > 0.001) drawReveal(s);
     drawFrame(s, accent);
-    if (!revealed && fontsReady && glyphs.length && word) {
+    if (!revealed && glyphs.length && word) {
       revealed = true;
       container.classList.add('tech-text-ready');
     }
@@ -883,6 +885,7 @@ export function createTechText(container, options = {}) {
 
   const resize = () => {
     sizeDirty = true;
+    lockedSize = 0;
     wake();
   };
 
@@ -994,6 +997,7 @@ export function createTechText(container, options = {}) {
 
   const update = next => {
     if (!next) return;
+    if ('text' in next || 'fontSize' in next || 'fontFamily' in next || 'fontWeight' in next) lockedSize = 0;
     Object.assign(settings, next);
     if ('text' in next && !settings.ariaHidden) container.setAttribute('aria-label', settings.text);
     invalidateLayout();
