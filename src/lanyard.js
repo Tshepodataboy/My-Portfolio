@@ -1,7 +1,7 @@
 import * as THREE from '../assets/vendor/three.module.js';
 
 const CARD_SIZES = {
-  portrait: [1.6, 2.861],
+  portrait: [1.6, 2.24],
   landscape: [2.25, 1.6]
 };
 const ANCHORS = { left: 0.27, center: 0.5, right: 0.73 };

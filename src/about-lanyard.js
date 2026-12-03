@@ -1,13 +1,14 @@
-import createLanyard from './lanyard.js?v=5';
+import createLanyard from './lanyard.js?v=6';
 
 const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
 const INK = '#111111';
 const ACCENT = '#E8432F';
 const PAD = 64;
+// playing-card proportions, 2.5in x 3.5in
 const CARD_W = 920;
-const PANEL_TOP = 1225;
-const CARD_H = 1645;
-const PANEL_SLANT = 96;
+const CARD_H = 1288;
+const PANEL_TOP = 1150;
+const PANEL_SLANT = 48;
 
 function loadPortrait() {
   return new Promise(resolve => {
@@ -61,11 +62,12 @@ function drawPhoto(ctx, portrait) {
   ctx.fillStyle = '#EDEDEA';
   ctx.fillRect(0, 0, CARD_W, CARD_H);
   if (portrait) {
-    // the card is cut to the portrait's aspect, so the photo runs edge to edge above the panel
+    // the card is cut to the photo's width, so only the ceiling and the floor below his shoes are trimmed
     const scale = Math.max(CARD_W / portrait.width, PANEL_TOP / portrait.height);
     const width = portrait.width * scale;
     const height = portrait.height * scale;
-    ctx.drawImage(portrait, (CARD_W - width) / 2, 0, width, height);
+    const top = -(height - PANEL_TOP) * 0.68;
+    ctx.drawImage(portrait, (CARD_W - width) / 2, top, width, height);
   }
   ctx.restore();
 }
@@ -106,7 +108,7 @@ function drawPanel(ctx) {
   ctx.save();
   panelPath(ctx);
   ctx.clip();
-  const glow = ctx.createRadialGradient(CARD_W * 0.9, CARD_H - 40, 10, CARD_W * 0.9, CARD_H - 40, 640);
+  const glow = ctx.createRadialGradient(CARD_W * 0.9, CARD_H - 20, 10, CARD_W * 0.9, CARD_H - 20, 460);
   glow.addColorStop(0, 'rgba(232,67,47,0.26)');
   glow.addColorStop(1, 'rgba(232,67,47,0)');
   ctx.fillStyle = glow;
@@ -114,18 +116,18 @@ function drawPanel(ctx) {
   ctx.restore();
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 74px Archivo, Arial, sans-serif';
+  ctx.font = '800 66px Archivo, Arial, sans-serif';
   ctx.textBaseline = 'alphabetic';
-  spacedLine(ctx, 'TSHEPO MOROKE', PAD, PANEL_TOP + 136, 0.5);
+  spacedLine(ctx, 'TSHEPO MOROKE', PAD, PANEL_TOP + 68, 0.5);
 
   ctx.fillStyle = 'rgba(255,255,255,0.24)';
-  ctx.fillRect(PAD, PANEL_TOP + 188, CARD_W - PAD * 2, 2);
+  ctx.fillRect(PAD, PANEL_TOP + 88, CARD_W - PAD * 2, 2);
 
   ctx.fillStyle = 'rgba(255,255,255,0.76)';
-  ctx.font = '600 21px Archivo, Arial, sans-serif';
-  spacedLine(ctx, 'BUSINESS INTELLIGENCE', PAD, PANEL_TOP + 322, 2.6);
+  ctx.font = '600 16px Archivo, Arial, sans-serif';
+  spacedLine(ctx, 'BUSINESS INTELLIGENCE', PAD, PANEL_TOP + 120, 2.2);
   ctx.fillStyle = 'rgba(255,255,255,0.52)';
-  spacedLine(ctx, 'PRETORIA, SOUTH AFRICA', CARD_W - PAD, PANEL_TOP + 322, 2.6, 'right');
+  spacedLine(ctx, 'PRETORIA, SOUTH AFRICA', CARD_W - PAD, PANEL_TOP + 120, 2.2, 'right');
 }
 
 function buildFace(portrait) {
@@ -190,7 +192,7 @@ async function mount() {
       strapWidth: 0.9,
       metal: 'silver',
       gravity: 1,
-      damping: 0.86,
+      damping: 0.95,
       elasticity: 0.6,
       breeze: wide.matches ? 0.04 : 0.06,
       interactive: true,
