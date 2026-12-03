@@ -89,7 +89,7 @@ export function createTechText(container, options = {}) {
   let dpr = 1;
   let raf = 0;
   let last = performance.now();
-  let visible = false;
+  let visible = true;
   let alive = true;
   let layoutKey = '';
   let sizeDirty = true;
@@ -100,6 +100,7 @@ export function createTechText(container, options = {}) {
   let clock = 0;
   let pulse = 0;
   let placed = false;
+  let revealed = false;
   let dragging = -1;
   let cursor = '';
   let introClock = 0;
@@ -859,6 +860,10 @@ export function createTechText(container, options = {}) {
     });
     if (presence > 0.001) drawReveal(s);
     drawFrame(s, accent);
+    if (!revealed && fontsReady && glyphs.length && word) {
+      revealed = true;
+      (container.parentElement || container).classList.add('tech-text-ready');
+    }
 
     const settling =
       moving ||
@@ -984,6 +989,7 @@ export function createTechText(container, options = {}) {
     container.removeAttribute('role');
     container.removeAttribute('aria-label');
     container.removeAttribute('aria-hidden');
+    (container.parentElement || container).classList.remove('tech-text-ready');
   };
 
   const update = next => {
