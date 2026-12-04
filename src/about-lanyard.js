@@ -1,4 +1,4 @@
-import createLanyard from './lanyard.js?v=9';
+import createLanyard from './lanyard.js?v=10';
 
 const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
 const INK = '#111111';
@@ -293,14 +293,14 @@ async function mount() {
       // desktop layer is 1100px tall, so a smaller size keeps the card at its 475px height
       size: narrow.matches ? 0.58 : (wide.matches ? 0.432 : 0.72),
       anchor: wide.matches ? 'right' : 'center',
-      strapLength: wide.matches ? 0.06 : 0.34,
+      strapLength: wide.matches ? 0.1 : 0.42,
       strapColor: INK,
       strapWidth: 0.9,
       metal: 'silver',
       gravity: 1,
-      damping: 0.99,
-      elasticity: 0.3,
-      breeze: wide.matches ? 0.01 : 0.02,
+      damping: 0.95,
+      elasticity: 0.6,
+      breeze: wide.matches ? 0.04 : 0.06,
       interactive: true,
       pointerSurface: surface,
       intro: true
@@ -309,7 +309,7 @@ async function mount() {
       size: narrow.matches ? 0.58 : (wide.matches ? 0.432 : 0.72),
       anchor: wide.matches ? 'right' : 'center',
       breeze: wide.matches ? 0.04 : 0.06,
-      strapLength: wide.matches ? 0.06 : 0.34
+      strapLength: wide.matches ? 0.1 : 0.42
     });
     narrow.addEventListener?.('change', syncFraming);
     wide.addEventListener?.('change', syncFraming);

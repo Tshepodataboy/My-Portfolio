@@ -493,7 +493,6 @@ const createSimulation = () => {
     impulses: new Float64Array(JOINTS),
     rest: 1,
     anchor: new THREE.Vector3(),
-    topAnchor: new THREE.Vector3(),
     body: {
       position: new THREE.Vector3(),
       previous: new THREE.Vector3(),
@@ -863,10 +862,6 @@ export default function createLanyard(container, initialProps = {}) {
   const band = new THREE.Mesh(bandGeometry, bandMaterial);
   band.frustumCulled = false;
   scene.add(band);
-  const upperBandGeometry = buildBandGeometry(12);
-  const upperBand = new THREE.Mesh(upperBandGeometry, bandMaterial);
-  upperBand.frustumCulled = false;
-  scene.add(upperBand);
 
   const clampGroup = new THREE.Group();
   const clampMesh = new THREE.Mesh(buildClampGeometry(STRAP_WIDTH), metalMaterial);
@@ -941,13 +936,11 @@ export default function createLanyard(container, initialProps = {}) {
     foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
     foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
     const anchorX = ((ANCHORS[settings.anchor] ?? 0.5) - 0.5) * viewWidth;
-    const anchorY = viewHeight / 2;
+    const anchorY = viewHeight / 2 + 0.2;
     const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(settings.strapLength, 0, 1));
     const hangTop = cardTop + (layout.hangY - layout.height / 2);
-    const upperLength = 0.45;
-    sim.topAnchor.set(anchorX, anchorY, 0);
-    sim.anchor.set(anchorX, anchorY - upperLength, 0);
-    configureSimulation(sim, layout, sim.anchor.y - hangTop);
+    sim.anchor.set(anchorX, anchorY, 0);
+    configureSimulation(sim, layout, anchorY - hangTop);
     sim.nodes[0].copy(sim.anchor);
     sim.previous[0].copy(sim.anchor);
   };
@@ -1052,7 +1045,7 @@ export default function createLanyard(container, initialProps = {}) {
 
   const updateBand = () => {
     const hang = sim.nodes[JOINTS];
-    const reach = EYELET_RADIUS + CLAMP_BODY + 0.12;
+    const reach = EYELET_RADIUS + CLAMP_BODY + 0.05;
     let guide = JOINTS - 1;
     while (guide > 0 && sim.nodes[guide].distanceTo(hang) < reach * 1.1) guide--;
     const axis = work.up.subVectors(sim.nodes[guide], hang);
@@ -1116,54 +1109,10 @@ export default function createLanyard(container, initialProps = {}) {
     clampGroup.position.copy(hang);
   };
 
-  const updateUpperBand = () => {
-    const N = 12;
-    const top = sim.topAnchor;
-    const bottom = sim.anchor;
-    const axis = scratch.a.subVectors(bottom, top);
-    const length = axis.length();
-    if (length < 1e-6) return;
-    axis.normalize();
-    const position = upperBandGeometry.getAttribute('position');
-    const normal = upperBandGeometry.getAttribute('normal');
-    const uv = upperBandGeometry.getAttribute('uv');
-    const columns = BAND_COLUMNS.length;
-    const repeats = length / (strapScale * tileRatio);
-    const width = strapScale;
-    for (let i = 0; i < N; i++) {
-      const t = i / (N - 1);
-      const p = scratch.b.copy(top).lerp(bottom, t);
-      const tangent = axis;
-      const toCam = scratch.c.subVectors(camera.position, p).normalize();
-      const side = scratch.d.crossVectors(toCam, tangent);
-      if (side.lengthSq() < 1e-10) side.set(1, 0, 0);
-      side.normalize();
-      const facing = scratch.e.crossVectors(tangent, side);
-      const v = (1 - t) * repeats;
-      for (let c = 0; c < columns; c++) {
-        const k = i * columns + c;
-        const offset = (BAND_COLUMNS[c] - 0.5) * width;
-        const [bendCos, bendSin] = bends[c];
-        position.setXYZ(k, p.x + side.x * offset, p.y + side.y * offset, p.z + side.z * offset);
-        normal.setXYZ(
-          k,
-          facing.x * bendCos + side.x * bendSin,
-          facing.y * bendCos + side.y * bendSin,
-          facing.z * bendCos + side.z * bendSin
-        );
-        uv.setXY(k, BAND_COLUMNS[c], v);
-      }
-    }
-    position.needsUpdate = true;
-    normal.needsUpdate = true;
-    uv.needsUpdate = true;
-  };
-
   const render = () => {
     cardGroup.position.copy(sim.body.position);
     cardGroup.quaternion.copy(sim.body.quaternion);
     updateBand();
-    updateUpperBand();
     renderer.render(scene, camera);
     if (painted) container.classList.add('is-ready');
   };
@@ -1352,7 +1301,7 @@ export default function createLanyard(container, initialProps = {}) {
       surface.removeEventListener('pointercancel', onPointerUp);
       surface.removeEventListener('lostpointercapture', onPointerUp);
       surface.removeEventListener('touchstart', onTouchStart);
-      [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band, upperBand, shadowMesh].forEach(mesh => mesh.geometry?.dispose());
+      [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band, shadowMesh].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial, shadowMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave, shadowMaterial.map].forEach(texture => texture?.dispose());
       environment.dispose();
