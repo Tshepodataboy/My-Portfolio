@@ -130,6 +130,110 @@ function drawPanel(ctx) {
   spacedLine(ctx, 'PRETORIA, SOUTH AFRICA', CARD_W - PAD, PANEL_TOP + 120, 2.2, 'right');
 }
 
+function fitFont(ctx, text, maxWidth, weight, size) {
+  let px = size;
+  ctx.font = `${weight} ${px}px Archivo, Arial, sans-serif`;
+  while (px > 20 && ctx.measureText(text).width > maxWidth) {
+    px -= 2;
+    ctx.font = `${weight} ${px}px Archivo, Arial, sans-serif`;
+  }
+  return px;
+}
+
+function drawBackHeader(ctx) {
+  ctx.fillStyle = ACCENT;
+  roundedRect(ctx, PAD, 54, 80, 80, 18);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 34px Archivo, Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('TM', PAD + 40, 96);
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = ACCENT;
+  ctx.font = '800 52px Archivo, Arial, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('CONTACT', CARD_W - PAD, 90);
+  ctx.fillStyle = 'rgba(255,255,255,0.72)';
+  ctx.font = '700 19px Archivo, Arial, sans-serif';
+  spacedLine(ctx, 'TSHEPO DATABOY', CARD_W - PAD, 126, 3.4, 'right');
+}
+
+const BACK_ROWS = [
+  ['EMAIL', 'tshepodataboy@gmail.com'],
+  ['LINKEDIN', 'linkedin.com/in/tshepodataboy'],
+  ['BASED IN', 'Pretoria, South Africa'],
+  ['FOCUS', 'Business Intelligence']
+];
+
+function drawBackDetails(ctx) {
+  const top = 210;
+  const step = 232;
+  BACK_ROWS.forEach(([label, value], index) => {
+    const labelY = top + index * step;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = ACCENT;
+    ctx.font = '700 22px Archivo, Arial, sans-serif';
+    spacedLine(ctx, label, PAD, labelY, 4);
+
+    const px = fitFont(ctx, value, CARD_W - PAD * 2, 700, 58);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 ${px}px Archivo, Arial, sans-serif`;
+    ctx.fillText(value, PAD, labelY + 78);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    ctx.fillRect(PAD, labelY + 126, CARD_W - PAD * 2, 2);
+  });
+}
+
+function drawBackPanel(ctx) {
+  panelPath(ctx);
+  ctx.fillStyle = ACCENT;
+  ctx.fill();
+
+  ctx.fillStyle = INK;
+  ctx.font = '800 66px Archivo, Arial, sans-serif';
+  ctx.textBaseline = 'alphabetic';
+  spacedLine(ctx, 'GET IN TOUCH', PAD, PANEL_TOP + 68, 0.5);
+
+  ctx.fillStyle = 'rgba(17,17,17,0.24)';
+  ctx.fillRect(PAD, PANEL_TOP + 88, CARD_W - PAD * 2, 2);
+
+  ctx.fillStyle = 'rgba(17,17,17,0.74)';
+  ctx.font = '600 16px Archivo, Arial, sans-serif';
+  spacedLine(ctx, 'TSHEPO MOROKE', PAD, PANEL_TOP + 120, 2.2);
+  spacedLine(ctx, 'PRETORIA, SOUTH AFRICA', CARD_W - PAD, PANEL_TOP + 120, 2.2, 'right');
+}
+
+function buildBack() {
+  const canvas = document.createElement('canvas');
+  canvas.width = CARD_W;
+  canvas.height = CARD_H;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+  const glow = ctx.createRadialGradient(CARD_W * 0.18, CARD_H * 0.42, 10, CARD_W * 0.18, CARD_H * 0.42, 640);
+  glow.addColorStop(0, 'rgba(232,67,47,0.22)');
+  glow.addColorStop(1, 'rgba(232,67,47,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+  ctx.lineWidth = 2;
+  roundedRect(ctx, 26, 26, CARD_W - 52, CARD_H - 52, 24);
+  ctx.stroke();
+
+  drawBackHeader(ctx);
+  drawBackDetails(ctx);
+  drawBackPanel(ctx);
+  return canvas.toDataURL('image/jpeg', 0.94);
+}
+
 function buildFace(portrait) {
   const canvas = document.createElement('canvas');
   canvas.width = CARD_W;
@@ -173,12 +277,14 @@ async function mount() {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const portrait = await loadPortrait();
     const frontImage = buildFace(portrait) || undefined;
+    const backImage = buildBack() || undefined;
     const strapImage = buildStrap() || undefined;
     const narrow = window.matchMedia('(max-width: 640px)');
     const wide = window.matchMedia('(min-width: 981px)');
     const surface = document.getElementById('view-home') || host.closest('section') || host;
     const lanyard = createLanyard(host, {
       frontImage,
+      backImage,
       strapImage,
       orientation: 'portrait',
       finish: 'glossy',
