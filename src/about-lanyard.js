@@ -1,4 +1,4 @@
-import createLanyard from './lanyard.js?v=7';
+import createLanyard from './lanyard.js?v=8';
 
 const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
 const INK = '#111111';
