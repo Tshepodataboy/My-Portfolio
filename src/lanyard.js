@@ -941,10 +941,10 @@ export default function createLanyard(container, initialProps = {}) {
     foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
     foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
     const anchorX = ((ANCHORS[settings.anchor] ?? 0.5) - 0.5) * viewWidth;
-    const anchorY = viewHeight / 2 + 0.2;
+    const anchorY = viewHeight / 2;
     const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(settings.strapLength, 0, 1));
     const hangTop = cardTop + (layout.hangY - layout.height / 2);
-    const upperLength = 0.22;
+    const upperLength = 0.45;
     sim.topAnchor.set(anchorX, anchorY, 0);
     sim.anchor.set(anchorX, anchorY - upperLength, 0);
     configureSimulation(sim, layout, sim.anchor.y - hangTop);
