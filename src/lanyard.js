@@ -1045,7 +1045,7 @@ export default function createLanyard(container, initialProps = {}) {
 
   const updateBand = () => {
     const hang = sim.nodes[JOINTS];
-    const reach = EYELET_RADIUS + CLAMP_BODY + 0.05;
+    const reach = EYELET_RADIUS + CLAMP_BODY + 0.12;
     let guide = JOINTS - 1;
     while (guide > 0 && sim.nodes[guide].distanceTo(hang) < reach * 1.1) guide--;
     const axis = work.up.subVectors(sim.nodes[guide], hang);
