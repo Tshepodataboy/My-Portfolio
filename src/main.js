@@ -34,6 +34,17 @@ function qualTab(i){
     if(!isOpen){ panel.classList.add('open'); card.classList.add('open'); }
   }
 
+  // Vertical-only scrolling. The lanyard layer is intentionally wider than the
+  // viewport (it runs past the right edge), so scrollIntoView and native fragment
+  // jumps both try to reveal its full width and slide the page sideways.
+  function scrollToElement(el, delay){
+    if(!el) return;
+    setTimeout(() => {
+      const top = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+      window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'smooth' });
+    }, delay == null ? 30 : delay);
+  }
+
   function go(target){
     const backdrop = document.getElementById('qual-modal-backdrop');
     if(backdrop && backdrop.classList.contains('open')) closeQualModal();
@@ -42,8 +53,13 @@ function qualTab(i){
 
   function goToCard(){
     const el = document.getElementById('about-lanyard');
-    go('about-lanyard');
-    if(el) setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+    const backdrop = document.getElementById('qual-modal-backdrop');
+    if(backdrop && backdrop.classList.contains('open')) closeQualModal();
+    // pushState instead of location.hash: the browser's own jump to the
+    // #about-lanyard fragment is what nudged the page horizontally.
+    if(location.hash !== '#about-lanyard') history.pushState(null, '', '#about-lanyard');
+    route();
+    scrollToElement(el, 60);
     let tries = 0;
     const attempt = () => {
       if(typeof window.flipAboutCard === 'function'){ window.flipAboutCard(); return; }
@@ -174,7 +190,7 @@ function qualTab(i){
       const baseView = certMatch[1];
       document.getElementById('view-' + baseView).classList.add('active');
       const el = document.getElementById(hash);
-      if(el){ setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 30); }
+      if(el){ scrollToElement(el); }
       else { window.scrollTo(0,0); }
     } else if(caseViews.includes(hash)){
       document.getElementById('view-' + hash).classList.add('active');
@@ -183,7 +199,7 @@ function qualTab(i){
       document.getElementById('view-home').classList.add('active');
       if(hash && hash !== 'home'){
         const el = document.getElementById(hash);
-        if(el){ setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 30); }
+        if(el){ scrollToElement(el); }
         else { window.scrollTo(0,0); }
       } else {
         window.scrollTo(0,0);
@@ -192,6 +208,7 @@ function qualTab(i){
   }
 
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
   window.addEventListener('DOMContentLoaded', route);
 
   function openContactModal(){
