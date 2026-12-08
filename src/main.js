@@ -40,6 +40,18 @@ function qualTab(i){
     location.hash = target;
   }
 
+  function goToCard(){
+    const el = document.getElementById('about-lanyard');
+    go('about-lanyard');
+    if(el) setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+    let tries = 0;
+    const attempt = () => {
+      if(typeof window.flipAboutCard === 'function'){ window.flipAboutCard(); return; }
+      if(tries++ < 25) setTimeout(attempt, 120);
+    };
+    setTimeout(attempt, 700);
+  }
+
   (function(){
     var navEl = document.querySelector('.nav');
     if(!navEl) return;
@@ -245,5 +257,5 @@ function qualTab(i){
   function closeMobileNavAndContact(){
     const panel = document.getElementById('nav-mobile-panel');
     if(panel) panel.classList.remove('open');
-    openContactModal();
+    goToCard();
   }

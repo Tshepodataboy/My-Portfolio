@@ -25,7 +25,7 @@
       <li><button onclick="go('work')">Case Studies</button></li>
       <li><button onclick="go('qualifications')">Qualifications</button></li>
       <li><button onclick="go('about')">About</button></li>
-      <li><button onclick="openContactModal()">Contact</button></li>
+      <li><button onclick="goToCard()">Contact</button></li>
     </ul>
     <button class="nav-cta" onclick="go('work')">See Case Studies</button>
     <button class="nav-burger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -49,7 +49,7 @@
         </h1>
         <div class="th-tagrow"><span>Requirements</span><span class="ast">&#10037;</span><span>Process Mapping</span><span class="ast">&#10037;</span><span>Data Analysis</span><span class="ast">&#10037;</span><span>Data Visualization</span></div>
         <div class="th-hero-buttons">
-          <button class="pill ghost" onclick="go('about-lanyard')">Get In Touch</button>
+          <button class="pill ghost" onclick="goToCard()">Get In Touch</button>
         </div>
       </div>
       <div class="th-photo-col">
@@ -320,7 +320,7 @@
           <div><div class="th-meta-label">Education</div><div class="th-meta-value">Business Management N6</div></div>
           <div><div class="th-meta-label">Focus</div><div class="th-meta-value">Business Intelligence</div></div>
         </div>
-        <button class="about-cta" onclick="openContactModal()">Get in touch</button>
+        <button class="about-cta" onclick="goToCard()">Get in touch</button>
       </div>
     </div>
     <div class="about-panel__main">
@@ -854,8 +854,8 @@
   </div>
 </footer>
 
-<script src="src/main.js?v=25"></script>
-<script type="module" src="src/about-lanyard.js?v=27"></script>
+<script src="src/main.js?v=26"></script>
+<script type="module" src="src/about-lanyard.js?v=28"></script>
 <script type="module" src="src/hero-tech.js?v=7"></script>
 <script defer crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script defer crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>

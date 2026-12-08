@@ -1289,6 +1289,11 @@ export default function createLanyard(container, initialProps = {}) {
       settings.orientation = settings.orientation === 'landscape' ? 'landscape' : 'portrait';
       apply();
     },
+    flipCard() {
+      start();
+      flip(sim.body.position.clone());
+      return sim.turn !== 0;
+    },
     destroy() {
       alive = false;
       cancelAnimationFrame(raf);

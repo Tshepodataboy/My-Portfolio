@@ -1,4 +1,4 @@
-import createLanyard from './lanyard.js?v=10';
+import createLanyard from './lanyard.js?v=11';
 
 const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
 const INK = '#111111';
@@ -305,6 +305,11 @@ async function mount() {
       pointerSurface: surface,
       intro: true
     });
+    window.flipAboutCard = () => {
+      const back = lanyard.flipCard?.();
+      host.dataset.cardFace = back ? 'back' : 'front';
+      return back;
+    };
     const syncFraming = () => lanyard.update({
       size: narrow.matches ? 0.58 : (wide.matches ? 0.432 : 0.72),
       anchor: wide.matches ? 'right' : 'center',
