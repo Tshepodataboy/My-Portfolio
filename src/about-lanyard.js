@@ -221,7 +221,14 @@ function drawBackDetails(ctx) {
     if (url) {
       const cy = labelY + ROW_VALUE_DROP - Math.round(px * 0.34);
       drawForward(ctx, arrowCx, cy);
-      BACK_LINK_ZONES.push({ cx: arrowCx, cy, r: ARROW_RADIUS, url });
+      // Generous tap target: the arrow button and the whole row beside it.
+      BACK_LINK_ZONES.push({
+        x0: 0,
+        x1: CARD_W,
+        y0: labelY - 16,
+        y1: labelY + ROW_STEP - 16,
+        url
+      });
     }
 
     ctx.fillStyle = 'rgba(255,255,255,0.14)';
@@ -328,7 +335,9 @@ async function mount() {
       if (face !== 'back' || !u) return false;
       const x = u * CARD_W;
       const y = (1 - v) * CARD_H;
-      const zone = BACK_LINK_ZONES.find(item => Math.hypot(x - item.cx, y - item.cy) <= item.r + 24);
+      const zone = BACK_LINK_ZONES.find(
+        item => x >= item.x0 && x <= item.x1 && y >= item.y0 && y <= item.y1
+      );
       if (!zone) return false;
       if (zone.url.startsWith('mailto:')) window.location.href = zone.url;
       else window.open(zone.url, '_blank', 'noopener');
