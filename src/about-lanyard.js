@@ -1,4 +1,4 @@
-import createLanyard from './lanyard.js?v=11';
+import createLanyard from './lanyard.js?v=12';
 
 const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
 const INK = '#111111';
@@ -305,7 +305,14 @@ async function mount() {
       pointerSurface: surface,
       intro: true
     });
+    // Always land on the contact (back) side. A second press must not
+    // flip the card back to the photo side.
     window.flipAboutCard = () => {
+      if (typeof lanyard.showBack === 'function') {
+        lanyard.showBack();
+        host.dataset.cardFace = 'back';
+        return true;
+      }
       const back = lanyard.flipCard?.();
       host.dataset.cardFace = back ? 'back' : 'front';
       return back;

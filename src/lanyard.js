@@ -1294,6 +1294,12 @@ export default function createLanyard(container, initialProps = {}) {
       flip(sim.body.position.clone());
       return sim.turn !== 0;
     },
+    // Show the back (contact) side. Does nothing when it is already there.
+    showBack() {
+      start();
+      if (sim.turn === 0) flip(sim.body.position.clone());
+      return true;
+    },
     destroy() {
       alive = false;
       cancelAnimationFrame(raf);
