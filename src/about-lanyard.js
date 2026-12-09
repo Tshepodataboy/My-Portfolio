@@ -1,4 +1,4 @@
-import createLanyard from './lanyard.js?v=12';
+import createLanyard from './lanyard.js?v=13';
 
 const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
 const INK = '#111111';
@@ -161,27 +161,68 @@ function drawBackHeader(ctx) {
 }
 
 const BACK_ROWS = [
-  ['EMAIL', 'tshepodataboy@gmail.com'],
-  ['LINKEDIN', 'linkedin.com/in/tshepodataboy'],
-  ['BASED IN', 'Pretoria, South Africa'],
-  ['FOCUS', 'Business Intelligence']
+  ['EMAIL', 'tshepodataboy@gmail.com', 'mailto:tshepodataboy@gmail.com'],
+  ['GITHUB', 'github.com/tshepodataboy', 'https://github.com/tshepodataboy'],
+  ['LINKEDIN', 'linkedin.com/in/tshepodataboy', 'https://www.linkedin.com/in/tshepodataboy'],
+  ['BASED IN', 'Pretoria, South Africa', null],
+  ['FOCUS', 'Business Intelligence', null]
 ];
 
+const ROW_TOP = 210;
+const ROW_STEP = 186;
+const ROW_VALUE_DROP = 78;
+const ARROW_RADIUS = 34;
+const ARROW_GAP = 26;
+
+// Clickable areas on the back face, in card pixel space.
+const BACK_LINK_ZONES = [];
+
+function drawForward(ctx, cx, cy) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, ARROW_RADIUS, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = ACCENT;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(cx - 11, cy + 11);
+  ctx.lineTo(cx + 11, cy - 11);
+  ctx.moveTo(cx - 3, cy - 11);
+  ctx.lineTo(cx + 11, cy - 11);
+  ctx.lineTo(cx + 11, cy + 3);
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawBackDetails(ctx) {
-  const top = 210;
-  const step = 232;
-  BACK_ROWS.forEach(([label, value], index) => {
-    const labelY = top + index * step;
+  BACK_LINK_ZONES.length = 0;
+  BACK_ROWS.forEach(([label, value, url], index) => {
+    const labelY = ROW_TOP + index * ROW_STEP;
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
     ctx.fillStyle = ACCENT;
     ctx.font = '700 22px Archivo, Arial, sans-serif';
     spacedLine(ctx, label, PAD, labelY, 4);
 
-    const px = fitFont(ctx, value, CARD_W - PAD * 2, 700, 58);
+    const arrowCx = CARD_W - PAD - ARROW_RADIUS;
+    const room = url ? arrowCx - ARROW_RADIUS - ARROW_GAP - PAD : CARD_W - PAD * 2;
+    const px = fitFont(ctx, value, room, 700, 58);
     ctx.fillStyle = '#ffffff';
     ctx.font = `700 ${px}px Archivo, Arial, sans-serif`;
-    ctx.fillText(value, PAD, labelY + 78);
+    ctx.fillText(value, PAD, labelY + ROW_VALUE_DROP);
+
+    if (url) {
+      const cy = labelY + ROW_VALUE_DROP - Math.round(px * 0.34);
+      drawForward(ctx, arrowCx, cy);
+      BACK_LINK_ZONES.push({ cx: arrowCx, cy, r: ARROW_RADIUS, url });
+    }
 
     ctx.fillStyle = 'rgba(255,255,255,0.14)';
     ctx.fillRect(PAD, labelY + 126, CARD_W - PAD * 2, 2);
@@ -282,7 +323,19 @@ async function mount() {
     const narrow = window.matchMedia('(max-width: 640px)');
     const wide = window.matchMedia('(min-width: 981px)');
     const surface = document.getElementById('view-home') || host.closest('section') || host;
+    // A tap on a forward button opens that page. Other taps still flip.
+    const handleCardTap = ({ face, u, v }) => {
+      if (face !== 'back' || !u) return false;
+      const x = u * CARD_W;
+      const y = (1 - v) * CARD_H;
+      const zone = BACK_LINK_ZONES.find(item => Math.hypot(x - item.cx, y - item.cy) <= item.r + 24);
+      if (!zone) return false;
+      if (zone.url.startsWith('mailto:')) window.location.href = zone.url;
+      else window.open(zone.url, '_blank', 'noopener');
+      return true;
+    };
     const lanyard = createLanyard(host, {
+      onCardTap: handleCardTap,
       frontImage,
       backImage,
       strapImage,

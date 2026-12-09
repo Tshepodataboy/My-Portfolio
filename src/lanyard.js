@@ -753,6 +753,7 @@ export default function createLanyard(container, initialProps = {}) {
     breeze: 0.5,
     interactive: true,
     pointerSurface: null,
+    onCardTap: null,
     intro: true,
     ...initialProps
   };
@@ -1215,7 +1216,15 @@ export default function createLanyard(container, initialProps = {}) {
       from: hit.point.clone(),
       target: hit.point.clone()
     };
-    press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
+    press = {
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now(),
+      point: hit.point.clone(),
+      tap: hit.uv
+        ? { u: hit.uv.x, v: hit.uv.y, face: hit.object === backMesh ? 'back' : 'front' }
+        : null
+    };
     surface.setPointerCapture?.(event.pointerId);
     setCursor('grabbing');
     event.preventDefault();
@@ -1239,7 +1248,11 @@ export default function createLanyard(container, initialProps = {}) {
   const onPointerUp = event => {
     if (!sim.grab) return;
     sim.grab = null;
-    if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
+    if (press && event.type === 'pointerup' && performance.now() - press.time < 450) {
+      const handled =
+        press.tap && typeof settings.onCardTap === 'function' && settings.onCardTap(press.tap) === true;
+      if (!handled) flip(press.point);
+    }
     press = null;
     surface.releasePointerCapture?.(event.pointerId);
     setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
