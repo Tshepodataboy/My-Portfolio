@@ -772,10 +772,10 @@ export function createTechText(container, options = {}) {
     const focus = introducing ? typing : dragging >= 0 ? dragging : active ? glyphAt(lens.x, lens.y) : -1;
     if (focus >= 0 && s.selection) {
       const glyph = glyphs[focus];
-      const bx1 = glyph.box.x1 + glyph.offset.x - 6;
-      const by1 = glyph.box.y1 + glyph.offset.y - 6;
-      const bx2 = glyph.box.x2 + glyph.offset.x + 6;
-      const by2 = glyph.box.y2 + glyph.offset.y + 6;
+      const bx1 = glyph.box.x1 + glyph.offset.x;
+      const by1 = glyph.box.y1 + glyph.offset.y;
+      const bx2 = glyph.box.x2 + glyph.offset.x;
+      const by2 = glyph.box.y2 + glyph.offset.y;
       if (frame.index < 0 || frame.alpha < 0.02) {
         frame.x1 = bx1;
         frame.y1 = by1;

@@ -1,4 +1,4 @@
-import createTechText from './tech-text.js?v=6';
+import createTechText from './tech-text.js?v=7';
 
 // Each line renders through its own TechText canvas so the three-line
 // headline keeps its shape while every letter stays interactive.
@@ -76,8 +76,8 @@ function step(now) {
     }
     const rect = inst.node.getBoundingClientRect();
     if (rect.width < 4 || rect.height < 4) return;
-    const x = rect.left + rect.width * (0.06 + 0.88 * frac);
-    const y = rect.top + rect.height * 0.55;
+    const x = rect.left + rect.width * (0.05 + 0.90 * frac);
+    const y = rect.top + rect.height * 0.5;
     const move = new PointerEvent('pointermove', {
       clientX: x,
       clientY: y,
