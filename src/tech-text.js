@@ -776,13 +776,13 @@ export function createTechText(container, options = {}) {
       const by1 = glyph.box.y1 + glyph.offset.y;
       const bx2 = glyph.box.x2 + glyph.offset.x;
       const by2 = glyph.box.y2 + glyph.offset.y;
-      if (frame.index < 0 || frame.alpha < 0.02) {
+      if (frame.index < 0 || frame.alpha < 0.02 || frame.index !== focus) {
         frame.x1 = bx1;
         frame.y1 = by1;
         frame.x2 = bx2;
         frame.y2 = by2;
       }
-      const glide = focus === dragging ? 0.02 : 0.08;
+      const glide = 0.02;
       frame.x1 = approach(frame.x1, bx1, dt, glide);
       frame.y1 = approach(frame.y1, by1, dt, glide);
       frame.x2 = approach(frame.x2, bx2, dt, glide);

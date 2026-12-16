@@ -1,4 +1,4 @@
-import createTechText from './tech-text.js?v=7';
+import createTechText from './tech-text.js?v=8';
 
 // Each line renders through its own TechText canvas so the three-line
 // headline keeps its shape while every letter stays interactive.
@@ -50,7 +50,7 @@ const instances = nodes.map((node, i) => {
 
 // One continuous sweep: line 1 left->right, then line 2, then line 3, then
 // back to line 1. Each instance only animates while it is the active line.
-const SWEEP_LINES_PER_SECOND = 0.32;
+const SWEEP_LINES_PER_SECOND = 0.15;
 let clock = 0;
 let last = performance.now();
 let activeIndex = -1;
