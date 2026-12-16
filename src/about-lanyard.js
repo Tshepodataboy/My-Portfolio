@@ -1,6 +1,6 @@
 import createLanyard from './lanyard.js?v=13';
 
-const PORTRAIT_URL = new URL('../assets/images/tshepo-databoy-corporate-portrait.png', import.meta.url).href;
+const PORTRAIT_URL = 'https://res.cloudinary.com/dwd83begj/image/upload/v1795555714/WhatsApp_Image_2026-11-24_at_23.27.26_vpvhup.jpg';
 const INK = '#111111';
 const ACCENT = '#E8432F';
 const PAD = 64;
@@ -13,6 +13,7 @@ const PANEL_SLANT = 48;
 function loadPortrait() {
   return new Promise(resolve => {
     const image = new Image();
+    image.crossOrigin = 'anonymous';
     image.decoding = 'async';
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
