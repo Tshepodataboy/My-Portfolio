@@ -13,7 +13,7 @@ const PROPS = {
   fontWeight: 800,
   fontSize: 150,
   letterSpacing: -0.02,
-  align: 'left',
+  align: window.matchMedia?.('(max-width: 820px)').matches ? 'center' : 'left',
   color: '#111111',
   accentColor: '#E8432F',
   reach: 170,
@@ -47,6 +47,13 @@ const instances = nodes.map((node, i) => {
   const api = createTechText(node, { ...PROPS, text: entry.text, highlight: entry.highlight });
   return { node, api };
 }).filter(Boolean);
+
+// Center the headline on small screens so it lines up with the portrait.
+const narrowQuery = window.matchMedia?.('(max-width: 820px)');
+narrowQuery?.addEventListener?.('change', () => {
+  const next = { align: narrowQuery.matches ? 'center' : 'left' };
+  instances.forEach(inst => inst.api.update(next));
+});
 
 // One continuous sweep: line 1 left->right, then line 2, then line 3, then
 // back to line 1. Each instance only animates while it is the active line.
