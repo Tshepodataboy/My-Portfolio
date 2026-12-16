@@ -1397,11 +1397,15 @@
   transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
 }
 .proj-card:hover{transform:translateY(-4px);box-shadow:0 28px 54px rgba(17,17,17,0.12);border-color:#c9c9c3;}
-.proj-card__shot{
-  position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;aspect-ratio:5/4;
-  padding:56px 0 14px;
+.proj-card__media{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  padding:56px 0 18px;
   background:radial-gradient(120% 95% at 50% 0%,#fcfcfb 0%,#f1f1ee 55%,#e6e6e1 100%);
   border-right:1px solid var(--line);
+}
+.proj-card__shot{
+  position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  flex:1;min-height:0;width:100%;
 }
 /* Laptop + phone mockup that displays the live site.
    Every size is in cqw (1cqw = 1% of the mockup width), so the devices,
@@ -1530,7 +1534,7 @@
   border:1px solid var(--line);padding:6px 12px;border-radius:100px;
 }
 .proj-card__cta{
-  margin-top:auto;display:inline-flex;align-items:center;gap:8px;
+  margin:28px 0 0;display:inline-flex;align-items:center;gap:8px;
   background:var(--olive);color:#fff;text-decoration:none;
   font-family:var(--display);font-weight:700;font-size:13.5px;
   padding:12px 22px;border-radius:100px;
@@ -1539,10 +1543,15 @@
 .proj-card__cta svg{width:15px;height:15px;display:block;}
 .proj-card__cta:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(232,67,47,0.32);}
 .proj-card__shot:focus-visible,.proj-card__cta:focus-visible{outline:2px solid var(--olive);outline-offset:3px;}
+@media(max-width:1100px){
+  .proj-card__media{padding-top:44px;}
+}
 @media(max-width:900px){
   .proj-card{grid-template-columns:1fr;}
-  .proj-card__shot{aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--line);padding:52px 0 12px;}
+  .proj-card__media{padding:0 0 20px;border-right:0;border-bottom:1px solid var(--line);}
+  .proj-card__shot{flex:none;aspect-ratio:4/3;padding:52px 0 12px;}
   .proj-mock{width:88%;}
+  .proj-card__cta{margin-top:14px;}
   .proj-card__body{padding:24px 22px 24px;}
 }
 @media(prefers-reduced-motion:reduce){
