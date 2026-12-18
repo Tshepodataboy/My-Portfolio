@@ -1045,18 +1045,18 @@
 .about-desk__mug::after{content:'';position:absolute;right:-26px;top:14px;width:22px;height:22px;border-radius:50%;border:6px solid #F1EFEA;box-shadow:0 2px 3px rgba(17,17,17,0.18);}
 /* sticky note */
 .about-desk__note{
-  position:absolute;right:34px;bottom:24px;width:72px;height:72px;border-radius:2px;
+  position:absolute;right:40px;bottom:28px;width:56px;height:56px;border-radius:2px;
   background:linear-gradient(160deg,#F1573F 0%,#E8432F 55%,#D03A28 100%);
-  transform:rotate(-5deg);
+  transform:rotate(-7deg);
   box-shadow:0 14px 20px -12px rgba(0,0,0,0.65),0 2px 4px rgba(0,0,0,0.35);
 }
-.about-desk__note::before{content:'';position:absolute;left:12px;right:12px;top:18px;height:20px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,0.88) 0 2px,transparent 2px 9px);}
-.about-desk__note::after{content:'';position:absolute;right:0;bottom:0;width:16px;height:16px;background:linear-gradient(135deg,rgba(255,255,255,0.35) 0 50%,rgba(0,0,0,0.25) 50% 100%);}
+.about-desk__note::before{content:'';position:absolute;left:9px;right:9px;top:14px;height:16px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,0.88) 0 2px,transparent 2px 8px);}
+.about-desk__note::after{content:'';position:absolute;right:0;bottom:0;width:12px;height:12px;background:linear-gradient(135deg,rgba(255,255,255,0.35) 0 50%,rgba(0,0,0,0.25) 50% 100%);}
 /* pen on the mat */
 .about-desk__pen{
-  position:absolute;left:calc(68% + 36px);bottom:44px;width:132px;height:9px;border-radius:6px;
+  position:absolute;left:calc(68% + 24px);bottom:46px;width:170px;height:7px;border-radius:5px;
   background:linear-gradient(90deg,#E8432F 0 16%,#3A3A3A 16% 84%,#C9C5BD 84% 100%);
-  transform:rotate(-24deg);transform-origin:20% 50%;
+  transform:rotate(-22deg);transform-origin:20% 50%;
   box-shadow:0 8px 10px -6px rgba(0,0,0,0.55);
 }
 /* Lanyard ID badge — React Bits <Lanyard /> (three.js), mounted by about-lanyard.js */
@@ -1095,10 +1095,10 @@
   .about-desk__mug{top:12px;right:30px;width:50px;height:50px;}
   .about-desk__mug::before{inset:6px;}
   .about-desk__mug::after{right:-22px;top:11px;width:18px;height:18px;border-width:6px;}
-  .about-desk__note{right:18px;bottom:20px;width:58px;height:58px;}
-  .about-desk__note::before{left:10px;right:10px;top:14px;height:18px;}
-  .about-desk__note::after{width:13px;height:13px;}
-  .about-desk__pen{left:20px;bottom:28px;width:100px;height:8px;transform:rotate(16deg);}
+  .about-desk__note{right:16px;bottom:18px;width:48px;height:48px;}
+  .about-desk__note::before{left:8px;right:8px;top:12px;height:14px;}
+  .about-desk__note::after{width:11px;height:11px;}
+  .about-desk__pen{left:16px;bottom:24px;width:130px;height:6px;transform:rotate(16deg);}
   .about-lanyard{margin-top:0;}
   .about-lanyard::after{background:linear-gradient(to bottom,#181818 0%,rgba(24,24,24,0) 100%);}
 }
@@ -1111,9 +1111,9 @@
   .about-desk__mug{top:10px;right:30px;width:44px;height:44px;}
   .about-desk__mug::before{inset:5px;}
   .about-desk__mug::after{right:-20px;top:9px;width:16px;height:16px;border-width:5px;}
-  .about-desk__note{right:16px;bottom:18px;width:54px;height:54px;}
-  .about-desk__note::before{left:9px;top:13px;height:16px;}
-  .about-desk__pen{left:16px;bottom:26px;width:92px;}
+  .about-desk__note{right:14px;bottom:16px;width:44px;height:44px;}
+  .about-desk__note::before{left:7px;top:11px;height:12px;}
+  .about-desk__pen{left:14px;bottom:22px;width:110px;height:5px;}
   .about-lanyard__fallback{top:152px;width:249px;height:348px;}
   .about-headline{font-size:clamp(22px,6vw,28px);}
   .about-method li{flex-wrap:wrap;gap:0 12px;}
