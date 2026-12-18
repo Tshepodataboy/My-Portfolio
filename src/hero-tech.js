@@ -3,8 +3,8 @@ import createTechText from './tech-text.js?v=8';
 // Each line renders through its own TechText canvas so the three-line
 // headline keeps its shape while every letter stays interactive.
 const LINES = [
-  { text: 'TURNING BUSINESS DATA', highlight: '' },
-  { text: 'INTO \u2735 ACTIONABLE', highlight: '\u2735 Actionable' },
+  { text: 'TURNING IDEAS', highlight: '' },
+  { text: 'INTO \u2735 DIGITAL', highlight: '\u2735 Digital' },
   { text: 'SOLUTIONS', highlight: '' }
 ];
 
