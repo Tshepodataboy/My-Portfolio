@@ -139,7 +139,8 @@ if (foilStrength > 0.0) {
 const METALS = {
   silver: { color: '#d9dce2', roughness: 0.16 },
   gold: { color: '#e4b965', roughness: 0.2 },
-  graphite: { color: '#4d4f55', roughness: 0.28 }
+  graphite: { color: '#4d4f55', roughness: 0.28 },
+  black: { color: '#1b1b1d', roughness: 0.32 }
 };
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));

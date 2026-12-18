@@ -1,4 +1,4 @@
-import createLanyard from './lanyard.js?v=13';
+import createLanyard from './lanyard.js?v=14';
 
 const PORTRAIT_URL = 'https://res.cloudinary.com/dwd83begj/image/upload/v1795555714/WhatsApp_Image_2026-11-24_at_23.27.26_vpvhup.jpg';
 const INK = '#111111';
@@ -359,7 +359,7 @@ async function mount() {
       strapLength: wide.matches ? 0.1 : 0.42,
       strapColor: INK,
       strapWidth: 0.9,
-      metal: 'silver',
+      metal: 'black',
       gravity: 1,
       damping: 0.95,
       elasticity: 0.6,
