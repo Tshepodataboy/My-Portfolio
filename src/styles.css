@@ -1609,4 +1609,6 @@
     align-items:end;
     padding:24px 0 0;
   }
+  /* PC only: bigger portrait, centred in its column with its code art and app tiles */
+  .th-photo-frame{max-width:clamp(330px,35vw,500px);}
 }
