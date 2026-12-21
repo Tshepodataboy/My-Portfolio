@@ -1601,3 +1601,12 @@
   .proj-card,.proj-mock,.proj-card__cta{transition:none;}
   .proj-card:hover .proj-mock{transform:none;}
 }
+
+/* PC only: hero and skills ribbon fill the first screen */
+@media(min-width:821px){
+  .th-hero{
+    min-height:calc(100vh - 88px - 46px);
+    align-items:center;
+    padding:24px 0;
+  }
+}
