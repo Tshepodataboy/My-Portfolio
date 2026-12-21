@@ -1606,7 +1606,7 @@
 @media(min-width:821px){
   .th-hero{
     min-height:calc(100vh - 88px - 46px);
-    align-items:center;
-    padding:24px 0;
+    align-items:end;
+    padding:24px 0 0;
   }
 }
