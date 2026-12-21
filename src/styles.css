@@ -1609,9 +1609,12 @@
     align-items:end;
     padding:24px 0 0;
   }
-  /* PC only: bigger portrait, centred in its column with its code art and app tiles */
+  /* PC only: hero shows only the portrait, centred with its code art and app tiles */
+  .th-hero{
+    grid-template-columns:minmax(0,1fr);
+    justify-items:center;
+  }
+  .th-hero > div:first-child{display:none;}
+  .th-photo-col{width:100%;max-width:clamp(330px,35vw,500px);}
   .th-photo-frame{max-width:clamp(330px,35vw,500px);}
-  /* PC only: larger headline, left edge lined up with the tags and button */
-  .th-hero h1{margin-left:-5.5%;width:110%;}
-  .th-hero .hero-line{aspect-ratio:auto;height:clamp(50px,6.8vw,80px);}
 }
