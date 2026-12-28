@@ -57,3 +57,23 @@
   .csheet__hcard{padding:16px;}
   .csheet__stat b{font-size:16px;}
 }
+
+/* The rest of each case page also sits on the sheet */
+.csheet .body-sec{padding:34px 0;border-bottom:1px solid #EEEEEE;}
+.csheet .body-sec::before{display:none;}
+.csheet__cards{margin-bottom:8px;}
+.csheet__cards + .body-sec{border-top:1px solid #EEEEEE;margin-top:34px;}
+.csheet .eyebrow{color:#6B6B6B;font-size:10px;letter-spacing:0.09em;margin-bottom:10px;}
+.csheet h2.h{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.22;letter-spacing:-0.015em;padding-right:0;margin-bottom:12px;}
+.csheet p.b{font-size:13px;line-height:1.75;color:#555;max-width:64ch;margin-bottom:12px;}
+.csheet .callout{border-top:1px solid #E2E2E2;border-bottom:1px solid #E2E2E2;font-family:var(--display);font-style:normal;font-weight:500;font-size:14.5px;color:#333;padding:16px 2px;line-height:1.6;}
+.csheet .cert-section{background:transparent;border-radius:0;margin:0;padding:34px 0 28px;}
+.csheet .kpi-row{border-color:#ECECEC;margin:20px 0;}
+.csheet .kpi{background:#F7F8F8;border-color:#ECECEC;}
+.csheet .kpi .val{font-size:24px;}
+.csheet .kpi .lbl{font-size:11px;}
+.csheet .split-card{background:#F8F8F8;border-color:#EDEDED;}
+.csheet .t-row{border-color:#EEEEEE;}
+.csheet .t-row .wk{background:#111;color:#fff;}
+.csheet .pmap-panel{background:#F8F8F8;border-color:#EDEDED;}
+.csheet img{max-width:100%;height:auto;}
