@@ -77,3 +77,14 @@
 .csheet .t-row .wk{background:#111;color:#fff;}
 .csheet .pmap-panel{background:#F8F8F8;border-color:#EDEDED;}
 .csheet img{max-width:100%;height:auto;}
+
+/* Case pages use the full page width, with a small side gap */
+[id^="view-case-"] .cwrap{max-width:none;width:100%;margin:0;padding:114px clamp(14px,2.5vw,40px) 0;}
+[id^="view-case-"] .back-link{margin-left:0;}
+@media(min-width:1100px){.csheet{padding:52px 60px 30px;}}
+@media(max-width:640px){[id^="view-case-"] .cwrap{padding-top:100px;}}
+.csheet__lede .see-link{text-align:left;}
+@media(min-width:1100px){
+  .csheet__col p,.csheet p.b{max-width:78ch;}
+  .csheet__lede{max-width:72ch;}
+}
