@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="src/lanyard.css?v=1">
 <link rel="stylesheet" href="src/tech-text.css?v=4">
 <link rel="stylesheet" href="src/folder.css?v=3">
+<link rel="stylesheet" href="src/cert-ring.css?v=1">
 </head>
 <body>
 
@@ -344,55 +345,19 @@
       <div class="sec-head">
         <h2>Qualifications &amp; <span class="hl purple">Certifications</span></h2>
       </div>
-      <div class="qual-cols">
-        <div class="qual-card qual-panel active" id="qual-panel-0">
-          <h5>Education</h5>
-<p class="eyebrow" style="margin:4px 0 10px;">Formal Qualifications</p><div class="qual-item" style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/images/greenwood-college.png" alt="Greenwood College" style="max-height:26px;width:auto;"></div><div><h4>Matric (NSC)</h4><p>Greenwood College — 2019</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></div></div><div class="qual-item" style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/images/damelin-college.png" alt="Damelin College" style="max-height:24px;width:auto;"></div><div><h4>Business Management N4 &amp; N5</h4><p>Damelin College — 2022</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></div></div><div class="qual-item" style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/images/pretoria-technical-college.png" alt="Pretoria Technical College" style="max-height:28px;width:auto;"></div><div><h4>Business Management N6</h4><p>Pretoria Technical College — 2025</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></div></div><p class="eyebrow" style="margin:22px 0 10px;">Certifications &amp; Courses</p><div class="qual-item">
-            <button class="cred-toggle" onclick="openQualModal('li-excel-cred','Master Microsoft Excel')">
-              <div style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/icons/linkedin-mark.svg" style="width:20px;height:20px;" alt=""></div><span><h4 style="margin:0;">Master Microsoft Excel</h4><p style="margin:4px 0 0;">LinkedIn Learning — 2023</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></span></div>
-              <span class="cred-arrow">&rarr;</span>
-            </button>
-            <div class="cred-panel" id="li-excel-cred">
-              <p class="b" style="font-size:12.5px;margin:14px 0 12px;">Learning Path completed 11 April 2023 &middot; 12 hours 38 min. Skills covered: Spreadsheets, Microsoft Excel.</p>
-              <img src="assets/images/master-microsoft-excel-certificate.jpg" alt="Master Microsoft Excel certificate" style="width:100%;max-width:340px;height:auto;border:1px solid var(--line);border-radius:8px;">
-            </div>
-          </div><div class="qual-item">
-            <button class="cred-toggle" onclick="openQualModal('li-pm-cred','Getting Started as a Project Manager')">
-              <div style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/icons/linkedin-mark.svg" style="width:20px;height:20px;" alt=""></div><span><h4 style="margin:0;">Getting Started as a Project Manager</h4><p style="margin:4px 0 0;">LinkedIn Learning — 2023</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></span></div>
-              <span class="cred-arrow">&rarr;</span>
-            </button>
-            <div class="cred-panel" id="li-pm-cred">
-              <p class="b" style="font-size:12.5px;margin:14px 0 12px;">Learning Path completed 18 April 2023 &middot; 9 hours 43 min. Skills covered: Communication, Requirements Management, Stakeholder Management, Project Management, Microsoft Project, Risk Management.</p>
-              <img src="assets/images/getting-started-as-a-project-manager-certificate.jpg" alt="Getting Started as a Project Manager certificate" style="width:100%;max-width:340px;height:auto;border:1px solid var(--line);border-radius:8px;">
-            </div>
-          </div><div class="qual-item">
-            <button class="cred-toggle" onclick="go('case-07-cert')">
-              <div style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/icons/google-logo.svg" style="width:22px;height:22px;" alt=""></div><span><h4>Google Business Intelligence</h4><p>Google, via Coursera — 2026</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></span></div>
-              <span class="cred-arrow">&rarr;</span>
-            </button>
-          </div>
+      <div class="cert-ring" id="cert-ring">
+        <div class="cert-ring__stage" id="cert-ring-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Certificate images. Drag, swipe or use the left and right arrow keys to turn the ring.">
+          <ul class="cert-ring__track" id="cert-ring-track"></ul>
         </div>
-        <div class="qual-card qual-panel" id="qual-panel-1">
-          <h5>Internships</h5>
-<div class="qual-item">
-            <button class="cred-toggle" onclick="go('case-02-cert')">
-              <div style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/images/rit.png" alt="RIT" style="height:18px;width:auto;"></div><span><h4 style="margin:0;">AI Powered Data Analysis Remote Internship</h4><p style="margin:4px 0 0;">Sponsored by RIT, powered by Excelerate — 2026</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></span></div>
-              <span class="cred-arrow">→</span>
-            </button>
-          </div><div class="qual-item">
-            <button class="cred-toggle" onclick="go('case-01-cert')">
-              <div style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/images/saint-louis-university.png" alt="Saint Louis University" style="height:22px;width:auto;"></div><span><h4 style="margin:0;">Project Management Trainee Early Remote Internship</h4><p style="margin:4px 0 0;">Sponsored by Saint Louis University, powered by Excelerate — 2026</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></span></div>
-              <span class="cred-arrow">→</span>
-            </button>
-          </div></div>
-        <div class="qual-card qual-panel" id="qual-panel-2">
-          <h5>Job Simulations</h5>
-<div class="qual-item">
-            <button class="cred-toggle" onclick="go('case-05-cert')">
-              <div style="display:flex;align-items:center;gap:12px;"><div class="qual-logo-box"><img src="assets/images/deloitte.png" alt="Deloitte" style="max-height:22px;width:auto;"></div><span><h4 style="margin:0;">Data Analytics</h4><p style="margin:4px 0 0;">Deloitte, via Forage</p><div class="qual-status-row"><span class="qual-status completed"><i></i>Completed</span></div></span></div>
-              <span class="cred-arrow">&rarr;</span>
-            </button>
+        <div class="cert-ring__meta">
+          <button class="cert-ring__nav" type="button" data-cert-dir="-1" aria-label="Previous certificate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="cert-ring__caption" aria-live="polite">
+            <p class="cert-ring__kicker" id="cert-ring-count"></p>
+            <h3 class="cert-ring__title" id="cert-ring-title"></h3>
+            <p class="cert-ring__sub" id="cert-ring-sub"></p>
+            <button class="cert-ring__case" id="cert-ring-case" type="button" hidden>Read the case study &rarr;</button>
           </div>
+          <button class="cert-ring__nav" type="button" data-cert-dir="1" aria-label="Next certificate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
     </section>
@@ -984,6 +949,8 @@
     <a class="contact-modal-btn" href="mailto:Tshepodataboy@gmail.com?subject=Hello%20Tshepo%20%E2%80%94%20portfolio%20enquiry">Open email</a>
   </div>
 </div>
+
+<script type="module" src="src/cert-ring.js?v=1"></script>
 
 </body>
 </html>
