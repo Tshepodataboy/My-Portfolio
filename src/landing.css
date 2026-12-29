@@ -269,6 +269,32 @@ footer#contact.lp-foot{
 .lp-foot__bottom{border-top:1px solid #ececea;padding-top:18px;}
 .lp-foot__bottom p{font-size:12.5px;color:#787878;margin:0;}
 
+/* ---------- shared motion: reveal on scroll ---------- */
+:root{
+  --motion-dur: 480ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-stagger: 80ms;
+  --motion-travel: 16px;
+}
+.reveal{opacity:1;transform:none;}
+.js-motion .reveal{
+  opacity:0;transform:translateY(var(--motion-travel));
+  transition:opacity var(--motion-dur) var(--motion-ease), transform var(--motion-dur) var(--motion-ease);
+  will-change:opacity,transform;
+}
+.js-motion .reveal.is-in{opacity:1;transform:none;}
+.js-motion .reveal[data-reveal="fade"]{transform:none;}
+/* stagger children */
+.js-motion .reveal-stagger > *:nth-child(1){transition-delay:0ms;}
+.js-motion .reveal-stagger > *:nth-child(2){transition-delay:var(--motion-stagger);}
+.js-motion .reveal-stagger > *:nth-child(3){transition-delay:calc(var(--motion-stagger) * 2);}
+.js-motion .reveal-stagger > *:nth-child(4){transition-delay:calc(var(--motion-stagger) * 3);}
+.js-motion .reveal-stagger > *:nth-child(5){transition-delay:calc(var(--motion-stagger) * 4);}
+.js-motion .reveal-stagger > *:nth-child(6){transition-delay:calc(var(--motion-stagger) * 5);}
+@media (prefers-reduced-motion: reduce){
+  .js-motion .reveal{opacity:1;transform:none;transition:none;}
+}
+
 /* ---------- responsive ---------- */
 @media(max-width:1020px){
   .lp-skills{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px;}
