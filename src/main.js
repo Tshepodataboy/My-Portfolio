@@ -206,6 +206,9 @@ function qualTab(i){
         window.scrollTo(0,0);
       }
     }
+    // the Home link is marked active only while the home view is on screen
+    const homeBtn = document.querySelector('.lp-nav .nav-links button');
+    if(homeBtn) homeBtn.classList.toggle('is-active', document.getElementById('view-home').classList.contains('active'));
   }
 
   window.addEventListener('hashchange', route);
