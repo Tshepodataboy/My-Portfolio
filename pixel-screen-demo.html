@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel screen icon — demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/pixel-screen.css?v=4">
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:26px;
+    background:#eaeae8;font-family:Archivo,system-ui,sans-serif;color:#1b1b1b;
+  }
+  h1{font-size:15px;font-weight:600;letter-spacing:.01em;margin:0;color:#4a4a46;}
+  .stage{display:flex;gap:28px;align-items:center;}
+  .stage .pxs{width:200px;max-width:200px;}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  button{
+    font-family:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;
+    border:1px solid #cfcfca;background:#f9f9f8;color:#1b1b1b;cursor:pointer;
+  }
+  button:hover{background:#fff;border-color:#b8b8b2;}
+  button:active{transform:translateY(1px);}
+  p.note{margin:0;font-size:12px;color:#6c6c67;max-width:420px;text-align:center;line-height:1.5;}
+</style>
+</head>
+<body>
+  <h1>Green pixel screen icon</h1>
+  <div class="stage"><span data-pixel-screen></span></div>
+  <div class="controls">
+    <button type="button" id="next">Next glyph</button>
+    <button type="button" id="rapid">Rapid input</button>
+    <button type="button" id="replay">Replay</button>
+  </div>
+  <p class="note">Arc → Apple → pretzel → Mobbin → OPEN FOR WORK. Each glyph resolves out of a blur and dissolves into the next.</p>
+  <script type="module">
+    import { mountAll } from './src/pixel-screen.js?v=4';
+    // the module mounts the placeholder on import; this reuses that instance
+    const screen = mountAll()[0] || document.querySelector('[data-pixel-screen]').__pixelScreen;
+    const rapid = document.getElementById('rapid');
+    document.getElementById('next').addEventListener('click', () => screen.advance());
+    document.getElementById('replay').addEventListener('click', () => screen.replay());
+    rapid.addEventListener('click', () => {
+      let n = 0;
+      const id = setInterval(() => {
+        screen.advance();
+        if (++n > 11) clearInterval(id);
+      }, 70);
+    });
+  </script>
+</body>
+</html>
