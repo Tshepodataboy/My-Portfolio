@@ -1,4 +1,4 @@
-import createLanyard from './lanyard.js?v=14';
+import createLanyard from './lanyard.js?v=15';
 
 const PORTRAIT_URL = 'https://res.cloudinary.com/dwd83begj/image/upload/v1795555714/WhatsApp_Image_2026-11-24_at_23.27.26_vpvhup.jpg';
 const INK = '#111111';
