@@ -1435,7 +1435,7 @@
 }
 
 /* Featured projects — live, shipped work */
-.proj-grid{display:grid;gap:22px;}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
 .proj-card{
   display:block;
   background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
@@ -1445,10 +1445,10 @@
 .proj-card:hover{transform:translateY(-4px);box-shadow:0 28px 54px rgba(17,17,17,0.12);border-color:#c9c9c3;}
 .proj-card__media{
   position:relative;display:flex;flex-direction:column;align-items:center;
-  padding:30px 0 24px;
+  padding:26px 0 24px;
   background:radial-gradient(120% 95% at 50% 0%,#fcfcfb 0%,#f1f1ee 55%,#e6e6e1 100%);
 }
-.proj-card__head{width:100%;padding:0 30px;margin:0 0 10px;text-align:left;}
+.proj-card__head{width:100%;padding:0 24px;margin:0 0 10px;text-align:left;}
 .proj-card__shot{
   position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
   flex:1;min-height:0;width:100%;
@@ -1457,7 +1457,7 @@
    Every size is in cqw (1cqw = 1% of the mockup width), so the devices,
    frames, radii and gaps stay in exact proportion at every size. */
 .proj-mock{
-  position:relative;display:block;width:min(84%,720px);aspect-ratio:100/61;
+  position:relative;display:block;width:min(88%,440px);aspect-ratio:100/61;
   container-type:inline-size;
   transition:transform .5s ease;
 }
@@ -1580,6 +1580,7 @@
   .proj-card__media{padding-top:26px;}
 }
 @media(max-width:900px){
+  .proj-grid{grid-template-columns:1fr;}
   .proj-card__media{padding:24px 0 20px;}
   .proj-card__head{padding:0 20px;}
   .proj-card__shot{flex:none;aspect-ratio:4/3;padding:52px 0 12px;}
