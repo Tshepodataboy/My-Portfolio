@@ -322,7 +322,8 @@ const buildBandGeometry = count => {
 
 const buildEnvironment = renderer => {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0.035, 0.035, 0.04);
+  // Transparent background so the card floats on the page.
+  scene.background = null;
   const geometry = new THREE.PlaneGeometry(1, 1);
   const materials = [];
   const panel = (intensity, position, scale, rotation = 0) => {
