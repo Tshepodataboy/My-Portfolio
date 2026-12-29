@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Anton&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="src/styles.css?v=108">
+<link rel="stylesheet" href="src/styles.css?v=109">
 <link rel="stylesheet" href="src/lanyard.css?v=1">
 <link rel="stylesheet" href="src/tech-text.css?v=4">
 <link rel="stylesheet" href="src/folder.css?v=3">
 <link rel="stylesheet" href="src/cert-ring.css?v=1">
 <link rel="stylesheet" href="src/hero.css?v=7">
-<link rel="stylesheet" href="src/case-sheet.css?v=6">
+<link rel="stylesheet" href="src/case-sheet.css?v=7">
 </head>
 <body>
 
@@ -169,13 +169,17 @@
 
     <section id="projects">
       <div class="sec-head">
-        <h2>Real <span class="hl">Projects</span><span class="sec-tag">Live &amp; Shipped</span></h2>
+        <h2>Featured <span class="hl">Projects</span><span class="sec-tag">Live &amp; Shipped</span></h2>
       </div>
       <div class="proj-grid">
 
         <article class="proj-card">
           <div class="proj-card__media">
-          <a class="proj-card__shot" href="https://mawaza-web.onrender.com" target="_blank" rel="noopener" aria-label="Open the Mawaza Motor Spares live site in a new tab">
+            <div class="proj-card__head">
+              <p class="proj-card__kicker">E-commerce &middot; Built 2026</p>
+              <h3 class="proj-card__title">Mawaza Motor Spares</h3>
+            </div>
+            <a class="proj-card__shot" href="https://mawaza-web.onrender.com" target="_blank" rel="noopener" aria-label="Open the Mawaza Motor Spares live site in a new tab">
             <span class="proj-mock">
               <span class="proj-mock__laptop">
                 <span class="proj-mock__lid">
@@ -202,33 +206,20 @@
             </span>
             <span class="proj-card__status"><i></i>Live site</span>
           </a>
-          <a class="proj-card__cta" href="https://mawaza-web.onrender.com" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-            Visit live site
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
-          </div>
-          <div class="proj-card__body">
-            <p class="proj-card__kicker">E-commerce &middot; Built 2026</p>
-            <h3 class="proj-card__title">Mawaza Motor Spares</h3>
-            <p class="proj-card__copy">A live online parts counter for Mawaza Motor Spares in Lotus Gardens, Pretoria. Customers search spares by part name, vehicle make or OE number, filter by part system, check stock, add parts to a quote, and request a callback.</p>
-            <ul class="proj-card__facts">
-              <li><b>18</b><span>Vehicle makes</span></li>
-              <li><b>9</b><span>Part systems</span></li>
-              <li><b>2024</b><span>Store opened</span></li>
-            </ul>
-            <div class="proj-card__tags">
-              <span>E-commerce</span>
-              <span>Parts catalogue</span>
-              <span>Quote basket</span>
-              <span>React</span>
-              <span>Supabase</span>
-            </div>
+            <a class="proj-card__cta" href="#project-mawaza" onclick="go('project-mawaza');return false;">
+              View project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </article>
 
         <article class="proj-card">
           <div class="proj-card__media">
-          <a class="proj-card__shot" href="https://ecoandclean.onrender.com/?tab=profile&amp;section=overview" target="_blank" rel="noopener" aria-label="Open the Eco and Clean live site in a new tab">
+            <div class="proj-card__head">
+              <p class="proj-card__kicker">Recycling &amp; community &middot; Built 2026</p>
+              <h3 class="proj-card__title">Eco &amp; Clean</h3>
+            </div>
+            <a class="proj-card__shot" href="https://ecoandclean.onrender.com/?tab=profile&amp;section=overview" target="_blank" rel="noopener" aria-label="Open the Eco and Clean live site in a new tab">
             <span class="proj-mock">
               <span class="proj-mock__laptop">
                 <span class="proj-mock__lid">
@@ -255,28 +246,10 @@
             </span>
             <span class="proj-card__status"><i></i>Live site</span>
           </a>
-          <a class="proj-card__cta" href="https://ecoandclean.onrender.com/?tab=profile&amp;section=overview" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-            Visit live site
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
-          </div>
-          <div class="proj-card__body">
-            <p class="proj-card__kicker">Recycling &amp; community &middot; Built 2026</p>
-            <h3 class="proj-card__title">Eco &amp; Clean</h3>
-            <p class="proj-card__copy">A live recycling and cleanup platform. People report waste spots on a world map, join neighborhood cleanups, trade sorted recyclables, and read practical recycling articles. Members add photo reports, get route directions, and manage RSVP lists.</p>
-            <ul class="proj-card__facts">
-              <li><b>17</b><span>Reported spots</span></li>
-              <li><b>15</b><span>Cleanup jobs</span></li>
-              <li><b>12</b><span>Recycle listings</span></li>
-            </ul>
-            <div class="proj-card__tags">
-              <span>Recycling marketplace</span>
-              <span>Cleanup map</span>
-              <span>Community events</span>
-              <span>React</span>
-              <span>MapLibre</span>
-              <span>Render</span>
-            </div>
+            <a class="proj-card__cta" href="#project-ecoandclean" onclick="go('project-ecoandclean');return false;">
+              View project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
         </article>
 
@@ -961,6 +934,142 @@
   </div>
 </div>
 
+<div id="view-project-mawaza" class="view">
+  <div class="cwrap">
+    <button class="back-link" onclick="go('projects')" aria-label="Back to Featured Projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="csheet">
+      <div class="csheet__top">
+        <span class="csheet__brand">Tshepo Moroke</span>
+        <div class="csheet__use">
+          <p class="csheet__use-h">Leveraged in this build:</p>
+          <ul><li>React</li><li>Supabase</li><li>Parts catalogue</li></ul>
+        </div>
+      </div>
+      <p class="csheet__kicker"><span></span>Project documentation — Live site</p>
+      <h1 class="csheet__title">Mawaza Motor Spares: a live online parts counter</h1>
+      <p class="csheet__lede">Mawaza Motor Spares is a spare parts store in Lotus Gardens, Pretoria. This site is its live parts counter, where customers look up spares, check stock, build a quote, and request a callback. <a class="see-link" href="https://mawaza-web.onrender.com" target="_blank" rel="noopener">mawaza-web.onrender.com</a></p>
+      <div class="tag-row csheet__tags"><span class="tag">E-commerce</span><span class="tag">Parts catalogue</span><span class="tag">Quote basket</span><span class="tag">React</span><span class="tag">Supabase</span></div>
+      <div class="csheet__overview">
+        <div class="csheet__col">
+          <h2 class="csheet__h2">Overview</h2>
+          <p>The store opened in 2024 and sells vehicle spares in Lotus Gardens, Pretoria. The site gives customers a live parts counter they can use at any time.</p><p>The site holds a catalogue across 18 vehicle makes and 9 part systems. Customers search by part name, vehicle make, or OE number, filter by part system, check stock, add parts to a quote basket, and request a callback.</p>
+        </div>
+        <aside class="csheet__card">
+          <div class="csheet__card-top">
+            <div>
+              <p class="csheet__name">Tshepo Moroke</p>
+              <p class="csheet__role">Web application &middot; E-commerce</p>
+            </div>
+            <span class="csheet__pill">Mawaza</span>
+          </div>
+          <p class="csheet__org">Mawaza Motor Spares &middot; Lotus Gardens, Pretoria</p>
+          <div class="csheet__stats"><div class="csheet__stat"><b>18</b><span>Vehicle makes</span></div><div class="csheet__stat"><b>9</b><span>Part systems</span></div><div class="csheet__stat"><b>2024</b><span>Store opened</span></div></div>
+        </aside>
+      </div>
+      <h2 class="csheet__h2">Highlights</h2>
+      <div class="csheet__cards"><article class="csheet__hcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>Search three ways</h3><p>Find a part by part name, vehicle make, or OE number.</p></article><article class="csheet__hcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6 7v5l-4 2v-7z"/></svg><h3>Filter by part system</h3><p>Browse 9 part systems and check stock before you ask for a quote.</p></article><article class="csheet__hcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-2 8H8L6 6Z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><h3>Quote and callback</h3><p>Add parts to a quote basket and request a callback from the store.</p></article></div>
+
+    <section class="body-sec">
+      <p class="eyebrow">What the site does</p>
+      <h2 class="h">Search, filter, quote, request a callback</h2>
+      <p class="b">A customer opens the site and searches for the part they need. They can search by part name, by vehicle make, or by OE number. A part system filter narrows the list to one area, such as brakes, suspension, or electrical.</p><p class="b">Customers can check stock on a part. A customer adds the parts they need to a quote basket, then requests a callback so the store can confirm the quote.</p>
+    </section>
+
+    <section class="body-sec">
+      <p class="eyebrow">How a customer uses it</p>
+      <h2 class="h">From part number to quote in one flow</h2>
+      <p class="b">Search by part name, vehicle make, or OE number. Filter by part system. Check stock on the part. Add the part to the quote basket. Request a callback from the store.</p><p class="b">The full flow is live, not a demo. You can open the site and run it yourself.</p>
+    </section>
+
+    <section class="body-sec">
+      <p class="eyebrow">Built with</p>
+      <h2 class="h">React and Supabase</h2>
+      <p class="b">The front end is built in React, with Supabase for data.</p>
+    </section>
+
+    <section class="body-sec">
+      <p class="eyebrow">Live Site</p>
+      <h2 class="h">See it running</h2>
+      <p class="b">The site is live and open to the public. Open it in a new tab to try the full flow.</p>
+      <div style="margin-top:20px;">
+        <a class="proj-card__cta" href="https://mawaza-web.onrender.com" target="_blank" rel="noopener">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+    </section>
+
+      <div class="csheet__foot"><span></span>tshepomoroke.com</div>
+    </div>
+    <div class="case-end-spacer"></div>
+  </div>
+</div>
+
+<div id="view-project-ecoandclean" class="view">
+  <div class="cwrap">
+    <button class="back-link" onclick="go('projects')" aria-label="Back to Featured Projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="csheet">
+      <div class="csheet__top">
+        <span class="csheet__brand">Tshepo Moroke</span>
+        <div class="csheet__use">
+          <p class="csheet__use-h">Leveraged in this build:</p>
+          <ul><li>React</li><li>MapLibre</li><li>Render</li></ul>
+        </div>
+      </div>
+      <p class="csheet__kicker"><span></span>Project documentation — Live site</p>
+      <h1 class="csheet__title">Eco &amp; Clean: a live map of waste spots and cleanups</h1>
+      <p class="csheet__lede">Eco &amp; Clean is a live recycling and cleanup platform. People report waste spots on a world map, join neighborhood cleanups, trade sorted recyclables, and read practical recycling articles. <a class="see-link" href="https://ecoandclean.onrender.com/?tab=profile&amp;section=overview" target="_blank" rel="noopener">ecoandclean.onrender.com</a></p>
+      <div class="tag-row csheet__tags"><span class="tag">Recycling marketplace</span><span class="tag">Cleanup map</span><span class="tag">Community events</span><span class="tag">React</span><span class="tag">MapLibre</span><span class="tag">Render</span></div>
+      <div class="csheet__overview">
+        <div class="csheet__col">
+          <h2 class="csheet__h2">Overview</h2>
+          <p>Eco &amp; Clean connects people who want to clean up their area with the waste spots that need work. Waste spots sit on a world map, and each one can be opened to see its details.</p><p>Members add photo reports, get route directions to cleanups, and manage RSVP lists. The community area lists 17 reported spots, 15 cleanup jobs, and 12 recycle listings.</p>
+        </div>
+        <aside class="csheet__card">
+          <div class="csheet__card-top">
+            <div>
+              <p class="csheet__name">Tshepo Moroke</p>
+              <p class="csheet__role">Web application &middot; Community &amp; recycling</p>
+            </div>
+            <span class="csheet__pill">Eco &amp; Clean</span>
+          </div>
+          <p class="csheet__org">Eco &amp; Clean &middot; Live platform</p>
+          <div class="csheet__stats"><div class="csheet__stat"><b>17</b><span>Reported spots</span></div><div class="csheet__stat"><b>15</b><span>Cleanup jobs</span></div><div class="csheet__stat"><b>12</b><span>Recycle listings</span></div></div>
+        </aside>
+      </div>
+      <h2 class="csheet__h2">Highlights</h2>
+      <div class="csheet__cards"><article class="csheet__hcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><h3>Report a waste spot</h3><p>Drop a spot on the world map and add a photo report for the community.</p></article><article class="csheet__hcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9"/></svg><h3>Join a cleanup</h3><p>Find neighborhood cleanups, get route directions, and manage RSVP lists.</p></article><article class="csheet__hcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><path d="M17 15l3 3-3 3"/></svg><h3>Trade recyclables</h3><p>List sorted recyclables for trade and read practical recycling articles.</p></article></div>
+
+    <section class="body-sec">
+      <p class="eyebrow">What the site does</p>
+      <h2 class="h">A map, a cleanup list, and a marketplace</h2>
+      <p class="b">People report waste spots on a world map. Each spot carries its own report, so others can see what waste is there and where it is.</p><p class="b">The site also lists cleanup jobs and recycle listings. Members can trade sorted recyclables and read practical recycling articles.</p>
+    </section>
+
+    <section class="body-sec">
+      <p class="eyebrow">For members</p>
+      <h2 class="h">Photo reports, directions, and RSVP lists</h2>
+      <p class="b">Members add photo reports to a waste spot. They get route directions to a cleanup, and they manage RSVP lists for the cleanups they join.</p><p class="b">The site is live and open to the public. You can open it and try the flow yourself.</p>
+    </section>
+
+    <section class="body-sec">
+      <p class="eyebrow">Built with</p>
+      <h2 class="h">React, MapLibre, and Render</h2>
+      <p class="b">The map runs on MapLibre and the interface is built in React. The live site is hosted on Render.</p>
+    </section>
+
+    <section class="body-sec">
+      <p class="eyebrow">Live Site</p>
+      <h2 class="h">See it running</h2>
+      <p class="b">The site is live and open to the public. Open it in a new tab to try the full flow.</p>
+      <div style="margin-top:20px;">
+        <a class="proj-card__cta" href="https://ecoandclean.onrender.com/?tab=profile&amp;section=overview" target="_blank" rel="noopener">Open the live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+      </div>
+    </section>
+
+      <div class="csheet__foot"><span></span>tshepomoroke.com</div>
+    </div>
+    <div class="case-end-spacer"></div>
+  </div>
+</div>
+
 <footer id="contact">
   <div class="wrap">
     <div class="foot-top">
@@ -997,7 +1106,7 @@
   </div>
 </footer>
 
-<script src="src/main.js?v=27"></script>
+<script src="src/main.js?v=28"></script>
 <script type="module" src="src/about-lanyard.js?v=33"></script>
 <script defer crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script defer crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>

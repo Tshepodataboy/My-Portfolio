@@ -4,6 +4,7 @@ function qualTab(i){
   }
 
   const caseViews = ['case-01','case-02','case-05','case-07'];
+  const projectViews = ['project-mawaza','project-ecoandclean'];
 
   function flipBuildCard(showForm){
     const card = document.getElementById('build-flip-card');
@@ -192,7 +193,7 @@ function qualTab(i){
       const el = document.getElementById(hash);
       if(el){ scrollToElement(el); }
       else { window.scrollTo(0,0); }
-    } else if(caseViews.includes(hash)){
+    } else if(caseViews.includes(hash) || projectViews.includes(hash)){
       document.getElementById('view-' + hash).classList.add('active');
       window.scrollTo(0,0);
     } else {
