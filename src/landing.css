@@ -106,12 +106,12 @@ body{background:#fff;padding-top:76px;}
 .lp-btn--line:hover{border-color:var(--ink);}
 
 .lp-hero__art{
-  position:relative;display:flex;align-items:flex-end;justify-content:flex-end;
+  position:relative;display:flex;align-items:center;justify-content:center;
   min-height:420px;
 }
 /* live code art behind the portrait: blood-red digit sphere */
 .lp-hero__code{
-  position:absolute;right:0;bottom:14px;
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:min(112%,620px);aspect-ratio:1/1;
   z-index:0;pointer-events:none;overflow:hidden;
   mix-blend-mode:multiply;
@@ -334,9 +334,9 @@ footer#contact.lp-foot{
   .lp-hero__grid{grid-template-columns:1fr;gap:0;}
   .lp-hero__copy{padding:14px 0 26px;text-align:left;align-self:start;}
   .lp-hero h1{font-size:clamp(30px,8.6vw,44px);}
-  .lp-hero__art{min-height:0;justify-content:center;justify-content:flex-end;min-height:300px;}
+  .lp-hero__art{min-height:300px;}
   .lp-hero__art > img{width:min(86%,360px);margin:0 auto;}
-  .lp-hero__code{right:50%;transform:translateX(50%);bottom:14px;width:min(96%,400px);}
+  .lp-hero__code{width:min(96%,400px);}
   .lp-sec{padding-top:40px;}
   .lp-head{align-items:flex-start;}
   .lp-projects{grid-template-columns:1fr;}
