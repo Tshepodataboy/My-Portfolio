@@ -103,7 +103,7 @@ body{background:#fff;padding-top:76px;}
 }
 /* "Analyse." gets a scanner beam, clipped to the word only: each letter
    shows after the beam passes it. Plain text without JS or with reduced motion. */
-.hw-analyse{position:relative;display:inline-block;}
+.hw-analyse{position:relative;display:inline-block;font-family:'Doto',var(--display);font-weight:900;letter-spacing:0;}
 .hw-analyse__ch{position:relative;display:inline-block;}
 .hw-analyse__red{position:absolute;left:0;top:0;color:var(--olive);opacity:0;pointer-events:none;will-change:opacity;}
 .hw-analyse__clip{
