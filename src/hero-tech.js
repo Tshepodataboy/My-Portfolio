@@ -15,7 +15,7 @@ const PROPS = {
   letterSpacing: -0.02,
   align: window.matchMedia?.('(max-width: 820px)').matches ? 'center' : 'left',
   color: '#111111',
-  accentColor: '#E8432F',
+  accentColor: '#DC2626',
   reach: 170,
   softness: 0.65,
   dashLength: 4,

@@ -1941,7 +1941,7 @@ const Folder = ({
       items: cfg.items,
       mode: 'flap',
       variant: 'glass',
-      color: '#E8432F',
+      color: '#DC2626',
       paperColor: '#ffffff',
       theme: 'light',
       size: 0.9,

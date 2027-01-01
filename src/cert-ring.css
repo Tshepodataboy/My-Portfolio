@@ -28,7 +28,7 @@
   content: '';
   position: absolute;
   inset: 8px;
-  border: 2px solid var(--olive, #E8432F);
+  border: 2px solid var(--olive, #DC2626);
   border-radius: 22px;
   pointer-events: none;
   z-index: 500;
@@ -104,7 +104,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--olive, #E8432F);
+  color: var(--olive, #DC2626);
 }
 .cert-ring__title{
   margin: 0 0 4px;
@@ -134,7 +134,7 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.cert-ring__case:hover{color: var(--olive, #E8432F);}
+.cert-ring__case:hover{color: var(--olive, #DC2626);}
 .cert-ring__case[hidden]{display: none;}
 
 .cert-ring__nav{
@@ -154,7 +154,7 @@
 .cert-ring__nav svg{width: 20px; height: 20px; display: block;}
 .cert-ring__nav:hover{background: var(--ink, #111); border-color: var(--ink, #111); color: #fff;}
 .cert-ring__nav:active{transform: scale(0.94);}
-.cert-ring__nav:focus-visible{outline: 2px solid var(--olive, #E8432F); outline-offset: 2px;}
+.cert-ring__nav:focus-visible{outline: 2px solid var(--olive, #DC2626); outline-offset: 2px;}
 
 /* ---------- full certificate pop-up ---------- */
 .cert-view__sub{

@@ -143,8 +143,8 @@ function chartSVG() {
     const last = i === vals.length - 1;
     return `<g>
       <rect x="${x}" y="${top}" width="${bw}" height="${pad.t + ih - top}" rx="4"
-            fill="${last ? '#E8432F' : '#111111'}" opacity="${last ? 1 : 0.82}"></rect>
-      <text x="${x + bw / 2}" y="${top - 6}" text-anchor="middle" fill="${last ? '#E8432F' : '#6E6E6E'}"
+            fill="${last ? '#DC2626' : '#111111'}" opacity="${last ? 1 : 0.82}"></rect>
+      <text x="${x + bw / 2}" y="${top - 6}" text-anchor="middle" fill="${last ? '#DC2626' : '#6E6E6E'}"
             font-size="9.5" font-weight="700" font-family="Archivo,sans-serif">${v}</text>
       <text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle" fill="#8A8A86" font-size="10" font-family="Archivo,sans-serif">${DATA.months[i]}</text>
     </g>`;

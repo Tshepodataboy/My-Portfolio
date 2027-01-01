@@ -2,7 +2,7 @@ import createLanyard from './lanyard.js?v=16';
 
 const PORTRAIT_URL = 'https://res.cloudinary.com/dwd83begj/image/upload/v1795555714/WhatsApp_Image_2026-11-24_at_23.27.26_vpvhup.jpg';
 const INK = '#111111';
-const ACCENT = '#E8432F';
+const ACCENT = '#DC2626';
 const PAD = 64;
 // playing-card proportions, 2.5in x 3.5in
 const CARD_W = 920;
@@ -110,8 +110,8 @@ function drawPanel(ctx) {
   panelPath(ctx);
   ctx.clip();
   const glow = ctx.createRadialGradient(CARD_W * 0.9, CARD_H - 20, 10, CARD_W * 0.9, CARD_H - 20, 460);
-  glow.addColorStop(0, 'rgba(232,67,47,0.26)');
-  glow.addColorStop(1, 'rgba(232,67,47,0)');
+  glow.addColorStop(0, 'rgba(220,38,38,0.26)');
+  glow.addColorStop(1, 'rgba(220,38,38,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, PANEL_TOP - PANEL_SLANT, CARD_W, CARD_H);
   ctx.restore();
@@ -267,8 +267,8 @@ function buildBack() {
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
   const glow = ctx.createRadialGradient(CARD_W * 0.18, CARD_H * 0.42, 10, CARD_W * 0.18, CARD_H * 0.42, 640);
-  glow.addColorStop(0, 'rgba(232,67,47,0.22)');
-  glow.addColorStop(1, 'rgba(232,67,47,0)');
+  glow.addColorStop(0, 'rgba(220,38,38,0.22)');
+  glow.addColorStop(1, 'rgba(220,38,38,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
