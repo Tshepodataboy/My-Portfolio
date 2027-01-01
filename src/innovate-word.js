@@ -50,14 +50,54 @@ function initInnovateWord() {
     span.appendChild(clip);
     const clipH = box.height - bottomOff + topExt;
 
-    // Mouth of the spotlight: at the right side of the word, mid cap height.
-    const ay = Math.max(clipH * 0.2, Math.min(clipH * 0.8, baseline - fs * 0.36 + topExt));
+    // Small black spotlight: at the top right of the word, so the beam
+    // faces down onto it. Its mouth is near the left side of the lamp.
+    const lampH = fs * 0.7;
+    const lampW = lampH * 1.35;
+    let ay = clipH * 0.32; // mouth height inside the clip box
+    const lampTop = Math.max(-fs * 0.04, ay - topExt - lampH * 0.58);
+    ay = lampTop + topExt + lampH * 0.58;
+    const lamp = document.createElement('span');
+    lamp.className = 'hw-innovate__lamp';
+    lamp.setAttribute('aria-hidden', 'true');
+    lamp.style.width = `${lampW.toFixed(1)}px`;
+    lamp.style.height = `${lampH.toFixed(1)}px`;
+    lamp.style.left = `${(w + padX - 1).toFixed(1)}px`;
+    lamp.style.top = `${lampTop.toFixed(1)}px`;
+    lamp.innerHTML = '<svg viewBox="0 0 34 26" focusable="false">'
+      + '<path d="M19 0h2.6v7h-2.6z"/>'
+      + '<g transform="translate(0 5) rotate(-20 3 10)">'
+      + '<path d="M2 2 8 5v10L2 18Z"/>'
+      + '<rect x="8" y="5" width="17" height="10" rx="3"/>'
+      + '<path d="M25 7h6v6h-6z"/>'
+      + '</g></svg>';
+    span.appendChild(lamp);
 
     // Beam: a wide black cone. Its point sits just right of the clip, at the
-    // lamp mouth, so the cone covers the whole word when it lands.
+    // lamp mouth. It aims down-left at the word and is wide enough that
+    // every corner of the word is inside it when it lands, so no letter is
+    // cut out.
     const ax = cw + 1;
     const bw = cw * 2 + fs * 6;
-    const bh = bw * 0.62;
+    let bh = bw * 0.5;
+    const norm = (d) => {
+      const deg = Math.atan2(d.y, d.x) * 180 / Math.PI;
+      return deg < 0 ? deg + 360 : deg;
+    };
+    const axis = norm({ x: -ax, y: clipH * 0.9 - ay });
+    const half = Math.atan2(0.5 * bw, bh) * 180 / Math.PI;
+    const need = Math.max(
+      Math.abs(norm({ x: -ax, y: -ay }) - axis),
+      Math.abs(norm({ x: -ax, y: clipH - ay }) - axis)
+    ) + 4;
+    if (need > half - 4) {
+      bh = (0.5 * bw) / Math.tan(need * Math.PI / 180);
+    }
+    // Dark fill that comes in when the beam lands, so the whole word is
+    // covered and every letter shows, whatever the screen size.
+    const fill = document.createElement('i');
+    fill.className = 'hw-innovate__fill';
+    clip.appendChild(fill);
     const beam = document.createElement('i');
     beam.className = 'hw-innovate__beam';
     beam.style.width = `${bw.toFixed(1)}px`;
@@ -65,30 +105,7 @@ function initInnovateWord() {
     beam.style.left = `${(ax - bw / 2).toFixed(1)}px`;
     beam.style.top = `${ay.toFixed(1)}px`;
     clip.appendChild(beam);
-
-    // Point the cone at the middle of the word (straight left, plus a little
-    // if the lamp is not centred on the clip box).
-    const axis = Math.atan2(clipH / 2 - ay, -ax) * 180 / Math.PI;
     const rot = axis - 90;
-
-    // Small black spotlight just right of the word, pointing left at it.
-    const lampH = fs * 0.62;
-    const lampW = lampH * 1.55;
-    const lamp = document.createElement('span');
-    lamp.className = 'hw-innovate__lamp';
-    lamp.setAttribute('aria-hidden', 'true');
-    lamp.style.width = `${lampW.toFixed(1)}px`;
-    lamp.style.height = `${lampH.toFixed(1)}px`;
-    lamp.style.left = `${(w + padX - 1).toFixed(1)}px`;
-    lamp.style.top = `${(ay - topExt - lampH / 2).toFixed(1)}px`;
-    lamp.innerHTML = '<svg viewBox="0 0 32 20" focusable="false">'
-      + '<path d="M19.5 0h2.4v5h-2.4z"/>'
-      + '<g transform="rotate(-4 16 10)">'
-      + '<path d="M2 2 8 5v10L2 18Z"/>'
-      + '<rect x="8" y="5" width="17" height="10" rx="3"/>'
-      + '<path d="M25 7h4v6h-4z"/>'
-      + '</g></svg>';
-    span.appendChild(lamp);
 
     let started = false;
     const run = () => {
@@ -99,26 +116,32 @@ function initInnovateWord() {
         // The beam shows at a low angle, swings high, swings low again, then
         // turns onto the word.
         const swing = beam.animate([
-          { transform: `rotate(${rot - 48}deg)`, opacity: 0, easing: 'ease-out' },
-          { transform: `rotate(${rot - 48}deg)`, opacity: 1, offset: 0.1, easing: 'cubic-bezier(.45,0,.3,1)' },
-          { transform: `rotate(${rot + 44}deg)`, opacity: 1, offset: 0.4, easing: 'cubic-bezier(.45,0,.3,1)' },
-          { transform: `rotate(${rot - 30}deg)`, opacity: 1, offset: 0.66, easing: 'cubic-bezier(.45,0,.3,1)' },
-          { transform: `rotate(${rot + 12}deg)`, opacity: 1, offset: 0.84, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot + 34}deg)`, opacity: 0, easing: 'ease-out' },
+          { transform: `rotate(${rot + 34}deg)`, opacity: 1, offset: 0.1, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot - 36}deg)`, opacity: 1, offset: 0.4, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot + 20}deg)`, opacity: 1, offset: 0.66, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot - 10}deg)`, opacity: 1, offset: 0.84, easing: 'cubic-bezier(.45,0,.3,1)' },
           { transform: `rotate(${rot}deg)`, opacity: 1 },
         ], { duration: SWING_MS, fill: 'both' });
         const pop = lamp.animate([
           { opacity: 0, transform: 'translateX(5px) scale(.85)' },
           { opacity: 1, transform: 'none' },
         ], { duration: LAMP_MS, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
+        const land = fill.animate([
+          { opacity: 0 },
+          { opacity: 0, offset: 0.78, easing: 'cubic-bezier(.22,1,.36,1)' },
+          { opacity: 1 },
+        ], { duration: SWING_MS, fill: 'both' });
         const done = () => {
           // Hold the beam on the word: the white letters stay visible.
           span.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
           span.classList.add('hw-innovate--lit');
-          try { swing.cancel(); pop.cancel(); } catch (e) {}
+          try { swing.cancel(); pop.cancel(); land.cancel(); } catch (e) {}
           beam.style.willChange = 'auto';
+          fill.style.willChange = 'auto';
           lamp.style.willChange = 'auto';
         };
-        Promise.all([swing.finished, pop.finished]).then(done).catch(done);
+        Promise.all([swing.finished, pop.finished, land.finished]).then(done).catch(done);
       });
     };
 

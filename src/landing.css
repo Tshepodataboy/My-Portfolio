@@ -130,6 +130,7 @@ body{background:#fff;padding-top:76px;}
   position:absolute;left:0;right:0;top:-.18em;overflow:hidden;
   pointer-events:none;z-index:-1;
 }
+.hw-innovate__fill{position:absolute;inset:0;display:block;background:#111;opacity:0;will-change:opacity;}
 .hw-innovate__beam{
   position:absolute;display:block;transform-origin:50% 0;
   clip-path:polygon(50% 0%, 100% 100%, 0% 100%);
@@ -138,6 +139,7 @@ body{background:#fff;padding-top:76px;}
 }
 .hw-innovate__lamp{position:absolute;display:block;color:#111;opacity:0;will-change:transform,opacity;z-index:1;pointer-events:none;}
 .hw-innovate__lamp svg{display:block;width:100%;height:100%;fill:currentColor;}
+.hw-innovate--lit .hw-innovate__fill{opacity:1;}
 .hw-innovate--lit .hw-innovate__beam{opacity:1;transform:rotate(var(--rot,60deg));}
 .hw-innovate--lit .hw-innovate__lamp{opacity:1;}
 .lp-lead{
