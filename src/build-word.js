@@ -1,15 +1,16 @@
 // Hero word "Build." builds up from Lego bricks, row by row, from empty to
 // full. The bricks follow a small block letter map (so the word reads as
 // Lego bricks, like a brick set) and are joined into 1 or 2 stud bricks.
-// The real text stays in the page: with no JS, or with reduced motion on,
-// it shows as plain text. Only transform and opacity are animated.
+// The Lego word stays: it does not change back to the font.
+// The real text stays in the page: with no JS it shows as plain text. With
+// reduced motion on, the Lego word shows at rest with no animation.
+// Only transform and opacity are animated.
 import { MOTION, prefersReducedMotion } from './motion.js';
 
 const WORD = 'Build.';
 const BRICK_MS = 190;   // time for one brick to drop in
 const ROW_STEP = 65;    // ms between rows, bottom row first
 const COL_STEP = 14;    // ms between bricks in one row
-const FADE_MS = 220;    // cross fade from bricks to real text
 
 // Block letters on a 7 row grid. 1 = brick, 0 = empty.
 const GLYPHS = {
@@ -53,14 +54,19 @@ function wordMap() {
   return map;
 }
 
-function makeBricks(w, h) {
+function makeBricks(w, h, fs, baseRel) {
   const map = wordMap();
   const cols = map[0].length;
-  const cell = Math.min(w / cols, h / ROWS);
+  // Brick rows match the cap height of the heading text.
+  const cap = fs * 0.72;
+  const cell = Math.min(w / cols, cap / ROWS);
   if (cell < 2) return null;
   const gap = Math.max(0.35, cell * 0.1);
-  const offX = (w - cols * cell) / 2;
-  const offY = (h - ROWS * cell) / 2;
+  const offX = 0;
+  // Sit the bottom row on the text baseline (fall back to the box centre).
+  const offY = Number.isFinite(baseRel) && baseRel > ROWS * cell
+    ? baseRel - ROWS * cell
+    : (h - ROWS * cell) / 2;
 
   const rows = [];
   for (let r = ROWS - 1; r >= 0; r--) { // bottom row first
@@ -87,22 +93,39 @@ function makeBricks(w, h) {
   return { rows, cell };
 }
 
-function buildWord(span) {
+// Find where the heading text baseline sits inside the span box.
+function baselineIn(span, rect) {
+  try {
+    const probe = document.createElement('span');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline;';
+    span.after(probe);
+    const y = probe.getBoundingClientRect().bottom - rect.top;
+    probe.remove();
+    return y;
+  } catch (e) {
+    return NaN;
+  }
+}
+
+function buildWord(span, animate) {
   const rect = span.getBoundingClientRect();
   const w = Math.round(rect.width);
   const h = Math.round(rect.height);
   if (w < 8 || h < 8) return;
 
-  const made = makeBricks(w, h);
+  const fs = parseFloat(getComputedStyle(span).fontSize) || 40;
+  const made = makeBricks(w, h, fs, baselineIn(span, rect));
   if (!made || !made.rows.length) return;
   const rows = made.rows;
   const { cell } = made;
 
-  // Wrap the real text so it can fade in at the end.
+  // Wrap the real text. It keeps its place in the line, so the layout and
+  // the screen reader text stay the same, but the bricks cover it.
   const txt = document.createElement('span');
   txt.className = 'hw-build__txt';
   while (span.firstChild) txt.appendChild(span.firstChild);
   span.appendChild(txt);
+  span.classList.add('hw-build--lego');
 
   const layer = document.createElement('span');
   layer.className = 'hw-build__bricks';
@@ -112,7 +135,6 @@ function buildWord(span) {
   layer.style.setProperty('--sh', `${Math.max(1.8, cell * 0.4).toFixed(2)}px`);
 
   const bricks = [];
-  let lastEnd = 0;
   rows.forEach((row, r) => {
     row.forEach((b, i) => {
       const el = document.createElement('i');
@@ -125,48 +147,36 @@ function buildWord(span) {
       el.style.setProperty('--c', col[0]);
       el.style.setProperty('--cs', col[1]);
       const delay = r * ROW_STEP + i * COL_STEP;
-      lastEnd = Math.max(lastEnd, delay + BRICK_MS);
       bricks.push({ el, delay });
       layer.appendChild(el);
     });
   });
   span.appendChild(layer);
 
-  // Empty at first: the text waits until the bricks have built the word.
-  txt.style.opacity = '0';
+  // Reduced motion: the Lego word shows as it is, with no motion.
+  if (!animate) return;
 
-  bricks.forEach(({ el, delay }) => {
-    el.animate(
-      [
-        { opacity: 0, transform: 'translateY(-9px) scale(1.08)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: BRICK_MS, delay, easing: MOTION.ease, fill: 'both' }
-    );
-  });
-
-  const fadeAt = Math.max(0, lastEnd - 60);
-  const textIn = txt.animate([{ opacity: 0 }, { opacity: 1 }], {
-    duration: FADE_MS, delay: fadeAt, easing: MOTION.ease, fill: 'both',
-  });
-  const blocksOut = layer.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: FADE_MS, delay: fadeAt, easing: MOTION.ease, fill: 'forwards',
-  });
-
+  // Bricks drop in one by one, then stay as the word.
+  const anims = bricks.map(({ el, delay }) => el.animate(
+    [
+      { opacity: 0, transform: 'translateY(-9px) scale(1.08)' },
+      { opacity: 1, transform: 'none' },
+    ],
+    { duration: BRICK_MS, delay, easing: MOTION.ease, fill: 'both' }
+  ));
   const done = () => {
-    txt.style.opacity = '';
-    if (textIn) textIn.cancel();
-    if (layer.parentNode) layer.remove();
+    anims.forEach((a) => { try { a.cancel(); } catch (e) {} });
+    bricks.forEach(({ el }) => { el.style.willChange = 'auto'; });
   };
-  if (blocksOut && blocksOut.finished) blocksOut.finished.then(done).catch(done);
-  else setTimeout(done, fadeAt + FADE_MS + 50);
+  Promise.all(anims.map((a) => a.finished)).then(done).catch(done);
 }
 
 function initBuildWord() {
-  if (prefersReducedMotion()) return;
   const span = document.querySelector('[data-build]');
-  if (!span || typeof Element.prototype.animate !== 'function') return;
-  const run = () => requestAnimationFrame(() => buildWord(span));
+  if (!span) return;
+  const animate = !prefersReducedMotion();
+  if (animate && typeof Element.prototype.animate !== 'function') return;
+  const run = () => requestAnimationFrame(() => buildWord(span, animate));
   if (document.readyState === 'complete') run();
   else window.addEventListener('load', run, { once: true });
 }
