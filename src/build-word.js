@@ -154,7 +154,7 @@ function buildWord(span, animate) {
   span.appendChild(layer);
 
   // Reduced motion: the Lego word shows as it is, with no motion.
-  if (!animate) return;
+  if (!animate) { notifyDone(); return; }
 
   // Bricks drop in one by one, then stay as the word.
   const anims = bricks.map(({ el, delay }) => el.animate(
@@ -167,15 +167,21 @@ function buildWord(span, animate) {
   const done = () => {
     anims.forEach((a) => { try { a.cancel(); } catch (e) {} });
     bricks.forEach(({ el }) => { el.style.willChange = 'auto'; });
+    notifyDone();
   };
   Promise.all(anims.map((a) => a.finished)).then(done).catch(done);
+}
+
+// Tell the next hero word that the build is finished.
+function notifyDone() {
+  document.dispatchEvent(new CustomEvent('hw:build-done'));
 }
 
 function initBuildWord() {
   const span = document.querySelector('[data-build]');
   if (!span) return;
   const animate = !prefersReducedMotion();
-  if (animate && typeof Element.prototype.animate !== 'function') return;
+  if (animate && typeof Element.prototype.animate !== 'function') { notifyDone(); return; }
   const run = () => requestAnimationFrame(() => buildWord(span, animate));
   if (document.readyState === 'complete') run();
   else window.addEventListener('load', run, { once: true });
