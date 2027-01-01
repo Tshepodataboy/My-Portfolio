@@ -120,26 +120,24 @@ body{background:#fff;padding-top:76px;}
   background:var(--olive);box-shadow:0 0 8px rgba(220,38,38,.8);
 }
 /* "Innovate." is white like the page, so it is unseen at rest. A small
-   black spotlight swings its beam at different angles, then lands on the
-   word so the white letters show. The beam is clipped at an invisible
-   underline under the word (the clip box bottom), so it never runs under
-   the word or touches the words around it. */
+   black spotlight swings its rich yellow beam at different angles, then
+   lands on the word so the white letters show. The beam is clipped at an
+   invisible underline under the word (the clip box bottom), so it never
+   runs under the word or touches the words around it. */
 .hw-innovate{position:relative;display:inline-block;isolation:isolate;}
 .hw-innovate--on{color:#fff;}
 .hw-innovate__clip{
   position:absolute;left:0;right:0;top:-.18em;overflow:hidden;
   pointer-events:none;z-index:-1;
 }
-.hw-innovate__fill{position:absolute;inset:0;display:block;background:#111;opacity:0;will-change:opacity;}
 .hw-innovate__beam{
   position:absolute;display:block;transform-origin:50% 0;
   clip-path:polygon(50% 0%, 100% 100%, 0% 100%);
-  background:linear-gradient(180deg, rgba(17,17,17,.94) 0%, #111 20%, #111 100%);
+  background:linear-gradient(180deg, #FFD400 0%, #FFC400 45%, #FFB800 100%);
   opacity:0;will-change:transform,opacity;
 }
 .hw-innovate__lamp{position:absolute;display:block;color:#111;opacity:0;will-change:transform,opacity;z-index:1;pointer-events:none;}
 .hw-innovate__lamp svg{display:block;width:100%;height:100%;fill:currentColor;}
-.hw-innovate--lit .hw-innovate__fill{opacity:1;}
 .hw-innovate--lit .hw-innovate__beam{opacity:1;transform:rotate(var(--rot,60deg));}
 .hw-innovate--lit .hw-innovate__lamp{opacity:1;}
 .lp-lead{
