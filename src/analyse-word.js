@@ -16,7 +16,10 @@ function scan(span) {
   const text = span.textContent;
   const box = span.getBoundingClientRect();
   const w = box.width;
-  if (w < 8 || !text) return;
+  if (w < 8 || !text) {
+    document.dispatchEvent(new CustomEvent('hw:analyse-done'));
+    return;
+  }
 
   // Split the word into letters. Each letter starts hidden and gets a red
   // copy on top for the flash when the beam reaches it.
@@ -86,6 +89,7 @@ function scan(span) {
   const cleanup = () => {
     anims.forEach((a) => { try { a.cancel(); } catch (e) {} });
     span.textContent = text; // back to plain text, exact layout
+    document.dispatchEvent(new CustomEvent('hw:analyse-done'));
   };
   Promise.all(anims.map((a) => a.finished)).then(cleanup).catch(cleanup);
 }
