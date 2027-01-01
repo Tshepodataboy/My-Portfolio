@@ -12,6 +12,7 @@ const SWING_MS = 1400;     // ms for the beam to swing and land on the word
 const LAMP_MS = 320;       // ms for the bulb to come on
 const FADE_DELAY = 880;    // ms, when the left side starts to fade in
 const FADE_MS = 950;       // ms, slow fade in of the left side over "Inno"
+const TURN_MS = 760;       // ms for the word to turn back to its correct side
 const FALLBACK_MS = 2600;  // start without the Analyse event after this wait
 
 function initInnovateWord() {
@@ -21,6 +22,7 @@ function initInnovateWord() {
 
   // Hide the white word. It shows only when the beam lands on it.
   span.classList.add('hw-innovate--on');
+  const txt = span.querySelector('.hw-innovate__txt');
 
   const measure = () => {
     const box = span.getBoundingClientRect();
@@ -133,6 +135,7 @@ function initInnovateWord() {
       + '</g></svg>';
     span.appendChild(lamp);
 
+    if (txt) txt.style.willChange = 'transform';
     let started = false;
     const run = () => {
       if (started) return;
@@ -160,16 +163,24 @@ function initInnovateWord() {
           { opacity: 1 },
           { opacity: 0 },
         ], { duration: FADE_MS, delay: FADE_DELAY, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+        // The letters show facing the opposite side, then turn around to the
+        // correct position after the beam lands.
+        const turn = txt.animate([
+          { transform: 'perspective(700px) rotateY(180deg)' },
+          { transform: 'perspective(700px) rotateY(0deg)' },
+        ], { duration: TURN_MS, delay: SWING_MS, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
         const done = () => {
           // Hold the beam on the word: the white letters stay visible.
           span.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
           span.classList.add('hw-innovate--lit');
-          try { swing.cancel(); pop.cancel(); leftFade.cancel(); } catch (e) {}
+          try { swing.cancel(); pop.cancel(); leftFade.cancel(); turn.cancel(); } catch (e) {}
+          txt.style.transform = 'none';
+          txt.style.willChange = 'auto';
           beam.style.willChange = 'auto';
           fade.style.willChange = 'auto';
           lamp.style.willChange = 'auto';
         };
-        Promise.all([swing.finished, pop.finished, leftFade.finished]).then(done).catch(done);
+        Promise.all([swing.finished, pop.finished, leftFade.finished, turn.finished]).then(done).catch(done);
       });
     };
 
