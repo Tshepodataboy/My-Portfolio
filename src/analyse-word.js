@@ -1,13 +1,14 @@
-// Hero word "Analyse." is read by a red scan line: the line sweeps across the
-// word and each letter shows as the line passes it. After the scan the word
-// is plain text again. It starts when "Build." has finished its build.
-// Only transform and opacity are animated. With reduced motion on, or no JS,
-// the word is plain text.
-import { MOTION, prefersReducedMotion } from './motion.js';
+// Hero word "Analyse." gets a scanner effect: a red beam sweeps across the
+// word and each letter turns red as the beam passes over it, then back to
+// black. It starts when "Build." has finished its build. Only transform and
+// opacity are animated. With reduced motion on, or no JS, the word is plain
+// text.
+import { prefersReducedMotion } from './motion.js';
 
-const SWEEP_MS = 520;   // ms for the scan line to cross the word
-const CHAR_MS = 180;    // ms for one letter to show
-const FALLBACK_MS = 1500; // start without the build event after this wait
+const SWEEP_MS = 620;      // ms for the beam to cross the word
+const FLASH_MS = 240;      // ms for one letter to flash red
+const BEAM_W = 46;         // px, width of the glowing beam
+const FALLBACK_MS = 1500;  // start without the build event after this wait
 
 function scan(span) {
   const text = span.textContent;
@@ -15,45 +16,54 @@ function scan(span) {
   const w = box.width;
   if (w < 8 || !text) return;
 
-  // Split the word into letters.
+  // Split the word into letters. Each letter gets a red copy on top, hidden
+  // until the beam reaches it.
   const chars = [];
   span.textContent = '';
   for (const ch of text) {
     const el = document.createElement('span');
     el.className = 'hw-analyse__ch';
     el.textContent = ch;
+    const red = document.createElement('span');
+    red.className = 'hw-analyse__red';
+    red.textContent = ch;
+    red.setAttribute('aria-hidden', 'true');
+    el.appendChild(red);
     span.appendChild(el);
-    chars.push(el);
+    chars.push({ el, red });
   }
 
-  // Red scan line.
-  const bar = document.createElement('i');
-  bar.className = 'hw-analyse__scan';
-  bar.setAttribute('aria-hidden', 'true');
-  span.appendChild(bar);
+  // Red scan beam.
+  const beam = document.createElement('i');
+  beam.className = 'hw-analyse__scan';
+  beam.setAttribute('aria-hidden', 'true');
+  span.appendChild(beam);
 
+  const travel = w + BEAM_W;
   const anims = [];
-  chars.forEach((el) => {
-    const r = el.getBoundingClientRect();
-    const center = Math.min(1, Math.max(0, (r.left + r.width / 2 - box.left) / w));
-    const delay = center * SWEEP_MS;
-    anims.push(el.animate(
+  chars.forEach(({ red }) => {
+    const r = red.parentNode.getBoundingClientRect();
+    const center = r.left + r.width / 2 - box.left;
+    const pass = (center / travel) * SWEEP_MS;
+    const delay = Math.max(0, pass - FLASH_MS / 2);
+    anims.push(red.animate(
       [
-        { opacity: 0, transform: 'translateY(4px)' },
-        { opacity: 1, transform: 'none' },
+        { opacity: 0 },
+        { opacity: 1, offset: 0.5 },
+        { opacity: 0 },
       ],
-      { duration: CHAR_MS, delay, easing: MOTION.ease, fill: 'both' }
+      { duration: FLASH_MS, delay, easing: 'linear', fill: 'both' }
     ));
   });
 
-  anims.push(bar.animate(
+  anims.push(beam.animate(
     [
       { opacity: 0, transform: 'translateX(0)' },
-      { opacity: 1, transform: `translateX(${w * 0.1}px)`, offset: 0.12 },
-      { opacity: 1, transform: `translateX(${w}px)`, offset: 0.94 },
-      { opacity: 0, transform: `translateX(${w}px)` },
+      { opacity: 1, transform: `translateX(${travel * 0.12}px)`, offset: 0.12 },
+      { opacity: 1, transform: `translateX(${travel * 0.88}px)`, offset: 0.88 },
+      { opacity: 0, transform: `translateX(${travel}px)` },
     ],
-    { duration: SWEEP_MS, easing: MOTION.ease, fill: 'both' }
+    { duration: SWEEP_MS, easing: 'linear', fill: 'both' }
   ));
 
   const cleanup = () => {
