@@ -101,13 +101,17 @@ body{background:#fff;padding-top:76px;}
   background-image:radial-gradient(circle at 50% 100%, var(--cs,#F4575C) var(--sr,3px), transparent calc(var(--sr,3px) + 0.7px));
   background-size:var(--sw,11px) 100%;background-repeat:repeat-x;
 }
-/* "Analyse." gets a scanner beam: each letter turns red as it passes.
-   Plain text without JS or with reduced motion. */
+/* "Analyse." gets a scanner beam, clipped to the word only: each letter
+   shows after the beam passes it. Plain text without JS or with reduced motion. */
 .hw-analyse{position:relative;display:inline-block;}
 .hw-analyse__ch{position:relative;display:inline-block;}
 .hw-analyse__red{position:absolute;left:0;top:0;color:var(--olive);opacity:0;pointer-events:none;will-change:opacity;}
+.hw-analyse__clip{
+  position:absolute;left:0;right:0;top:-.2em;bottom:-.2em;overflow:hidden;
+  pointer-events:none;z-index:1;
+}
 .hw-analyse__scan{
-  position:absolute;left:0;top:50%;width:46px;height:1.5em;margin:-0.75em 0 0 -23px;
+  position:absolute;left:0;top:0;bottom:0;width:46px;margin-left:-23px;
   background:linear-gradient(90deg, rgba(220,38,38,0) 0%, rgba(220,38,38,.2) 32%, rgba(220,38,38,.48) 50%, rgba(220,38,38,.2) 68%, rgba(220,38,38,0) 100%);
   pointer-events:none;opacity:0;will-change:transform,opacity;
 }
