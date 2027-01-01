@@ -109,15 +109,27 @@ body{background:#fff;padding-top:76px;}
   position:relative;display:flex;align-items:flex-end;justify-content:flex-end;
   min-height:420px;
 }
-.lp-hero__circle{
+/* live code art behind the portrait: blood-red digit sphere */
+.lp-hero__code{
   position:absolute;right:0;bottom:38px;
-  width:min(92%,500px);aspect-ratio:1;border-radius:50%;
-  background:#f3f3f1;
+  width:min(92%,500px);aspect-ratio:1/1;
+  z-index:0;pointer-events:none;overflow:hidden;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%, #000 74%, rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(circle closest-side at 50% 50%, #000 74%, rgba(0,0,0,0) 100%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
 }
-.lp-hero__art img{
+.lp-hero__code img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:invert(1) contrast(1.08);
+}
+.lp-hero__code::after{
+  content:'';position:absolute;inset:0;
+  background:#8B0000;mix-blend-mode:screen;pointer-events:none;
+}
+.lp-hero__art > img{
   position:relative;z-index:1;display:block;
   width:min(100%,560px);height:auto;
-  mix-blend-mode:multiply;
 }
 
 /* ---------- what I do row ---------- */
@@ -323,8 +335,8 @@ footer#contact.lp-foot{
   .lp-hero__copy{padding:14px 0 26px;text-align:left;align-self:start;}
   .lp-hero h1{font-size:clamp(30px,8.6vw,44px);}
   .lp-hero__art{min-height:0;justify-content:center;justify-content:flex-end;min-height:300px;}
-  .lp-hero__art img{width:min(86%,360px);margin:0 auto;}
-  .lp-hero__circle{right:50%;transform:translateX(50%);bottom:26px;width:min(82%,320px);}
+  .lp-hero__art > img{width:min(86%,360px);margin:0 auto;}
+  .lp-hero__code{right:50%;transform:translateX(50%);bottom:26px;width:min(82%,320px);}
   .lp-sec{padding-top:40px;}
   .lp-head{align-items:flex-start;}
   .lp-projects{grid-template-columns:1fr;}
