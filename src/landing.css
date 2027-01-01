@@ -126,7 +126,7 @@ body{background:#fff;padding-top:76px;}
    runs under the word or touches the words around it. */
 .hw-innovate{position:relative;display:inline-block;isolation:isolate;}
 .hw-innovate--on{color:#fff;}
-.hw-innovate__txt{display:inline-block;}
+.hw-turn{display:inline-block;}
 .hw-innovate__clip{
   position:absolute;left:0;right:0;top:-.18em;overflow:hidden;
   pointer-events:none;z-index:-1;

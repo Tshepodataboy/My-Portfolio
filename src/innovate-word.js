@@ -22,7 +22,14 @@ function initInnovateWord() {
 
   // Hide the white word. It shows only when the beam lands on it.
   span.classList.add('hw-innovate--on');
-  const txt = span.querySelector('.hw-innovate__txt');
+
+  // The word "Turn" (start of the second line) shows facing the opposite
+  // side, then turns to the correct position after the beam lands.
+  const turnWord = document.querySelector('[data-turn]');
+  if (turnWord) {
+    turnWord.style.willChange = 'transform';
+    turnWord.style.transform = 'perspective(700px) rotateY(180deg)';
+  }
 
   const measure = () => {
     const box = span.getBoundingClientRect();
@@ -135,7 +142,6 @@ function initInnovateWord() {
       + '</g></svg>';
     span.appendChild(lamp);
 
-    if (txt) txt.style.willChange = 'transform';
     let started = false;
     const run = () => {
       if (started) return;
@@ -163,24 +169,29 @@ function initInnovateWord() {
           { opacity: 1 },
           { opacity: 0 },
         ], { duration: FADE_MS, delay: FADE_DELAY, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
-        // The letters show facing the opposite side, then turn around to the
-        // correct position after the beam lands.
-        const turn = txt.animate([
-          { transform: 'perspective(700px) rotateY(180deg)' },
-          { transform: 'perspective(700px) rotateY(0deg)' },
-        ], { duration: TURN_MS, delay: SWING_MS, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
         const done = () => {
           // Hold the beam on the word: the white letters stay visible.
           span.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
           span.classList.add('hw-innovate--lit');
-          try { swing.cancel(); pop.cancel(); leftFade.cancel(); turn.cancel(); } catch (e) {}
-          txt.style.transform = 'none';
-          txt.style.willChange = 'auto';
+          try { swing.cancel(); pop.cancel(); leftFade.cancel(); } catch (e) {}
           beam.style.willChange = 'auto';
           fade.style.willChange = 'auto';
           lamp.style.willChange = 'auto';
+          // Turn the word "Turn" to its correct position.
+          if (turnWord) {
+            const turn = turnWord.animate([
+              { transform: 'perspective(700px) rotateY(180deg)' },
+              { transform: 'perspective(700px) rotateY(0deg)' },
+            ], { duration: TURN_MS, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+            const endTurn = () => {
+              try { turn.cancel(); } catch (e) {}
+              turnWord.style.transform = 'none';
+              turnWord.style.willChange = 'auto';
+            };
+            turn.finished.then(endTurn).catch(endTurn);
+          }
         };
-        Promise.all([swing.finished, pop.finished, leftFade.finished, turn.finished]).then(done).catch(done);
+        Promise.all([swing.finished, pop.finished, leftFade.finished]).then(done).catch(done);
       });
     };
 
