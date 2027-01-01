@@ -1,65 +1,90 @@
-// Hero word "Build." builds up from small blocks, from empty to full.
+// Hero word "Build." builds up from Lego bricks, row by row, from empty to
+// full. The bricks follow a small block letter map (so the word reads as
+// Lego bricks, like a brick set) and are joined into 1 or 2 stud bricks.
 // The real text stays in the page: with no JS, or with reduced motion on,
-// it shows as plain text. Blocks match the text shape (sampled on a canvas)
-// and only transform and opacity are animated.
+// it shows as plain text. Only transform and opacity are animated.
 import { MOTION, prefersReducedMotion } from './motion.js';
 
 const WORD = 'Build.';
-const BRICK_MS = 190;   // time for one block to land
-const ROW_STEP = 60;    // ms between rows, bottom row first
-const COL_STEP = 12;    // ms between blocks in one row
-const FADE_MS = 220;    // cross fade from blocks to real text
-const INK = 0.10;       // min share of ink in a block for it to show
+const BRICK_MS = 190;   // time for one brick to drop in
+const ROW_STEP = 65;    // ms between rows, bottom row first
+const COL_STEP = 14;    // ms between bricks in one row
+const FADE_MS = 220;    // cross fade from bricks to real text
 
-function makeBricks(w, h, dpr, fs, cs) {
-  const cv = document.createElement('canvas');
-  cv.width = Math.max(1, Math.round(w * dpr));
-  cv.height = Math.max(1, Math.round(h * dpr));
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
-  if (!ctx) return null;
-  ctx.scale(dpr, dpr);
-  ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
-  ctx.textBaseline = 'alphabetic';
-  if ('letterSpacing' in ctx) ctx.letterSpacing = cs.letterSpacing;
-  ctx.fillStyle = '#000';
-  const m = ctx.measureText(WORD);
-  const asc = m.fontBoundingBoxAscent || fs * 0.9;
-  const desc = m.fontBoundingBoxDescent || fs * 0.2;
-  const baseY = (h - (asc + desc)) / 2 + asc;
-  ctx.fillText(WORD, 0, baseY);
-  const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+// Block letters on a 7 row grid. 1 = brick, 0 = empty.
+const GLYPHS = {
+  B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
+  u: ['00000', '00000', '10001', '10001', '10001', '10001', '01110'],
+  i: ['11', '00', '11', '11', '11', '11', '11'],
+  l: ['11', '11', '11', '11', '11', '11', '11'],
+  d: ['00001', '00001', '01111', '10001', '10001', '10001', '01111'],
+  '.': ['00', '00', '00', '00', '00', '11', '11'],
+};
+const ROWS = 7;
 
-  const brickH = Math.max(5, Math.min(9, Math.round(fs * 0.14)));
-  const brickW = Math.round(brickH * 1.75);
+// Lego colours: [brick body, stud top].
+const PALETTE = [
+  ['#E1181F', '#F4575C'], // red
+  ['#FFC400', '#FFDD55'], // yellow
+  ['#0E76C9', '#4FA3E6'], // blue
+  ['#149644', '#4FC27A'], // green
+  ['#FB7A12', '#FFA656'], // orange
+];
+
+function colorFor(r, c, leftColor) {
+  let h = Math.imul(r + 1, 2654435761) ^ Math.imul(c + 1, 2246822519);
+  h = Math.imul(h ^ (h >>> 15), 2246822519);
+  h = ((h ^ (h >>> 13)) >>> 0) % PALETTE.length;
+  if (leftColor === h) h = (h + 1) % PALETTE.length;
+  return h;
+}
+
+// Word map: one row per line, one entry per cell, top row first.
+function wordMap() {
+  const map = Array.from({ length: ROWS }, () => []);
+  for (let g = 0; g < WORD.length; g++) {
+    const gl = GLYPHS[WORD[g]];
+    if (!gl) continue;
+    for (let r = 0; r < ROWS; r++) {
+      for (const ch of gl[r]) map[r].push(ch === '1');
+      if (g < WORD.length - 1) map[r].push(false);
+    }
+  }
+  return map;
+}
+
+function makeBricks(w, h) {
+  const map = wordMap();
+  const cols = map[0].length;
+  const cell = Math.min(w / cols, h / ROWS);
+  if (cell < 2) return null;
+  const gap = Math.max(0.35, cell * 0.1);
+  const offX = (w - cols * cell) / 2;
+  const offY = (h - ROWS * cell) / 2;
+
   const rows = [];
-  const rowCount = Math.ceil(h / brickH);
-  for (let r = 0; r < rowCount; r++) {
-    const yTop = h - (r + 1) * brickH; // bottom row first
-    const y0 = Math.max(0, yTop);
-    const y1 = Math.min(h, yTop + brickH);
-    if (y1 - y0 < 2) continue;
-    const offset = r % 2 ? Math.round(brickW / 2) : 0;
+  for (let r = ROWS - 1; r >= 0; r--) { // bottom row first
+    const line = map[r];
     const row = [];
-    for (let x = -offset; x < w; x += brickW) {
-      const x0 = Math.max(0, x);
-      const x1 = Math.min(w, x + brickW);
-      if (x1 - x0 < brickW * 0.45) continue;
-      const px0 = Math.round(x0 * dpr);
-      const px1 = Math.min(cv.width, Math.round(x1 * dpr));
-      const py0 = Math.round(y0 * dpr);
-      const py1 = Math.min(cv.height, Math.round(y1 * dpr));
-      let ink = 0, total = 0;
-      for (let py = py0; py < py1; py += 2) {
-        for (let px = px0; px < px1; px += 2) {
-          total++;
-          if (data[(py * cv.width + px) * 4 + 3] > 48) ink++;
-        }
-      }
-      if (total && ink / total > INK) row.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+    let leftColor = -1;
+    let c = 0;
+    while (c < cols) {
+      if (!line[c]) { c++; continue; }
+      const len = c + 1 < cols && line[c + 1] ? 2 : 1;
+      const ci = colorFor(r, c, leftColor);
+      leftColor = ci;
+      row.push({
+        x: offX + c * cell,
+        y: offY + r * cell,
+        w: len * cell - gap,
+        h: cell - gap,
+        c: ci,
+      });
+      c += len;
     }
     if (row.length) rows.push(row);
   }
-  return rows;
+  return { rows, cell };
 }
 
 function buildWord(span) {
@@ -67,17 +92,11 @@ function buildWord(span) {
   const w = Math.round(rect.width);
   const h = Math.round(rect.height);
   if (w < 8 || h < 8) return;
-  const cs = getComputedStyle(span);
-  const fs = parseFloat(cs.fontSize) || 40;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  let rows;
-  try {
-    rows = makeBricks(w, h, dpr, fs, cs);
-  } catch (e) {
-    return; // Canvas blocked: leave the plain text visible.
-  }
-  if (!rows || !rows.length) return;
+  const made = makeBricks(w, h);
+  if (!made || !made.rows.length) return;
+  const rows = made.rows;
+  const { cell } = made;
 
   // Wrap the real text so it can fade in at the end.
   const txt = document.createElement('span');
@@ -88,17 +107,24 @@ function buildWord(span) {
   const layer = document.createElement('span');
   layer.className = 'hw-build__bricks';
   layer.setAttribute('aria-hidden', 'true');
+  layer.style.setProperty('--sw', `${cell}px`);
+  layer.style.setProperty('--sr', `${Math.max(1.3, cell * 0.3).toFixed(2)}px`);
+  layer.style.setProperty('--sh', `${Math.max(1.8, cell * 0.4).toFixed(2)}px`);
+
   const bricks = [];
   let lastEnd = 0;
   rows.forEach((row, r) => {
-    row.forEach((b, c) => {
+    row.forEach((b, i) => {
       const el = document.createElement('i');
       el.className = 'hw-build__brick';
+      const col = PALETTE[b.c];
       el.style.left = `${b.x}px`;
       el.style.top = `${b.y}px`;
-      el.style.width = `${Math.max(1, b.w - 1)}px`;
-      el.style.height = `${Math.max(1, b.h - 1)}px`;
-      const delay = r * ROW_STEP + c * COL_STEP;
+      el.style.width = `${Math.max(1, b.w)}px`;
+      el.style.height = `${Math.max(1, b.h)}px`;
+      el.style.setProperty('--c', col[0]);
+      el.style.setProperty('--cs', col[1]);
+      const delay = r * ROW_STEP + i * COL_STEP;
       lastEnd = Math.max(lastEnd, delay + BRICK_MS);
       bricks.push({ el, delay });
       layer.appendChild(el);
@@ -106,13 +132,13 @@ function buildWord(span) {
   });
   span.appendChild(layer);
 
-  // Empty at first: the text waits until the blocks have built the word.
+  // Empty at first: the text waits until the bricks have built the word.
   txt.style.opacity = '0';
 
   bricks.forEach(({ el, delay }) => {
     el.animate(
       [
-        { opacity: 0, transform: 'translateY(5px) scale(0.72)' },
+        { opacity: 0, transform: 'translateY(-9px) scale(1.08)' },
         { opacity: 1, transform: 'none' },
       ],
       { duration: BRICK_MS, delay, easing: MOTION.ease, fill: 'both' }
@@ -140,17 +166,9 @@ function initBuildWord() {
   if (prefersReducedMotion()) return;
   const span = document.querySelector('[data-build]');
   if (!span || typeof Element.prototype.animate !== 'function') return;
-
-  // Wait for the display font so the blocks match the real letters.
-  const fonts = document.fonts;
-  let wait = Promise.resolve();
-  if (fonts && fonts.load) {
-    wait = fonts.load('900 50px Archivo', WORD).catch(() => {});
-  }
-  const timeout = new Promise((r) => setTimeout(r, 600));
-  Promise.race([wait, timeout])
-    .then(() => requestAnimationFrame(() => buildWord(span)))
-    .catch(() => {});
+  const run = () => requestAnimationFrame(() => buildWord(span));
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run, { once: true });
 }
 
 if (document.readyState === 'loading') {
