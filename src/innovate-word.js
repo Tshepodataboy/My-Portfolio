@@ -10,6 +10,8 @@ import { prefersReducedMotion } from './motion.js';
 
 const SWING_MS = 1400;     // ms for the beam to swing and land on the word
 const LAMP_MS = 320;       // ms for the bulb to come on
+const FADE_DELAY = 880;    // ms, when the left side starts to fade in
+const FADE_MS = 950;       // ms, slow fade in of the left side over "Inno"
 const FALLBACK_MS = 2600;  // start without the Analyse event after this wait
 
 function initInnovateWord() {
@@ -51,6 +53,7 @@ function initInnovateWord() {
     clip.style.right = `${-(padX + extraR)}px`;
     const bottomOff = Math.max(0, box.height - baseline - gap);
     clip.style.bottom = `${bottomOff.toFixed(2)}px`;
+    clip.style.setProperty('--edge', `${padX.toFixed(1)}px`);
     span.appendChild(clip);
 
     const clipW = w + padX * 2 + extraR;
@@ -91,6 +94,12 @@ function initInnovateWord() {
     beam.style.left = `${(ax - bw / 2).toFixed(1)}px`;
     beam.style.top = `${ay.toFixed(1)}px`;
     clip.appendChild(beam);
+    // White cover on the left side (over the first letters). It fades out
+    // slowly when the beam lands, so the left letters fade in.
+    const fade = document.createElement('i');
+    fade.className = 'hw-innovate__fade';
+    fade.style.width = `${(clipW * 0.46).toFixed(1)}px`;
+    clip.appendChild(fade);
     const rot = axis - 90;
 
     // Small black spotlight right of the word, pointing down-left at it.
@@ -130,15 +139,20 @@ function initInnovateWord() {
           { opacity: 0, transform: 'translateX(5px) scale(.85)' },
           { opacity: 1, transform: 'none' },
         ], { duration: LAMP_MS, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
+        const leftFade = fade.animate([
+          { opacity: 1 },
+          { opacity: 0 },
+        ], { duration: FADE_MS, delay: FADE_DELAY, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
         const done = () => {
           // Hold the beam on the word: the white letters stay visible.
           span.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
           span.classList.add('hw-innovate--lit');
-          try { swing.cancel(); pop.cancel(); } catch (e) {}
+          try { swing.cancel(); pop.cancel(); leftFade.cancel(); } catch (e) {}
           beam.style.willChange = 'auto';
+          fade.style.willChange = 'auto';
           lamp.style.willChange = 'auto';
         };
-        Promise.all([swing.finished, pop.finished]).then(done).catch(done);
+        Promise.all([swing.finished, pop.finished, leftFade.finished]).then(done).catch(done);
       });
     };
 

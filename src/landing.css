@@ -129,6 +129,8 @@ body{background:#fff;padding-top:76px;}
 .hw-innovate__clip{
   position:absolute;left:0;right:0;top:-.18em;overflow:hidden;
   pointer-events:none;z-index:-1;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 var(--edge,5px));
+  mask-image:linear-gradient(90deg, transparent 0, #000 var(--edge,5px));
 }
 .hw-innovate__beam{
   position:absolute;display:block;transform-origin:50% 0;
@@ -136,9 +138,17 @@ body{background:#fff;padding-top:76px;}
   background:linear-gradient(180deg, #FFD400 0%, #FFC400 45%, #FFB800 100%);
   opacity:0;will-change:transform,opacity;
 }
+/* White cover over the left side of the word: it fades out slowly when the
+   beam lands, so the first letters fade in from the left side. */
+.hw-innovate__fade{
+  position:absolute;left:0;top:0;bottom:0;display:block;
+  background:linear-gradient(90deg, #fff 0%, #fff 55%, rgba(255,255,255,0) 100%);
+  opacity:0;will-change:opacity;
+}
 .hw-innovate__lamp{position:absolute;display:block;color:#111;opacity:0;will-change:transform,opacity;z-index:1;pointer-events:none;}
 .hw-innovate__lamp svg{display:block;width:100%;height:100%;fill:currentColor;}
 .hw-innovate--lit .hw-innovate__beam{opacity:1;transform:rotate(var(--rot,60deg));}
+.hw-innovate--lit .hw-innovate__fade{opacity:0;}
 .hw-innovate--lit .hw-innovate__lamp{opacity:1;}
 .lp-lead{
   font-size:clamp(15px,1.3vw,18px);line-height:1.55;color:#444;
