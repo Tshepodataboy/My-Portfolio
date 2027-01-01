@@ -44,21 +44,34 @@ function initInnovateWord() {
     const gapL = fs * 0.34;               // gap between the word and the lamp
     const extraR = gapL + 6;              // clip reaches the lamp mouth
 
+    // Room left of the word for the fade. On the same line it stops at the
+    // word before, so the beam never touches "Analyse.". On its own line it
+    // can fade out over a small margin.
+    const prev = span.previousElementSibling;
+    let leftRoom = fs * 0.25;
+    if (prev) {
+      const pr = prev.getBoundingClientRect();
+      const sameLine = pr.bottom > box.top + 2 && pr.right <= box.left;
+      if (sameLine) leftRoom = Math.max(padX, box.left - pr.right + 1);
+    }
+
     // Clip box: its bottom edge is the invisible underline. Its left edge is
-    // the word's left side, so the beam stays off the words before it.
+    // the start of the fade, left of the word and off the words before it.
     const clip = document.createElement('span');
     clip.className = 'hw-innovate__clip';
     clip.setAttribute('aria-hidden', 'true');
-    clip.style.left = `${-padX}px`;
+    clip.style.left = `${-leftRoom}px`;
     clip.style.right = `${-(padX + extraR)}px`;
     const bottomOff = Math.max(0, box.height - baseline - gap);
     clip.style.bottom = `${bottomOff.toFixed(2)}px`;
     span.appendChild(clip);
 
-    const clipW = w + padX * 2 + extraR;
+    const clipW = w + leftRoom + padX + extraR;
     const clipH = box.height - bottomOff + topExt;
-    // The beam keeps a soft fade on its left side (over the first letters).
-    clip.style.setProperty('--edge', `${(clipW * 0.36).toFixed(1)}px`);
+    // Real fade on the left side: clear at the clip edge, 0.45 at the word
+    // start (--a), full yellow at --c (about the end of "o").
+    clip.style.setProperty('--a', `${leftRoom.toFixed(1)}px`);
+    clip.style.setProperty('--c', `${(leftRoom + w * 0.45).toFixed(1)}px`);
 
     // Beam point (the lamp mouth): right of the word, a little below the cap
     // top. The beam is a triangle that fans down-left from here to the word.
@@ -73,8 +86,8 @@ function initInnovateWord() {
       const d = Math.atan2(y, x) * 180 / Math.PI;
       return d < 0 ? d + 360 : d;
     };
-    const xL = padX;        // word left edge in clip coordinates
-    const xR = w + padX;    // word right edge in clip coordinates
+    const xL = 0;                  // clip left edge (start of the fade)
+    const xR = w + leftRoom;       // word right edge in clip coordinates
     const dirs = [
       norm(capTop - ay, xL - ax),
       norm(clipH - ay, xL - ax),
@@ -99,7 +112,7 @@ function initInnovateWord() {
     // slowly when the beam lands, so the left letters fade in.
     const fade = document.createElement('i');
     fade.className = 'hw-innovate__fade';
-    fade.style.width = `${(clipW * 0.46).toFixed(1)}px`;
+    fade.style.width = `${(leftRoom + w * 0.42).toFixed(1)}px`;
     clip.appendChild(fade);
     const rot = axis - 90;
 
