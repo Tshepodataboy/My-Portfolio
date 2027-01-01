@@ -129,8 +129,8 @@ body{background:#fff;padding-top:76px;}
 .hw-innovate__clip{
   position:absolute;left:0;right:0;top:-.18em;overflow:hidden;
   pointer-events:none;z-index:-1;
-  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 var(--edge,5px));
-  mask-image:linear-gradient(90deg, transparent 0, #000 var(--edge,5px));
+  -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.55) 35%, #000 var(--edge,36%));
+  mask-image:linear-gradient(90deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.55) 35%, #000 var(--edge,36%));
 }
 .hw-innovate__beam{
   position:absolute;display:block;transform-origin:50% 0;

@@ -53,11 +53,12 @@ function initInnovateWord() {
     clip.style.right = `${-(padX + extraR)}px`;
     const bottomOff = Math.max(0, box.height - baseline - gap);
     clip.style.bottom = `${bottomOff.toFixed(2)}px`;
-    clip.style.setProperty('--edge', `${padX.toFixed(1)}px`);
     span.appendChild(clip);
 
     const clipW = w + padX * 2 + extraR;
     const clipH = box.height - bottomOff + topExt;
+    // The beam keeps a soft fade on its left side (over the first letters).
+    clip.style.setProperty('--edge', `${(clipW * 0.36).toFixed(1)}px`);
 
     // Beam point (the lamp mouth): right of the word, a little below the cap
     // top. The beam is a triangle that fans down-left from here to the word.
