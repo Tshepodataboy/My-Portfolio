@@ -139,14 +139,17 @@ function initInnovateWord() {
       started = true;
       clearTimeout(timer);
       requestAnimationFrame(() => {
-        // The beam shows at one angle, swings up and down, then lands on the
-        // word and points down at it.
+        // The beam shows at one angle, swings up and down, then turns to the
+        // opposite side (pointing away), and after that turns back to the
+        // correct position and lands on the word.
         const swing = beam.animate([
           { transform: `rotate(${rot + 44}deg)`, opacity: 0, easing: 'ease-out' },
-          { transform: `rotate(${rot + 44}deg)`, opacity: 1, offset: 0.1, easing: 'cubic-bezier(.45,0,.3,1)' },
-          { transform: `rotate(${rot - 48}deg)`, opacity: 1, offset: 0.4, easing: 'cubic-bezier(.45,0,.3,1)' },
-          { transform: `rotate(${rot + 28}deg)`, opacity: 1, offset: 0.66, easing: 'cubic-bezier(.45,0,.3,1)' },
-          { transform: `rotate(${rot - 12}deg)`, opacity: 1, offset: 0.84, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot + 44}deg)`, opacity: 1, offset: 0.08, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot - 48}deg)`, opacity: 1, offset: 0.26, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot + 28}deg)`, opacity: 1, offset: 0.42, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot + 195}deg)`, opacity: 1, offset: 0.6, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot + 180}deg)`, opacity: 1, offset: 0.74, easing: 'cubic-bezier(.45,0,.3,1)' },
+          { transform: `rotate(${rot - 12}deg)`, opacity: 1, offset: 0.9, easing: 'cubic-bezier(.45,0,.3,1)' },
           { transform: `rotate(${rot}deg)`, opacity: 1 },
         ], { duration: SWING_MS, fill: 'both' });
         const pop = lamp.animate([
