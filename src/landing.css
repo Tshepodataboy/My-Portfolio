@@ -83,6 +83,11 @@ body{background:#fff;padding-top:76px;}
   color:var(--ink);margin:0 0 20px;
 }
 .lp-hero h1 em{font-style:normal;color:var(--olive);}
+/* "Build." builds up from blocks; the text is plain without JS or with reduced motion. */
+.hw-build{position:relative;display:inline-block;}
+.hw-build__txt{display:inline-block;}
+.hw-build__bricks{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.hw-build__brick{position:absolute;display:block;background:currentColor;border-radius:1px;opacity:0;will-change:transform,opacity;}
 .lp-lead{
   font-size:clamp(15px,1.3vw,18px);line-height:1.55;color:#444;
   max-width:48ch;margin:0 0 30px;
