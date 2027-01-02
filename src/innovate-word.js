@@ -12,7 +12,8 @@ const SWING_MS = 1400;     // ms for the beam to swing and land on the word
 const LAMP_MS = 320;       // ms for the bulb to come on
 const FADE_DELAY = 880;    // ms, when the left side starts to fade in
 const FADE_MS = 950;       // ms, slow fade in of the left side over "Inno"
-const TURN_MS = 760;       // ms for the word to turn back to its correct side
+const TURN_MS = 760;       // ms for one letter to flip to its correct side
+const TURN_STAGGER = 110;  // ms between the letters, left to right
 const FALLBACK_MS = 2600;  // start without the Analyse event after this wait
 
 function initInnovateWord() {
@@ -23,12 +24,23 @@ function initInnovateWord() {
   // Hide the white word. It shows only when the beam lands on it.
   span.classList.add('hw-innovate--on');
 
-  // The word "Turn" (start of the second line) shows facing the opposite
-  // side, then turns to the correct position after the beam lands.
+  // The word "Turn" (start of the second line): each letter stays in its
+  // place and is hidden until its own flip starts, then it flips from the
+  // opposite side to the correct side, one letter after the other.
   const turnWord = document.querySelector('[data-turn]');
+  let turnLetters = [];
   if (turnWord) {
-    turnWord.style.willChange = 'transform';
-    turnWord.style.transform = 'perspective(700px) rotateY(180deg)';
+    const chars = Array.from(turnWord.textContent);
+    turnWord.textContent = '';
+    chars.forEach((ch) => {
+      const el = document.createElement('span');
+      el.className = 'hw-turn__l';
+      el.textContent = ch;
+      el.style.visibility = 'hidden';
+      el.style.willChange = 'transform';
+      turnWord.appendChild(el);
+    });
+    turnLetters = Array.from(turnWord.children);
   }
 
   const measure = () => {
@@ -177,19 +189,23 @@ function initInnovateWord() {
           beam.style.willChange = 'auto';
           fade.style.willChange = 'auto';
           lamp.style.willChange = 'auto';
-          // Turn the word "Turn" to its correct position.
-          if (turnWord) {
-            const turn = turnWord.animate([
-              { transform: 'perspective(700px) rotateY(180deg)' },
-              { transform: 'perspective(700px) rotateY(0deg)' },
-            ], { duration: TURN_MS, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
-            const endTurn = () => {
-              try { turn.cancel(); } catch (e) {}
-              turnWord.style.transform = 'none';
-              turnWord.style.willChange = 'auto';
-            };
-            turn.finished.then(endTurn).catch(endTurn);
-          }
+          // Flip the letters of "Turn" one by one, left to right. Each
+          // letter shows only when its flip is about to start.
+          turnLetters.forEach((el, i) => {
+            setTimeout(() => {
+              el.style.visibility = 'visible';
+              const turn = el.animate([
+                { transform: 'perspective(700px) rotateY(180deg)' },
+                { transform: 'perspective(700px) rotateY(0deg)' },
+              ], { duration: TURN_MS, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+              const endTurn = () => {
+                try { turn.cancel(); } catch (e) {}
+                el.style.transform = 'none';
+                el.style.willChange = 'auto';
+              };
+              turn.finished.then(endTurn).catch(endTurn);
+            }, i * TURN_STAGGER);
+          });
         };
         Promise.all([swing.finished, pop.finished, leftFade.finished]).then(done).catch(done);
       });
