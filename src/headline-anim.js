@@ -94,7 +94,7 @@ if (box && c) {
     const t = still ? 9000 : now - start, k = W * .95 / A.total;
     x.clearRect(0, 0, W, H);
     x.save();
-    x.translate((W - A.total * k) / 2, H / 2);
+    x.translate(0, H / 2);
     x.scale(k, k);
     const after = t - 3600;
     if (after > 0 && after < 450) {
