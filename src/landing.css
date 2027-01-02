@@ -86,6 +86,9 @@ body{background:#fff;padding-top:76px;}
 /* "Build." builds up from Lego bricks and stays as Lego bricks.
    Without JS the real text shows as plain text. */
 .hw-build{position:relative;display:inline-block;}
+/* Hide the plain dark word while the Lego word gets ready. If the script
+   does not run, the early-hide class is removed and plain text shows. */
+.js-build .hw-build{color:transparent;}
 .hw-build__txt{display:inline-block;}
 .hw-build--lego .hw-build__txt{color:transparent;}
 .hw-build__bricks{position:absolute;inset:0;z-index:1;pointer-events:none;}
@@ -126,13 +129,6 @@ body{background:#fff;padding-top:76px;}
    runs under the word or touches the words around it. */
 .hw-innovate{position:relative;display:inline-block;isolation:isolate;}
 .hw-innovate--on{color:#fff;}
-.hw-turn__l{display:inline-block;}
-/* "Data": many small D, A, T letters scatter, then shift to make up the
-   big word. The real text shows when they land. */
-.hw-data{position:relative;display:inline-block;}
-.hw-data--hide{color:transparent;}
-.hw-data__cloud{position:absolute;left:0;top:0;display:block;width:0;height:0;pointer-events:none;}
-.hw-data__p{position:absolute;display:block;font-family:inherit;font-weight:900;font-style:normal;line-height:1;letter-spacing:0;color:var(--ink);pointer-events:none;will-change:transform,opacity;}
 .hw-innovate__clip{
   position:absolute;left:0;right:0;top:-.18em;overflow:hidden;
   pointer-events:none;z-index:-1;

@@ -1,9 +1,10 @@
 // Hero word "Build." builds up from Lego bricks, row by row, from empty to
 // full. The bricks follow a small block letter map (so the word reads as
 // Lego bricks, like a brick set) and are joined into 1 or 2 stud bricks.
-// The Lego word stays: it does not change back to the font.
-// The real text stays in the page: with no JS it shows as plain text. With
-// reduced motion on, the Lego word shows at rest with no animation.
+// The Lego word stays: it does not change back to the font. The plain dark
+// word is never shown while JS starts; the real text stays in the page for
+// screen readers, and still shows as plain text with no JS. With reduced
+// motion on, the Lego word shows at rest with no animation.
 // Only transform and opacity are animated.
 import { MOTION, prefersReducedMotion } from './motion.js';
 
@@ -111,11 +112,11 @@ function buildWord(span, animate) {
   const rect = span.getBoundingClientRect();
   const w = Math.round(rect.width);
   const h = Math.round(rect.height);
-  if (w < 8 || h < 8) return;
+  if (w < 8 || h < 8) return false;
 
   const fs = parseFloat(getComputedStyle(span).fontSize) || 40;
   const made = makeBricks(w, h, fs, baselineIn(span, rect));
-  if (!made || !made.rows.length) return;
+  if (!made || !made.rows.length) return false;
   const rows = made.rows;
   const { cell } = made;
 
@@ -152,9 +153,11 @@ function buildWord(span, animate) {
     });
   });
   span.appendChild(layer);
+  // The Lego layer covers the word now: drop the early-hide class.
+  document.documentElement.classList.remove('js-build');
 
   // Reduced motion: the Lego word shows as it is, with no motion.
-  if (!animate) { notifyDone(); return; }
+  if (!animate) { notifyDone(); return true; }
 
   // Bricks drop in one by one, then stay as the word.
   const anims = bricks.map(({ el, delay }) => el.animate(
@@ -170,6 +173,7 @@ function buildWord(span, animate) {
     notifyDone();
   };
   Promise.all(anims.map((a) => a.finished)).then(done).catch(done);
+  return true;
 }
 
 // Tell the next hero word that the build is finished.
@@ -181,10 +185,30 @@ function initBuildWord() {
   const span = document.querySelector('[data-build]');
   if (!span) return;
   const animate = !prefersReducedMotion();
-  if (animate && typeof Element.prototype.animate !== 'function') { notifyDone(); return; }
-  const run = () => requestAnimationFrame(() => buildWord(span, animate));
-  if (document.readyState === 'complete') run();
-  else window.addEventListener('load', run, { once: true });
+  if (animate && typeof Element.prototype.animate !== 'function') {
+    document.documentElement.classList.remove('js-build');
+    notifyDone();
+    return;
+  }
+  const run = () => {
+    // Wait for the heading font so the brick grid fits the real word. The
+    // plain text stays hidden by .js-build during this short wait.
+    const fonts = document.fonts && document.fonts.load
+      ? document.fonts.load('900 40px Archivo').catch(() => {})
+      : Promise.resolve();
+    Promise.race([fonts, new Promise((r) => setTimeout(r, 900))]).then(() => {
+      requestAnimationFrame(() => {
+        if (!buildWord(span, animate)) {
+          document.documentElement.classList.remove('js-build');
+        }
+      });
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run, { once: true });
+  } else {
+    run();
+  }
 }
 
 if (document.readyState === 'loading') {
