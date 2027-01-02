@@ -127,6 +127,12 @@ body{background:#fff;padding-top:76px;}
 .hw-innovate{position:relative;display:inline-block;isolation:isolate;}
 .hw-innovate--on{color:#fff;}
 .hw-turn__l{display:inline-block;}
+/* "Data": many small D, A, T letters scatter, then shift to make up the
+   big word. The real text shows when they land. */
+.hw-data{position:relative;display:inline-block;}
+.hw-data--hide{color:transparent;}
+.hw-data__cloud{position:absolute;left:0;top:0;display:block;width:0;height:0;pointer-events:none;}
+.hw-data__p{position:absolute;display:block;font-family:inherit;font-weight:900;font-style:normal;line-height:1;letter-spacing:0;color:var(--ink);pointer-events:none;will-change:transform,opacity;}
 .hw-innovate__clip{
   position:absolute;left:0;right:0;top:-.18em;overflow:hidden;
   pointer-events:none;z-index:-1;

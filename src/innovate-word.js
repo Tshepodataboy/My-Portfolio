@@ -202,10 +202,15 @@ function initInnovateWord() {
                 try { turn.cancel(); } catch (e) {}
                 el.style.transform = 'none';
                 el.style.willChange = 'auto';
+                // The last letter is done: the next word can start.
+                if (i === turnLetters.length - 1) {
+                  document.dispatchEvent(new CustomEvent('hw:turn-done'));
+                }
               };
               turn.finished.then(endTurn).catch(endTurn);
             }, i * TURN_STAGGER);
           });
+          if (!turnLetters.length) document.dispatchEvent(new CustomEvent('hw:turn-done'));
         };
         Promise.all([swing.finished, pop.finished, leftFade.finished]).then(done).catch(done);
       });
