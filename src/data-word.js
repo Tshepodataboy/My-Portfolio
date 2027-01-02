@@ -66,28 +66,48 @@ function initDataWord() {
       return px[(iy * cv.width + ix) * 4 + 3] > 110;
     };
 
-    const pSize = fs * 0.24;                    // small letter font size
-    const small = window.innerWidth < 768;
-    const want = small ? 36 : 62;               // number of small letters
-    let targets = [];
-    for (let pass = 0; pass < 2 && targets.length < 14; pass++) {
-      const minD = pSize * (pass ? 0.6 : 0.74);
-      targets = [];
-      let guard = 0;
-      while (targets.length < want && guard < 14000) {
-        guard++;
-        const x = Math.random() * w;
-        const y = Math.random() * h;
-        if (!filled(x, y)) continue;
-        let ok = true;
-        for (let i = 0; i < targets.length; i++) {
-          const dx = targets[i][0] - x, dy = targets[i][1] - y;
-          if (dx * dx + dy * dy < minD * minD) { ok = false; break; }
+    // Ink bounds of the drawn word (inside the word box).
+    let inkL = cv.width, inkR = -1, inkT = cv.height, inkB = -1;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (px[(y * cv.width + x) * 4 + 3] > 110) {
+          if (x < inkL) inkL = x;
+          if (x > inkR) inkR = x;
+          if (y < inkT) inkT = y;
+          if (y > inkB) inkB = y;
         }
-        if (ok) targets.push([x, y]);
       }
     }
-    if (targets.length < 6) return;
+    if (inkR <= inkL || inkB <= inkT) return;
+    const inkW = inkR - inkL + 1;
+    const inkH = inkB - inkT + 1;
+
+    // Tile the word with a grid fitted to the ink of "Data". A small letter
+    // goes in every cell that is mostly inside the big letters, so the small
+    // letters make up the exact shape of the word.
+    const cols = Math.max(4, Math.round(inkW / (fs * 0.155)));
+    const rows = Math.max(3, Math.round(inkH / (fs * 0.19)));
+    const cw = inkW / cols;
+    const ch = inkH / rows;
+    const pSize = Math.min(cw / 0.66, ch / 0.74);
+    const targets = [];
+    const SUB = 4;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        let hit = 0;
+        for (let sy = 0; sy < SUB; sy++) {
+          for (let sx = 0; sx < SUB; sx++) {
+            const x = inkL + (c + (sx + 0.5) / SUB) * cw;
+            const y = inkT + (r + (sy + 0.5) / SUB) * ch;
+            if (filled(x, y)) hit++;
+          }
+        }
+        if (hit / (SUB * SUB) >= 0.45) {
+          targets.push([inkL + (c + 0.5) * cw, inkT + (r + 0.5) * ch]);
+        }
+      }
+    }
+    if (targets.length < 8) return;
 
     // Hide the real word while the small letters are on stage.
     span.classList.add('hw-data--hide');
@@ -106,6 +126,11 @@ function initDataWord() {
     const yMax = h + fs * 0.25;
 
     const moves = [];
+    // Shuffle the targets so each small letter takes a random place.
+    for (let i = targets.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const tmp = targets[i]; targets[i] = targets[j]; targets[j] = tmp;
+    }
     targets.forEach((t) => {
       const el = document.createElement('i');
       el.className = 'hw-data__p';
